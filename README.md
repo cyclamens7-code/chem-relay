@@ -32,7 +32,6 @@ Render 대시보드 → 서비스 → **Environment** 탭에서 직접 입력해
 | `KECO_API_KEY` | 선택 | 1번 기본정보의 **한국환경공단 공식 API**(KE번호·국문명·물질분류) — 없으면 해당 블록만 숨겨짐 |
 | `KECO_NCIS_URL` | 선택 | 위 API 엔드포인트. 기본값 `https://apis.data.go.kr/B552584/kecoapi/ncissbstn`. 포털에서 주소가 바뀌면 **코드 수정 없이** 이 값만 교체 |
 | `KECO_NCIS_PARAM` | 선택 | CAS 검색 파라미터명. 비워두면 `casNo` 등 후보를 자동 탐색하므로 보통 설정 불필요 |
-| `GENERIC_REVIEW_MODEL` | 선택 | **총칭명 검토**에 쓸 Gemini 모델. 비워두면 `GEMINI_MODEL`과 같은 모델 사용. 구조식 판독·명명법 판단 정확도를 높이려면 pro 계열 모델명을 지정 |
 
 값을 입력하고 저장하면 Render가 자동으로 재배포합니다.
 
@@ -138,6 +137,36 @@ Render 대시보드에 표시되는 서비스 URL(`https://chem-relay-xxxx.onren
 - 판독이 틀린 것 같으면 **직접 그리기** 탭을 쓰면 AI를 거치지 않아 정확합니다.
 
 JSME는 `https://cdn.jsdelivr.net/npm/jsme-editor/jsme.nocache.js` 를 CDN에서 불러옵니다(설치·빌드 불필요).
+
+### 사전 크롤 — 소스별 탭으로 즉시 표시
+
+조회할 때마다 13개 소스를 실시간으로 긁으면 **한 물질에 40초 이상** 걸린다.
+그래서 PC에서 미리 모아 두고 서버는 읽기만 한다(참고 사이트 chem.iooo.pw 와 같은 구조).
+
+```bash
+py scripts/crawl_chem.py --file "D:\\받은파일함\\대상물질.xlsx"   # 엑셀 어느 칸에 있든 CAS 를 전부 찾아낸다
+py scripts/crawl_chem.py --cas 71-43-2 108-88-3
+py scripts/crawl_chem.py --file 목록.xlsx --limit 20              # 앞 20건만(시험)
+py scripts/crawl_chem.py --file 목록.xlsx --refresh               # 이미 모은 것도 다시
+```
+
+결과는 `app/data/crawled.json` 에 쌓이고, 이 파일을 GitHub 에 올리면 Render 가 그대로 읽는다.
+
+- **이어하기** — 이미 수집한 CAS 는 건너뛴다. 중간에 끊겨도 몇 건마다 저장되므로 다시 돌리면 이어서 간다.
+- **속도** — 물질당 약 25초(소스 13개 병렬 + 예의상 대기). 100건이면 약 45분, 500건이면 약 3.5시간.
+- **PubChem 속도제한** — 공식 한도가 초당 5건·분당 400건이라 넘기면 `503 PUGREST.ServerBusy` 가 오고
+  기본정보·물성이 통째로 빈다. 요청을 동시 3건·최소 0.25초 간격으로 맞추고 503 이면 재시도한다.
+  그래도 연속 3건 실패하면 90초 쉬었다 간다(밤새 빈 레코드만 쌓이는 것을 막기 위함).
+
+화면에서는 결과가 **소스별 탭 + `구분 | 결과 | 조회시간 | 링크 | 내용` 표**로 뜬다.
+수집되지 않은 물질은 "아직 수집되지 않은 물질입니다" 로 안내하고, 기존처럼 실시간 조회가 함께 돈다.
+
+| 파일 | 역할 |
+|---|---|
+| `scripts/crawl_chem.py` | 크롤러(CLI). 기존 `fetch_*` 함수를 그대로 재사용 |
+| `app/crawl_store.py` | 저장 형식 + '조회결과 → 표의 행' 변환 + 서버 쪽 읽기 |
+| `app/data/crawled.json` | 수집 결과(크롤러가 생성) |
+| `GET /api/crawled?q=CAS` | 수집 자료 조회 · `GET /api/crawled/stats` 수집 현황 |
 
 ### 국내 공식 정보 — 한국환경공단 오픈API (공공데이터포털)
 

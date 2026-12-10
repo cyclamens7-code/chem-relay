@@ -119,6 +119,26 @@ main{max-width:1080px;margin:0 auto;padding:0 24px 80px}
 .conf.high{background:var(--verify-bg);color:var(--verify)}.conf.medium{background:var(--amber-bg);color:var(--amber)}.conf.low{background:var(--hazard-bg);color:var(--hazard)}
 .disclaimer{margin-top:26px;font-size:11.5px;color:var(--steel);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:640px){.struct{width:120px;height:120px}}
+/* ── 사전 크롤 자료 (소스별 탭 + 매트릭스 표) ── */
+.cw{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
+.cwhead{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cwtitle{font-family:"Fraunces";font-weight:600;font-size:15.5px;flex:1}
+.cwtabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 0}
+.cwtab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:12px;
+       color:var(--steel);font-weight:600;white-space:nowrap;line-height:1.25;text-align:center}
+.cwtab b{display:block;font-size:12.5px;color:var(--ink)}
+.cwtab .n{font-family:"JetBrains Mono";font-size:10px;font-weight:600;opacity:.75}
+.cwtab.on{background:var(--ink);border-color:var(--ink)}
+.cwtab.on b,.cwtab.on{color:#fff}
+.cwtab.zero b{color:var(--steel);font-weight:500}
+.cwbody{padding:12px 20px 20px}
+.cwtbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.cwtbl th{text-align:left;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--steel);
+          font-weight:600;padding:7px 9px;border-bottom:2px solid var(--line);white-space:nowrap}
+.cwtbl td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.cwtbl tr:hover td{background:#faf9f6}
+.cwtbl .ct{word-break:break-word}
+.cwno{padding:18px;text-align:center;color:var(--steel);font-size:13px}
 /* ── 구조식으로 검색 (이미지 판독 / 직접 그리기) ── */
 .sb.alt{background:transparent;color:#e8e3d7;outline:1.5px solid #4a4436;font-weight:500}
 .sb.alt:hover{background:#3a352b;outline-color:#6b6350}
@@ -500,6 +520,74 @@ function renderLiveOverseasClassification(d){
   }
   return html;
 }
+/* ──────────────────────────────────────────────────────────────
+   사전 크롤 자료 — 소스별 탭 + '구분 | 결과 | 조회시간 | 링크 | 내용' 표.
+   scripts/crawl_chem.py 로 미리 모아 둔 것을 읽기만 하므로 즉시 뜬다.
+   ────────────────────────────────────────────────────────────── */
+let crawlData=null, crawlTab=null;
+
+async function loadCrawled(q){
+  const box=$("#crawlPanel"); if(!box) return;
+  box.innerHTML=`<div class="cw"><div class="cwno"><span class="spin"></span> 수집 자료 확인 중…</div></div>`;
+  try{
+    const r=await fetch(`/api/crawled?q=${encodeURIComponent(q)}`);
+    crawlData=await r.json();
+  }catch(e){ box.innerHTML=""; return; }
+  crawlTab=null;
+  renderCrawl();
+}
+
+function renderCrawl(){
+  const box=$("#crawlPanel"), d=crawlData;
+  if(!box||!d) return;
+  if(!d.collected){
+    box.innerHTML=`<div class="cw"><div class="cwhead"><div class="cwtitle">수집 자료</div>
+      <span class="chip neutral">미수집</span></div>
+      <div class="cwno"><b>아직 수집되지 않은 물질입니다.</b><br>
+      아래 항목들은 지금 실시간으로 조회한 결과입니다(시간이 걸립니다).<br>
+      <span class="src">미리 수집해 두려면 PC에서 <span class="mono">py scripts/crawl_chem.py --cas ${d.cas}</span></span>
+      </div></div>`;
+    return;
+  }
+  const rows=d.rows||[];
+  const cnt={}; rows.forEach(r=>{ cnt[r.tab]=(cnt[r.tab]||0)+1; });
+  const hit={}; rows.forEach(r=>{ if(r.result!=="없음"&&r.result!=="미검색") hit[r.tab]=(hit[r.tab]||0)+1; });
+  if(!crawlTab) crawlTab=(d.tabs.find(t=>hit[t[0]])||d.tabs[0])[0];
+
+  const tabs=d.tabs.map(([key,desc])=>{
+    const n=cnt[key]||0, h=hit[key]||0;
+    return `<button class="cwtab ${key===crawlTab?"on":""} ${h?"":"zero"}" title="${desc}"
+      onclick="crawlTab=${JSON.stringify(key).replace(/"/g,'&quot;')};renderCrawl()">
+      <b>${key}</b><span class="n">${h?`${h}건`:"없음"}</span></button>`;
+  }).join("");
+
+  const cur=rows.filter(r=>r.tab===crawlTab);
+  const body = cur.length
+    ? `<table class="cwtbl"><thead><tr>
+         <th style="width:210px">구분</th><th style="width:76px">결과</th>
+         <th style="width:108px">조회시간</th><th style="width:52px">링크</th><th>내용</th></tr></thead><tbody>
+       ${cur.map(r=>`<tr>
+         <td><b>${r.item}</b><div class="src">${r.source}</div></td>
+         <td><span class="chip ${r.result==="없음"||r.result==="미검색"?"neutral":"warn"}">${r.result}</span></td>
+         <td class="mono" style="font-size:11px">${r.at||"-"}</td>
+         <td>${r.url?`<a class="dbname" href="${r.url}" target="_blank" rel="noopener">↗</a>`:"-"}</td>
+         <td class="ct">${r.content||"-"}</td></tr>`).join("")}
+       </tbody></table>`
+    : `<div class="cwno">이 소스에서 수집된 항목이 없습니다.</div>`;
+
+  const errs=Object.keys(d.errors||{});
+  box.innerHTML=`<div class="cw">
+    <div class="cwhead"><div class="cwtitle">수집 자료 — 소스별</div>
+      <span class="chip neutral">수집 ${d.collected_at}</span>
+      <span class="src">${rows.length}개 항목</span>
+      ${errs.length?`<span class="chip haz" title="${errs.join(', ')}">조회 실패 ${errs.length}소스</span>`:""}
+    </div>
+    <div class="cwtabs">${tabs}</div>
+    <div class="cwbody">${body}
+      <div class="src" style="margin-top:8px">미리 수집해 둔 자료라 즉시 표시됩니다. 조회시간이 오래된 항목은 다시 수집하세요.</div>
+    </div></div>`;
+}
+
 // 한국환경공단 공식 API(공공데이터포털) 결과 — 내장 고시파일 판정과 교차검증한다.
 function renderKeco(d){
   const k=d.keco||{};
@@ -590,6 +678,7 @@ function shell(q){
     <div class="idmain"><div class="idname" id="idname">${Q}<small>AI 조회 중…</small></div>
     <div class="idkv" id="idkv"><div class="cell"><div class="k">상태</div><div class="v"><span class="loading" style="padding:0"><span class="spin"></span>조회 중</span></div></div></div></div>
   </div><div class="source-note" id="idsrc"></div></div>
+  <div id="crawlPanel"></div>
   ${section(1,"화학물질 기본정보","auto",`<div class="loading"><span class="spin"></span>기본정보 로딩…</div>`,true)}
   ${section(2,"국내외 규제현황","gen",
     `<div id="enrich2"><div class="loading"><span class="spin"></span>규제·지정물질을 자동 조회 중…</div></div>
@@ -706,6 +795,7 @@ function summaryFromEvaluated(domRows, clhRows, sts, echaLive){
 
 async function lookup(q){
   shell(q); goBtn.disabled=true;
+  loadCrawled(Q);          // 사전 크롤 자료는 즉시 뜨므로 실시간 조회와 나란히 시작한다
   try{
     const r=await fetch(`${API}?q=${encodeURIComponent(Q)}`);
     if(!r.ok)throw new Error("서버 응답 "+r.status);

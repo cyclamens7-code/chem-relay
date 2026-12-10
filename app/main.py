@@ -20,7 +20,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 import httpx, json, re, hashlib, time, pathlib, asyncio, os, secrets
 
-from . import generic_review, generic_rules
+from . import generic_review, generic_rules, crawl_store
 
 # ── Gemini(Google) 설정 ─────────────────────────────────────────────
 # Google AI Studio 무료 API 키를 서버 환경변수로 주입 → 브라우저에 노출 안 됨.
@@ -29,7 +29,6 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL   = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 GEMINI_URL     = "https://generativelanguage.googleapis.com/v1beta/models"
 # 총칭명 검토는 구조식 판독·명명법 판단이 필요해 더 강한 모델(pro 계열)을 따로 지정할 수 있다.
-GENERIC_REVIEW_MODEL = os.getenv("GENERIC_REVIEW_MODEL", "") or GEMINI_MODEL
 
 # ── CAS Common Chemistry API 설정 ──────────────────────────────────
 # 참고자료 우선순위: 1) CAS Common Chemistry  2) PubChem
@@ -334,8 +333,40 @@ FALLBACK = {
 # ----------------------------------------------------------------------
 # PubChem 조회
 # ----------------------------------------------------------------------
+# ----------------------------------------------------------------------
+# PubChem 속도 제한 (공식 한도: 초당 5건 · 분당 400건)
+#   한도를 넘기면 503 PUGREST.ServerBusy 가 오는데, 지금 코드는 그걸 '없음'으로
+#   처리해 버려서 물질의 기본정보·물성이 통째로 비어 버린다. 사전 크롤처럼
+#   연속으로 많이 조회할 때 특히 치명적이라, 모든 PubChem 요청을 여기로 모아
+#   동시 3건·최소 간격 0.25초로 맞추고 503 이면 쉬었다 다시 시도한다.
+# ----------------------------------------------------------------------
+_PC_SEM  = asyncio.Semaphore(3)
+_PC_GAP  = 0.25
+_PC_LOCK = asyncio.Lock()
+_PC_LAST = 0.0
+
+async def _pc_slot():
+    global _PC_LAST
+    async with _PC_LOCK:
+        wait = _PC_GAP - (time.monotonic() - _PC_LAST)
+        if wait > 0:
+            await asyncio.sleep(wait)
+        _PC_LAST = time.monotonic()
+
+async def _pc_fetch(client: httpx.AsyncClient, method: str, url: str, **kw):
+    """PubChem 요청 한 건. 503 이면 간격을 늘려가며 최대 4회까지 시도한다."""
+    resp = None
+    for attempt in range(4):
+        async with _PC_SEM:
+            await _pc_slot()
+            resp = await (client.post(url, **kw) if method == "POST" else client.get(url, **kw))
+        if resp.status_code != 503:
+            return resp
+        await asyncio.sleep(1.0 * (attempt + 1))
+    return resp
+
 async def _get_json(client: httpx.AsyncClient, url: str):
-    r = await client.get(url, headers=UA, timeout=20)
+    r = await _pc_fetch(client, "GET", url, headers=UA, timeout=20)
     r.raise_for_status()
     return r.json()
 
@@ -574,7 +605,7 @@ EPISUITE_SITE = "https://episuite.dev/"
 async def _pubchem_prop(client, cid, heading):
     """PUG-View에서 해당 항목의 (값, 원출처) 목록을 뽑는다."""
     try:
-        r = await client.get(f"{PCV}/data/compound/{cid}/JSON", params={"heading": heading})
+        r = await _pc_fetch(client, "GET", f"{PCV}/data/compound/{cid}/JSON", params={"heading": heading})
         if r.status_code != 200:
             return []
         d = r.json()
@@ -940,10 +971,34 @@ async def fetch_kreach(cas: str = None, name: str = None) -> dict:
 ECHA_CHEM_BASE = "https://chem.echa.europa.eu"
 
 async def fetch_echa_clp(q: str) -> dict:
+    """EU CLP(ECHA CHEM) 조화분류·산업계 신고분류.
+
+    주의: 하위 엔드포인트마다 응답 속도가 크게 다르다. 특히 industry 목록은
+    30초를 넘기기도 한다. 예전에는 함수 전체를 한 번에 try 로 감싸 둬서
+    느린 요청 하나가 터지면 '이미 받아온 조화분류까지' 버려졌다.
+    그래서 요청을 하나씩 따로 감싸 부분 실패를 견디게 한다.
+    """
     empty = {"found": False, "harmonised": [], "industry": [],
-             "record_url": None, "rml_id": None}
+             "record_url": None, "rml_id": None, "partial": []}
+
+    async def _json(client, url, timeout):
+        try:
+            r = await client.get(url, timeout=timeout)
+            return r.json() if r.status_code == 200 else None
+        except Exception:
+            return None
+
+    def _rows(payload):
+        out = []
+        for it in (payload or {}).get("items", []):
+            for hs in it.get("hazardStatements", []):
+                out.append({"item": it.get("hazardClassAndCategoryCode", ""),
+                            "h": (hs.get("hazardStatementCode") or "").rstrip("*"),
+                            "text": hs.get("hazardStatementText", "")})
+        return out
+
     try:
-        async with httpx.AsyncClient(timeout=15, headers=UA) as client:
+        async with httpx.AsyncClient(timeout=20, headers=UA) as client:
             r = await client.get(f"{ECHA_CHEM_BASE}/api-substance/v1/substance",
                                   params={"pageIndex": 1, "pageSize": 1, "searchText": q})
             if r.status_code != 200:
@@ -955,43 +1010,39 @@ async def fetch_echa_clp(q: str) -> dict:
             if not rml:
                 return empty
             record_url = f"{ECHA_CHEM_BASE}/{rml}/overview"
+            harmonised, industry, partial = [], [], []
 
-            r_info = await client.get(f"{ECHA_CHEM_BASE}/api-cnl-inventory/prominent/overview/info/{rml}")
-            info = r_info.json() if r_info.status_code == 200 else {}
-            harmonised, industry = [], []
+            info = await _json(client, f"{ECHA_CHEM_BASE}/api-cnl-inventory/prominent/overview/info/{rml}", 20)
+            if info is None:
+                partial.append("info")
+            # 조화분류(CLH) — info 의 type 이 harmonised 일 때만 이 경로로 확보된다.
+            first = ((info or {}).get("items") or [{}])[0] if isinstance(info, dict) else {}
+            src = first if first.get("classificationId") else (info or {})
+            if src.get("type") == "harmonised" and src.get("classificationId"):
+                h = await _json(client,
+                                f"{ECHA_CHEM_BASE}/api-cnl-inventory/prominent/overview/classifications/harmonised/{src['classificationId']}", 20)
+                if h is None:
+                    partial.append("harmonised")
+                harmonised = _rows(h)
 
-            # 조화분류(CLH) — info의 classificationId가 harmonised일 때만 이 경로로 확보된다.
-            if info.get("type") == "harmonised" and info.get("classificationId"):
-                r_h = await client.get(
-                    f"{ECHA_CHEM_BASE}/api-cnl-inventory/prominent/overview/classifications/harmonised/{info['classificationId']}")
-                if r_h.status_code == 200:
-                    for it in (r_h.json() or {}).get("items", []):
-                        for hs in it.get("hazardStatements", []):
-                            harmonised.append({
-                                "item": it.get("hazardClassAndCategoryCode", ""),
-                                "h": (hs.get("hazardStatementCode") or "").rstrip("*"),
-                                "text": hs.get("hazardStatementText", ""),
-                            })
-
-            # 산업계 신고분류(Industry/Notified, CLH 아님) — 최다 신고 그룹 1건을 대표로 사용.
-            r_list = await client.get(f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/{rml}/classifications")
-            if r_list.status_code == 200:
-                cand = [x for x in (r_list.json() or {}).get("items", []) if x.get("status") == "Active"]
+            # 산업계 신고분류(CLH 아님) — 느린 엔드포인트라 넉넉히 기다리되,
+            # 실패해도 위에서 얻은 조화분류는 그대로 살린다.
+            lst = await _json(client, f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/{rml}/classifications", 45)
+            if lst is None:
+                partial.append("industry")
+            else:
+                cand = [x for x in (lst or {}).get("items", []) if x.get("status") == "Active"]
                 cand.sort(key=lambda x: x.get("substanceNotificationPercentage", 0), reverse=True)
                 if cand:
-                    top_id = cand[0]["classificationId"]
-                    r_i = await client.get(f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/classification/{top_id}")
-                    if r_i.status_code == 200:
-                        for it in (r_i.json() or {}).get("items", []):
-                            for hs in it.get("hazardStatements", []):
-                                industry.append({
-                                    "item": it.get("hazardClassAndCategoryCode", ""),
-                                    "h": (hs.get("hazardStatementCode") or "").rstrip("*"),
-                                    "text": hs.get("hazardStatementText", ""),
-                                })
+                    det = await _json(client,
+                                      f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/classification/{cand[0]['classificationId']}", 45)
+                    if det is None:
+                        partial.append("industry-detail")
+                    industry = _rows(det)
 
             return {"found": bool(harmonised or industry), "harmonised": harmonised,
-                    "industry": industry, "record_url": record_url, "rml_id": rml}
+                    "industry": industry, "record_url": record_url, "rml_id": rml,
+                    "partial": partial}
     except Exception:
         return empty
 
@@ -1702,7 +1753,7 @@ async def resolve_smiles(smiles: str) -> dict:
     try:
         async with httpx.AsyncClient(timeout=25, headers=UA) as client:
             # SMILES에 +, # 등 URL 특수문자가 많아 POST(form)로 보낸다.
-            r = await client.post(f"{PC}/compound/smiles/cids/JSON", data={"smiles": smiles})
+            r = await _pc_fetch(client, "POST", f"{PC}/compound/smiles/cids/JSON", data={"smiles": smiles})
             if r.status_code != 200:
                 return {**empty, "reason": f"pubchem_{r.status_code}"}
             cids = (r.json() or {}).get("IdentifierList", {}).get("CID", [])
@@ -1712,7 +1763,8 @@ async def resolve_smiles(smiles: str) -> dict:
             prop_url = (f"{PC}/compound/cid/{cid}/property/"
                         "MolecularFormula,MolecularWeight,IUPACName,Title,InChIKey,IsomericSMILES/JSON")
             pr, sr = await asyncio.gather(
-                client.get(prop_url), client.get(f"{PC}/compound/cid/{cid}/synonyms/JSON"),
+                _pc_fetch(client, "GET", prop_url),
+                _pc_fetch(client, "GET", f"{PC}/compound/cid/{cid}/synonyms/JSON"),
                 return_exceptions=True)
             p = {}
             if not isinstance(pr, Exception) and pr.status_code == 200:
@@ -1878,19 +1930,23 @@ async def api_generic_review(
     if use_ai:
         payload = generic_review.build_payload(files, chemical_name, generic_name, cas_no, note.strip(),
                                                local, result["pubchem"])
-        call = await _gemini_call(payload, timeout=240, model=GENERIC_REVIEW_MODEL)
+        # 유해성 콘솔(enrich_with_gemini)과 똑같이 _gemini_call 을 그대로 쓴다.
+        # 모델도 같은 GEMINI_MODEL 이며, 다른 점은 첨부 구조식 때문에 시간을 넉넉히 준 것뿐이다.
+        call = await _gemini_call(payload, timeout=240)
 
         # 2.5 계열은 '생각(thinking)' 토큰도 maxOutputTokens 예산에서 쓴다. 검토 항목이 많아
-        # 생각만으로 예산을 다 쓰면 본문이 비고 finishReason=MAX_TOKENS 가 된다.
-        # 그 경우에 한해 생각을 끄고 한 번만 다시 시도한다(지원하지 않는 모델이면 원래 오류를 유지).
+        # 생각이 예산을 다 먹으면 본문이 비거나(빈 응답) 중간에 잘린다(JSON 파싱 실패).
+        # 두 경우 모두 생각을 끄고 한 번만 다시 시도한다(미지원 모델이면 원래 결과를 유지).
         if call.get("ok"):
             _text, _finish = _gemini_text(call["data"])
-            if not _text and _finish == "MAX_TOKENS":
+            if _finish == "MAX_TOKENS":
                 retry_payload = json.loads(json.dumps(payload))
                 retry_payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
-                retry = await _gemini_call(retry_payload, timeout=240, model=GENERIC_REVIEW_MODEL)
-                if retry.get("ok") and _gemini_text(retry["data"])[0]:
-                    call = retry
+                retry = await _gemini_call(retry_payload, timeout=240)
+                if retry.get("ok"):
+                    r_text, r_finish = _gemini_text(retry["data"])
+                    if r_text and r_finish != "MAX_TOKENS":
+                        call = retry
 
         if not call.get("ok"):
             if call.get("error") == "no_api_key":
@@ -1919,10 +1975,26 @@ async def api_generic_review(
                                              if finish == "MAX_TOKENS" else ""))
             else:
                 result["ai"] = generic_review.normalize(parsed)
-                result["ai"]["_model"] = GENERIC_REVIEW_MODEL
+                result["ai"]["_model"] = GEMINI_MODEL
 
     result["verdict"], result["verdict_note"] = generic_review.final_verdict(local, result["ai"])
     return JSONResponse(result)
+
+@app.get("/api/crawled")
+async def api_crawled(q: str = Query(..., min_length=1)):
+    """사전 크롤 결과(소스별 탭 + 매트릭스 표)를 즉시 돌려준다.
+
+    scripts/crawl_chem.py 로 미리 모아 둔 app/data/crawled.json 을 읽기만 하므로
+    실시간 조회(40초 이상)와 달리 바로 응답한다. 수집되지 않은 물질이면
+    collected=False 로 알려주고, 화면에서 실시간 조회를 권한다.
+    """
+    return JSONResponse(crawl_store.get(q.strip()))
+
+
+@app.get("/api/crawled/stats")
+async def api_crawled_stats():
+    return JSONResponse(crawl_store.stats())
+
 
 @app.get("/api/health")
 async def health():

@@ -62,6 +62,51 @@ GENERIC_VOCAB = set(CHAIN_TERMS) | {"substituted", "halogenated", "halo", "metal
                                      "resin", "cation", "anion", "the", "c", "branched", "linear"}
 
 
+# 화학명 어미. 총칭명은 원 명칭과 어순·어미가 달라질 수 있어(예: CAS 역순 표기
+# "2-Ethylhexyl acrylate" → "Acrylic acid, alkyl ester") 단순 문자열 포함 검사로는
+# 같은 어근을 '원 명칭에 없는 표현'으로 오탐한다. 어근만 남겨 비교한다.
+_SUFFIXES = ("ates", "ate", "oates", "oate", "ates", "ic", "oic", "ous",
+             "ylic", "yls", "yl", "ides", "ide", "ines", "ine", "enes", "ene",
+             "anes", "ane", "ynes", "yne", "ols", "ol", "ones", "one",
+             "amines", "amine", "amides", "amide", "ers", "er", "es", "s")
+
+# 산(-ic/-ous)과 그 염·에스터(-ate/-ite)의 어근이 갈리는 불규칙 쌍과 영/미 철자차이.
+#   sulfuric→sulfur 인데 sulfate→sulf 라 그냥 두면 서로 다른 말로 잡힌다.
+_STEM_ALIASES = (("sulphur", "sulf"), ("sulfur", "sulf"), ("sulph", "sulf"),
+                 ("phosphor", "phosph"))
+
+def _stem(word: str) -> str:
+    """어미를 한 번 떼어 어근을 만든다(acrylate/acrylic → acryl)."""
+    w = word.lower()
+    for suf in sorted(_SUFFIXES, key=len, reverse=True):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            w = w[: -len(suf)]
+            break
+    for src, dst in _STEM_ALIASES:
+        if w.startswith(src):
+            return dst + w[len(src):]
+    return w
+
+def _stem_pool(text: str) -> set:
+    """원 명칭에 등장하는 모든 단어의 어근 집합(어순과 무관하게 비교하기 위함)."""
+    pool = set()
+    for w in re.findall(r"[a-z]{3,}", text.lower()):
+        pool.add(w)
+        pool.add(_stem(w))
+    return pool
+
+def _known_in_name(token: str, name_low: str, pool: set) -> bool:
+    """총칭명의 한 단어가 원 명칭에 (어순·어미가 달라도) 들어 있는지."""
+    if token in name_low:
+        return True
+    st = _stem(token)
+    if len(st) < 3:
+        return True          # 너무 짧게 깎였으면 판단 보류(오탐 방지)
+    # 어근이 '정확히' 같을 때만 같은 말로 본다. 부분 포함까지 허용하면
+    # acrylate ↔ methacrylate 처럼 다른 물질을 같은 것으로 보아 놓치게 된다.
+    return st in pool or st in name_low
+
+
 def _f(level, title, detail, basis, location=""):
     return {"level": level, "title": title, "detail": detail, "basis": basis, "location": location}
 
@@ -247,6 +292,7 @@ def check_generic(name: str, generic: str):
     # 부분 마스킹 방식: 총칭명에 남은 부분이 원 명칭에 실제로 있는지
     if (CHAIN_RE.search(gl) or any(t in gl for t in RING_TERMS + ["substituted"])) and not lex:
         tokens = re.findall(r"[a-z]{4,}", gl)
+        pool = _stem_pool(nl)          # 원 명칭 단어들의 어근 집합(어순 무관 비교용)
         strange = []
         for t in tokens:
             if t in GENERIC_VOCAB or t in MULTIPLIERS or any(t.startswith(r) for r in RING_TERMS):
@@ -257,12 +303,17 @@ def check_generic(name: str, generic: str):
                     base = base[len(m):]
                     break
             base = CHAIN_RE.sub("", base)
-            if len(base) >= 4 and base not in nl and t not in nl:
-                strange.append(t)
+            if len(base) < 4:
+                continue
+            # 어순이 바뀌거나(CAS 역순 표기) 어미가 달라진 같은 어근은 '있는 것'으로 본다.
+            if _known_in_name(t, nl, pool) or _known_in_name(base, nl, pool):
+                continue
+            strange.append(t)
         if strange:
             out.append(_f(WARN, "원 명칭에 없는 표현",
                           "별표1 제1~7호 방식에서는 총칭어로 바꾼 부분 외에는 원 명칭을 그대로 유지해야 합니다. "
-                          f"다음 표현은 원 명칭에서 찾을 수 없습니다: {', '.join(dict.fromkeys(strange))}",
+                          f"다음 표현은 원 명칭에서 찾을 수 없습니다: {', '.join(dict.fromkeys(strange))} "
+                          "(어순을 바꾸거나 어미가 다른 표기는 같은 것으로 보고 제외했습니다)",
                           "별표1 제1~7호", ", ".join(dict.fromkeys(strange))))
     if method == "판단불가":
         out.append(_f(WARN, "총칭명 작성 방식 미확인",

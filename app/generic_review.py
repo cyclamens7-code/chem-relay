@@ -122,6 +122,15 @@ ROLE = """당신은 「화학물질의 등록 및 평가 등에 관한 법률」
 2단계 — 화학물질명 검토: 제출 명칭을 분해하여 그 명칭이 가리키는 구조를 도출하고, 1단계에서 읽은 구조와 원자 단위로 비교합니다. 그리고 명칭이 IUPAC 또는 CAS 명명법에 맞게 작성되었는지 검토합니다.
 3단계 — 총칭명 검토: 총칭명이 어느 방식(별표1 제1~7호의 부분 마스킹 / 제8호의 Lexicon guide)으로 작성되었는지 판단하고, 그 방식의 기준에 따라 원 명칭의 각 부분과 총칭명의 대응을 하나씩 확인합니다. 총칭어가 실제 구조와 맞는지는 명칭이 아니라 1단계에서 읽은 구조를 기준으로 판단합니다.
 
+총칭명 대조 시 주의(중요):
+- 총칭명은 원 명칭과 **어순·표기형식이 다를 수 있습니다**. 같은 자리끼리 짝지어 비교하지 말고, 화학적 의미가 같은 부분끼리 대응시키세요.
+  예) 원 명칭 "2-Ethylhexyl acrylate" ↔ 총칭명 "Acrylic acid, alkyl ester" (CAS 역순 표기)
+      원 명칭 "Dodecylbenzenesulfonic acid" ↔ 총칭명 "Benzenesulfonic acid, alkyl-" (치환기를 뒤로 뺀 표기)
+- 어미가 달라도 같은 모이어티면 같은 것으로 봅니다. acrylate↔acrylic acid, benzoate↔benzoic acid, sulfate↔sulfuric acid, -yl ester↔-yl 등.
+- 치환기·염·에스터의 **기재 순서가 바뀐 것 자체는 지적 사유가 아닙니다.** 순서가 달라졌다는 이유만으로 '원 명칭에 없는 표현'이나 '정보 누락'으로 판정하지 마세요.
+- 순서를 바꾼 결과 **구조가 달라지거나 모호해지는 경우에만** 지적합니다(예: 치환 위치가 불명확해짐, 어느 모이어티에 붙는 치환기인지 알 수 없음).
+- mapping 항목은 원 명칭에서의 위치가 아니라 **대응되는 의미 단위**로 채우고, 어순이 바뀐 경우 comment 에 그 사실을 적으세요.
+
 판정 원칙:
 - 판정은 아래 '검토 기준'에만 근거합니다. 기준에 없는 사유로 부적합 처리하지 않습니다.
 - 지적 사항마다 명칭의 어느 부분이, 어떤 기준에, 왜 어긋나는지와 수정 방향을 적습니다. 심사자가 그대로 보완요청에 옮겨 쓸 수 있을 만큼 구체적이어야 합니다.
@@ -163,16 +172,20 @@ def build_payload(files, name, generic, cas="", note="", local=None, pubchem=Non
         context.append("PubChem 조회 결과(참고):\n" + json.dumps(pubchem, ensure_ascii=False, indent=1))
     if not files:
         context.append("※ 구조식 자료는 제출되지 않았습니다. 화학물질명으로부터 구조를 도출하여 검토하세요.")
-    parts = []
+    # 유해성 콘솔(enrich_with_gemini)과 동일한 형태로 만든다.
+    #   · system_instruction 을 따로 두지 않고 지시문을 본문 첫 text part 에 합친다
+    #   · contents 는 parts 하나짜리 단일 턴 + generationConfig 로 JSON 출력 강제
+    # 다른 점은 첨부 구조식(inline_data)이 붙는다는 것뿐이다.
+    parts = [{"text": system_text()}]
     for fname, mime, raw in files:
         parts.append({"text": f"[첨부파일: {fname}]"})
         parts.append({"inline_data": {"mime_type": mime, "data": base64.b64encode(raw).decode("ascii")}})
     parts.append({"text": "\n\n".join(context)})
     return {
-        "system_instruction": {"parts": [{"text": system_text()}]},
-        "contents": [{"role": "user", "parts": parts}],
+        "contents": [{"parts": parts}],
         "generationConfig": {
-            "temperature": 0.1,
+            "temperature": 0.2,
+            # 검토 항목이 많아 출력 JSON 이 길다. enrich(4096)보다 넉넉히 둔다.
             "maxOutputTokens": 32768,
             "responseMimeType": "application/json",
         },
