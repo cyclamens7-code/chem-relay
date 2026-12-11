@@ -119,6 +119,32 @@ main{max-width:1080px;margin:0 auto;padding:0 24px 80px}
 .conf.high{background:var(--verify-bg);color:var(--verify)}.conf.medium{background:var(--amber-bg);color:var(--amber)}.conf.low{background:var(--hazard-bg);color:var(--hazard)}
 .disclaimer{margin-top:26px;font-size:11.5px;color:var(--steel);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:640px){.struct{width:120px;height:120px}}
+/* ── 실시간 조회 좌우 2분할 (좌: 1~5번 목록 / 우: 선택한 항목) ── */
+.split{display:grid;grid-template-columns:236px 1fr;gap:16px;margin-top:16px;align-items:start}
+.splitnav{position:sticky;top:16px;display:flex;flex-direction:column;gap:6px}
+.navbtn{display:flex;align-items:center;gap:10px;text-align:left;width:100%;
+        border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 12px;transition:.15s}
+.navbtn .nn{font-family:"JetBrains Mono";font-weight:700;font-size:12px;width:22px;height:22px;flex:none;
+            display:flex;align-items:center;justify-content:center;border-radius:6px;
+            background:var(--paper);color:var(--steel)}
+.navbtn .nt{font-size:13px;font-weight:600;line-height:1.3;color:var(--ink)}
+.navbtn .nf{display:block;font-weight:400;font-size:10.5px;color:var(--steel);margin-top:2px}
+.navbtn:hover:not(.on){background:var(--paper)}
+.navbtn.on{background:var(--ink);border-color:var(--ink)}
+.navbtn.on .nt{color:#fff}.navbtn.on .nf{color:#b3aea0}
+.navbtn.on .nn{background:var(--hazard);color:#fff}
+/* 분할 모드에서는 아코디언이 아니라 '선택된 하나만' 보여준다 */
+.split .section{display:none;margin-top:0}
+.split .section.active{display:block}
+.split .section .sh{cursor:default}
+.split .section .chev{display:none}
+.split .section .sbody{display:block}
+@media(max-width:860px){
+  .split{grid-template-columns:1fr}
+  .splitnav{position:static;flex-direction:row;flex-wrap:wrap}
+  .navbtn{width:auto;flex:1 1 150px}
+  .navbtn .nf{display:none}
+}
 /* ── 상단 모드 전환 (실시간 조회 / 수집 자료) ── */
 .modebar{display:flex;gap:8px;margin-top:16px}
 .modebtn{flex:1;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;
@@ -363,19 +389,12 @@ const GROUPS={
   regulation:["kreach","kosha","echa_clh","iarc","ntp","epa_iris","aicis","hcis","ccid","nfa"],
   domestic:["kreach","kreach_open","kosha","nfa","nifds","echa_rar","atsdr"],
   ident:["cas_cc","pubchem","google_ai","kreach_search","comptox"],
-  phys:["kreach","kosha","echa","comptox","nite","oecd","echemportal","scholar"],
   human:["kreach","kosha","echa","echa_rar","iarc","ntp","epa_iris","atsdr","oecd","nite","jcheck","nifds","comptox","echemportal","scholar"],
-  env:["kreach","echa","echa_rar","ecotox","oecd","nite","jcheck","comptox","echemportal","scholar"],
   inventory:["comptox","echa_ec","nite","dsl","aiic","nzioc"],
   // '(참고) 분류표시' 시트 1행 DB 순서 그대로(기후부→...→EU CLP(Notified))
   classificationRefDbs:["kreach","echa_rar","echa_biocidal","iarc","ntp","epa_red","nite","nite_imcg",
     "atsdr","aicis","oecd","epa_iris","efsa","echa_clh","kosha","nfa","hcis","ccid","denmark_clp",
     "nifds_carc","echa_clp_notified"]
-};
-const TESTITEMS={
-  "물리화학적 특성":{code:"E0301",group:"phys",items:["물질의 상태","물용해도","녹는점/어는점","끓는점","증기압","Log Kow","밀도","입도분석","인화성","폭발성","산화성","점도","해리상수"]},
-  "인체(건강) 유해성":{code:"E0302",group:"human",items:["급성경구독성","급성경피독성","급성흡입독성","복귀돌연변이(Ames)","피부 자극성/부식성","피부 과민성","호흡기 과민성","눈 자극성/부식성","염색체 이상","체세포 유전독성","반복투여독성(28일)","반복투여독성(90일)","생식·발달독성","추가 유전독성","최기형성","2세대 생식독성","발암성"]},
-  "환경 유해성":{code:"E0303",group:"env",items:["어류 독성","물벼룩 독성","이분해성","담수조류 생장저해","가수분해","본질적 분해성","분해산물 확인","육생식물 독성","육생무척추동물 독성","활성슬러지 호흡저해","흡착/탈착","환경 거동·동태","저서생물 만성독성","생물농축성(BCF)"]}
 };
 const PICTO_ICON={"발암성":"☣","건강":"☣","Health hazard":"☣","Health Hazard":"☣","Flammable":"🔥","인화성":"🔥","Corrosive":"⚠","부식성":"⚠","Acute Toxic":"☠","급성독성":"☠","Irritant":"❗","Environmental Hazard":"🌿","환경":"🌿","Compressed Gas":"⬤","Explosive":"💥","Oxidizer":"◎"};
 function pictoIcon(n){for(const k in PICTO_ICON)if(n&&n.includes(k))return PICTO_ICON[k];return"⚠";}
@@ -536,7 +555,28 @@ function renderLiveOverseasClassification(d){
    ────────────────────────────────────────────────────────────── */
 let crawlData=null, crawlTab=null;
 
-// 상단 모드 전환 — '실시간 조회'(1~6번)와 '수집 자료'(크롤링)를 완전히 나눠 둔다.
+/* 실시간 조회 좌측 목록 — 1~5번. 누르면 우측 내용만 바뀐다(자료는 이미 다 채워져 있다). */
+const LIVE_SECTIONS=[
+  [1,"화학물질 기본정보","자동 조회"],
+  [2,"국내외 규제현황","생성 가능"],
+  [3,"유해성 분류 및 표시 (GHS)","자동 조회"],
+  [4,"유해성 요약 - 심사기준","자동 조회"],
+  [5,"등록,신고된 용도 및 이슈","생성 가능"],
+];
+function liveNav(){
+  return LIVE_SECTIONS.map(([n,t,f])=>
+    `<button class="navbtn${n===1?" on":""}" id="nav${n}" onclick="showSection(${n})">
+       <span class="nn">${n}</span><span class="nt">${t}<span class="nf">${f}</span></span></button>`).join("");
+}
+function showSection(n){
+  LIVE_SECTIONS.forEach(([i])=>{
+    const body=$("#sec"+i), btn=$("#nav"+i);
+    if(body) body.parentNode.classList.toggle("active", i===n);
+    if(btn) btn.classList.toggle("on", i===n);
+  });
+}
+
+// 상단 모드 전환 — '실시간 조회'(1~5번)와 '수집 자료'(크롤링)를 완전히 나눠 둔다.
 function setMode(mode){
   const live=mode!=="crawl";
   const pl=$("#paneLive"), pc=$("#paneCrawl");
@@ -688,13 +728,6 @@ function renderKreachUses(kreach){
     </tbody></table>
     <div class="src" style="margin-top:5px">출처: 화학물질정보처리시스템(KREACH) 정보공개 — ${uses.map(u=>u.tab).filter((v,i,a)=>a.indexOf(v)===i).join("ㆍ")} 정보 탭</div></div>`;
 }
-function testGroups(){
-  return Object.entries(TESTITEMS).map(([g,o])=>{
-    return `<div class="gt">${g}<span class="badge">${o.code}</span></div>
-      <div class="src" style="margin:2px 0 6px">${g} 관련 시험자료 조회 Reference DB</div>${dbLinks(GROUPS[o.group])}`;
-  }).join("");
-}
-
 function shell(q){
   Q=q.trim();
   main.innerHTML=`
@@ -704,11 +737,13 @@ function shell(q){
     <div class="idkv" id="idkv"><div class="cell"><div class="k">상태</div><div class="v"><span class="loading" style="padding:0"><span class="spin"></span>조회 중</span></div></div></div></div>
   </div><div class="source-note" id="idsrc"></div></div>
   <div class="modebar">
-    <button class="modebtn on" id="modeLive" onclick="setMode('live')">실시간 조회<span>1~6번 항목 · 조회할 때 직접 수집</span></button>
+    <button class="modebtn on" id="modeLive" onclick="setMode('live')">실시간 조회<span>1~5번 항목 · 조회할 때 직접 수집</span></button>
     <button class="modebtn" id="modeCrawl" onclick="setMode('crawl')">수집 자료<span id="modeCrawlSub">크롤링 · 소스별</span></button>
   </div>
   <div id="paneCrawl" style="display:none"><div id="crawlPanel"></div></div>
-  <div id="paneLive">
+  <div id="paneLive"><div class="split">
+    <nav class="splitnav">${liveNav()}</nav>
+    <div class="splitbody">
   ${section(1,"화학물질 기본정보","auto",`<div class="loading"><span class="spin"></span>기본정보 로딩…</div>`,true)}
   ${section(2,"국내외 규제현황","gen",
     `<div id="enrich2"><div class="loading"><span class="spin"></span>규제·지정물질을 자동 조회 중…</div></div>
@@ -721,9 +756,9 @@ function shell(q){
      <div class="gt">2) 국내 우려 이슈 및 노출경로<span class="badge">AI 생성</span></div>
      <div id="enrich4"><div class="loading"><span class="spin"></span>국내 우려·용도·노출경로 자동 정리 중…</div></div>
      <p class="si">직접 확인용 국내 DB:</p>${dbLinks(GROUPS.domestic)}`,false)}
-  ${section(6,"유해성 정보 수집 — 특성별 Reference DB","link",`<p class="si">물리화학적 특성·인체(건강) 유해성·환경 유해성 3가지로 나눈 시험자료 조회 Reference DB입니다.</p>${legend}${testGroups()}`,false)}
-  </div>
-  <div class="disclaimer">참고자료 우선순위: 1) CAS Common Chemistry 2) PubChem. 1·3·4·5번(용도정보)은 서버가 CAS Common Chemistry·PubChem·국내 고시·화학물질정보처리시스템(KREACH) 대조로 채웁니다. 기존/신규화학물질 판단은 CAS No. 입력일 때만 자동 수행합니다(물질명은 혼합물 오판 방지를 위해 수동 확인 안내). 2·5·6번의 나머지 항목은 개방형 API가 없는 정부 DB라 자동 링크·AI 생성으로 연결합니다.</div>`;
+    </div></div></div>
+  <div class="disclaimer">참고자료 우선순위: 1) CAS Common Chemistry 2) PubChem. 1·3·4·5번(용도정보)은 서버가 CAS Common Chemistry·PubChem·국내 고시·화학물질정보처리시스템(KREACH) 대조로 채웁니다. 기존/신규화학물질 판단은 CAS No. 입력일 때만 자동 수행합니다(물질명은 혼합물 오판 방지를 위해 수동 확인 안내). 2·5번의 나머지 항목은 개방형 API가 없는 정부 DB라 자동 링크·AI 생성으로 연결합니다. 소스별 원자료는 상단 '수집 자료' 탭에서 확인하세요.</div>`;
+  showSection(1);          // 분할 화면은 1번부터 보여준다
   window.scrollTo({top:0,behavior:"instant"});
 }
 
