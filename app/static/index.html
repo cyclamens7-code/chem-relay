@@ -119,6 +119,11 @@ main{max-width:1080px;margin:0 auto;padding:0 24px 80px}
 .conf.high{background:var(--verify-bg);color:var(--verify)}.conf.medium{background:var(--amber-bg);color:var(--amber)}.conf.low{background:var(--hazard-bg);color:var(--hazard)}
 .disclaimer{margin-top:26px;font-size:11.5px;color:var(--steel);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:640px){.struct{width:120px;height:120px}}
+/* ── 수집 대상 목록 ── */
+.wlbadge{display:inline-block;margin-left:7px;min-width:18px;padding:1px 6px;border-radius:99px;
+         background:var(--hazard);color:#fff;font-family:"JetBrains Mono";font-size:10.5px;font-weight:700}
+.wlrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 24px 18px;margin-top:-6px}
+.wlrow .mbtn{margin:0;padding:8px 14px;font-size:12.5px}
 /* ── 실시간 조회 좌우 2분할 (좌: 1~5번 목록 / 우: 선택한 항목) ── */
 .split{display:grid;grid-template-columns:236px 1fr;gap:16px;margin-top:16px;align-items:start}
 .splitnav{position:sticky;top:16px;display:flex;flex-direction:column;gap:6px}
@@ -238,7 +243,7 @@ textarea.gnin{font-family:"JetBrains Mono",monospace;min-height:58px}
   <div class="sw"><div class="sf">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a19c8f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
     <input id="q" type="text" placeholder="CAS 번호나 물질명 입력 후 Enter  (예: 71-43-2, benzene)" autocomplete="off" spellcheck="false">
-  </div><button class="sb" id="go">조회</button><button class="sb alt" id="structBtn">⌬ 구조식으로 검색</button><button class="sb alt" id="gnBtn">✎ 총칭명 검토</button></div>
+  </div><button class="sb" id="go">조회</button><button class="sb alt" id="structBtn">⌬ 구조식으로 검색</button><button class="sb alt" id="wlBtn">☰ 수집 대상<span id="wlCount" class="wlbadge"></span></button><button class="sb alt" id="gnBtn">✎ 총칭명 검토</button></div>
   <div class="hint">빠른 시도:
     <code data-fill="71-43-2">벤젠 71-43-2</code>
     <code data-fill="50-00-0">폼알데하이드 50-00-0</code>
@@ -250,6 +255,25 @@ textarea.gnin{font-family:"JetBrains Mono",monospace;min-height:58px}
   <div class="empty"><div class="nodb"><b>검색 즉시 자동 조회.</b> CAS·물질명을 넣으면 기본정보·구조식·GHS·기존/신규·유해성심사·지정물질 현황과 규제·우려까지 자동으로 채웁니다. 확정 자료(고시 대조)와 AI 추정은 색으로 구분됩니다.</div></div>
 </main>
 <div class="toast" id="toast"></div>
+
+<div class="modal" id="wlModal">
+  <div class="mbox">
+    <div class="mhead">
+      <div class="mtitle">수집 대상 목록</div>
+      <button class="mclose" onclick="closeWatchlist()" title="닫기">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="src" style="margin-bottom:10px">이 브라우저에 저장됩니다. 파일로 내보내 크롤러에 넘기세요.
+        <br><span class="mono" style="font-size:11.5px">py scripts/crawl_chem.py --file 내보낸파일.txt --stale 30</span></div>
+      <div id="wlBody"></div>
+      <div style="margin-top:14px">
+        <button class="mbtn" onclick="wlExport()">목록 내보내기 (.txt)</button>
+        <button class="mbtn ghost" style="margin-left:8px"
+                onclick="if(confirm('수집 대상 목록을 모두 비웁니다. 계속할까요?')){wlSave([]);wlSyncBtn();wlBadge();wlRender();}">전체 비우기</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="structModal">
   <div class="mbox">
@@ -555,6 +579,68 @@ function renderLiveOverseasClassification(d){
    ────────────────────────────────────────────────────────────── */
 let crawlData=null, crawlTab=null;
 
+/* ──────────────────────────────────────────────────────────────
+   수집 대상 목록 — 검색한 사람이 '추가' 버튼을 눌러 직접 담는다.
+   Render 무료 플랜은 디스크가 휘발성이라(재배포·잠듦 때마다 초기화) 서버에 쌓으면
+   사라진다. 그래서 브라우저(localStorage)에 남기고 파일로 내보내 크롤러에 넘긴다.
+   ────────────────────────────────────────────────────────────── */
+const WL_KEY="chem_watchlist";
+function wlLoad(){ try{ return JSON.parse(localStorage.getItem(WL_KEY)||"[]"); }catch(e){ return []; } }
+function wlSave(a){ try{ localStorage.setItem(WL_KEY, JSON.stringify(a)); }catch(e){} }
+function wlHas(cas){ return wlLoad().some(x=>x.cas===cas); }
+function wlAdd(cas,name){
+  if(!cas) return;
+  const a=wlLoad();
+  if(a.some(x=>x.cas===cas)) return;
+  a.push({cas, name:name||"", at:new Date().toISOString().slice(0,16).replace("T"," ")});
+  wlSave(a); wlSyncBtn(); wlBadge();
+}
+function wlRemove(cas){ wlSave(wlLoad().filter(x=>x.cas!==cas)); wlSyncBtn(); wlBadge(); wlRender(); }
+function wlBadge(){
+  const b=$("#wlCount"); if(b){ const n=wlLoad().length; b.textContent=n?n:""; b.style.display=n?"":"none"; }
+}
+function wlSyncBtn(){
+  const b=$("#wlAdd"); if(!b) return;
+  const on=wlHas(Q);
+  b.textContent = on ? "✓ 수집 대상에 있음" : "＋ 수집 대상에 추가";
+  b.classList.toggle("ghost", on);
+  b.disabled = on;
+}
+function wlExport(){
+  const a=wlLoad();
+  if(!a.length){ alert("수집 대상 목록이 비어 있습니다."); return; }
+  // 크롤러는 텍스트 어디에 있든 CAS 형태를 찾아내므로 주석을 같이 넣어도 된다.
+  const body=["# 수집 대상 목록 — 유해성 조회 콘솔에서 내보냄",
+              `# 내보낸 시각: ${new Date().toLocaleString("ko-KR")}  (${a.length}건)`,
+              "# 사용법: py scripts/crawl_chem.py --file 이파일 --stale 30",
+              ""].concat(a.map(x=>`${x.cas}\t${x.name||""}\t(추가 ${x.at})`)).join("\r\n");
+  const blob=new Blob([body],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob), el=document.createElement("a");
+  el.href=url; el.download=`대상물질_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(el); el.click(); el.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+function wlAddCurrent(){
+  // 물질명은 식별 카드 제목에서 가져온다(없으면 CAS 만 담는다).
+  const el=$("#idname");
+  let nm="";
+  if(el && el.firstChild && el.firstChild.nodeType===3) nm=el.firstChild.textContent.trim();
+  wlAdd(Q, nm===Q?"":nm);
+}
+function openWatchlist(){ $("#wlModal").classList.add("show"); wlRender(); }
+function closeWatchlist(){ $("#wlModal").classList.remove("show"); }
+function wlRender(){
+  const a=wlLoad(), box=$("#wlBody"); if(!box) return;
+  if(!a.length){ box.innerHTML=`<div class="cwno">아직 담은 물질이 없습니다.<br>
+    <span class="src">조회 결과 화면에서 <b>＋ 수집 대상에 추가</b>를 누르면 여기에 쌓입니다.</span></div>`; return; }
+  box.innerHTML=`<table class="cwtbl"><thead><tr><th style="width:120px">CAS No.</th><th>물질명</th>
+      <th style="width:120px">추가한 때</th><th style="width:44px"></th></tr></thead><tbody>
+    ${a.map(x=>`<tr><td class="mono">${x.cas}</td><td>${x.name||"-"}</td>
+      <td class="src">${x.at}</td>
+      <td><button class="mclose" title="빼기" onclick="wlRemove('${x.cas}')">✕</button></td></tr>`).join("")}
+    </tbody></table>`;
+}
+
 /* 실시간 조회 좌측 목록 — 1~5번. 누르면 우측 내용만 바뀐다(자료는 이미 다 채워져 있다). */
 const LIVE_SECTIONS=[
   [1,"화학물질 기본정보","자동 조회"],
@@ -735,7 +821,9 @@ function shell(q){
     <div class="struct" id="struct"><div class="ph">구조식<br>불러오는 중…</div></div>
     <div class="idmain"><div class="idname" id="idname">${Q}<small>AI 조회 중…</small></div>
     <div class="idkv" id="idkv"><div class="cell"><div class="k">상태</div><div class="v"><span class="loading" style="padding:0"><span class="spin"></span>조회 중</span></div></div></div></div>
-  </div><div class="source-note" id="idsrc"></div></div>
+  </div><div class="source-note" id="idsrc"></div>
+  <div class="wlrow"><button class="mbtn" id="wlAdd" onclick="wlAddCurrent()">＋ 수집 대상에 추가</button>
+    <span class="src">매일 돌리는 크롤 목록에 이 물질을 담아 둡니다.</span></div></div>
   <div class="modebar">
     <button class="modebtn on" id="modeLive" onclick="setMode('live')">실시간 조회<span>1~5번 항목 · 조회할 때 직접 수집</span></button>
     <button class="modebtn" id="modeCrawl" onclick="setMode('crawl')">수집 자료<span id="modeCrawlSub">크롤링 · 소스별</span></button>
@@ -759,6 +847,7 @@ function shell(q){
     </div></div></div>
   <div class="disclaimer">참고자료 우선순위: 1) CAS Common Chemistry 2) PubChem. 1·3·4·5번(용도정보)은 서버가 CAS Common Chemistry·PubChem·국내 고시·화학물질정보처리시스템(KREACH) 대조로 채웁니다. 기존/신규화학물질 판단은 CAS No. 입력일 때만 자동 수행합니다(물질명은 혼합물 오판 방지를 위해 수동 확인 안내). 2·5번의 나머지 항목은 개방형 API가 없는 정부 DB라 자동 링크·AI 생성으로 연결합니다. 소스별 원자료는 상단 '수집 자료' 탭에서 확인하세요.</div>`;
   showSection(1);          // 분할 화면은 1번부터 보여준다
+  wlSyncBtn();             // 이미 담아둔 물질이면 버튼을 비활성으로
   window.scrollTo({top:0,behavior:"instant"});
 }
 
@@ -1137,9 +1226,12 @@ let pickedFile=null;
 function openStruct(){ structModal.classList.add("show"); }
 function closeStruct(){ structModal.classList.remove("show"); }
 $("#structBtn").addEventListener("click",openStruct);
+$("#wlBtn").addEventListener("click",openWatchlist);
+$("#wlModal").addEventListener("click",e=>{ if(e.target===$("#wlModal")) closeWatchlist(); });
+wlBadge();   // 첫 화면에서 담아둔 개수 표시
 $("#structClose").addEventListener("click",closeStruct);
 structModal.addEventListener("click",e=>{ if(e.target===structModal) closeStruct(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeStruct(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeStruct(); closeWatchlist(); } });
 
 function structTab(which){
   const up=which==="up";
