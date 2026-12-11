@@ -1102,7 +1102,7 @@
  },
  "_meta": {
   "version": 1,
-  "updated_at": "2026-12-11 08:33"
+  "updated_at": "2026-12-11 13:46"
  },
  "7790-21-8": {
   "collected_at": "2026-12-11 08:26",
@@ -4403,6 +4403,5270 @@
     "url": "https://episuite.dev/",
     "content": "0 mmHg (모델추정 0 mmHg)",
     "at": "2026-12-11 08:33"
+   }
+  ],
+  "errors": {}
+ },
+ "75-54-7": {
+  "collected_at": "2026-12-11 09:58",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "Methyldichlorosilane",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "Methyl-dichlorsilan · Dichlorohydridomethylsilicon · RefChem:818563 · DTXCID906413 · 4RYT75289H · Dichloromethylsilane · DTXSID5026413 · LS-50",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "dichloro(methyl)silane",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "CH4Cl2Si",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "115.03",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "200-877-1",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "NWKBSEBOBPHMKL-UHFFFAOYSA-N",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6376",
+    "content": "6376",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "국내고시",
+    "item": "유해성심사",
+    "source": "유해성심사결과 고시",
+    "result": "있음",
+    "url": "",
+    "content": "[2020-250] 인체급성유해성물질에 해당함 / o 분류 및 표시\n- 인화성 액체(2.6) 구분 2\n- 물반응성 물질 및 혼합물(2.12) 구분 1\n- 급성독성-경구(3.1) 구분 4\n- 급성독성-흡입(3.1) 구분 3\n- 피부 부식성/자극성(3.2) 구분 1\no 그밖에 안전관리에 필요한 사항\n- 유해화학물질 영업허가 등 화학물질관리법에 따른 규정을 준수할 것",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질의 유해성심사결과 고시",
+    "result": "해당",
+    "url": "",
+    "content": "인체등유해성물질 인체급성유해성물질에 해당함",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질 지정 마스터(기후에너지환경부 자료)",
+    "result": "해당",
+    "url": "",
+    "content": "유독물질 인체급성유해성 (번호 2020-1-979(신규화학물질))",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질 지정 마스터(기후에너지환경부 자료)",
+    "result": "해당",
+    "url": "",
+    "content": "사고대비물질 번호 91",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정 상세",
+    "source": "고시 대조",
+    "result": "있음",
+    "url": "",
+    "content": "유독물질 : 인체급성유해성 : 25% / 사고대비물질 : 메틸디클로로실란 및 이를 10% 이상 함유한 혼합물",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "인화성 액체 / 2 / H225",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "물반응성 물질 및 혼합물 / 1 / H260",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 4 / H302",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-흡입 / 3 / H331",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 1 / H314",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "인화성 액체 / 2 / H225",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "물반응성 물질 및 혼합물 / 1 / H260",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 4 / H302",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-흡입 / 3 / H331",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 1 / H314",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "심한 눈 손상/눈 자극성 / 1 / H318",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "생식세포 변이원성 / 분류되지 않음 / ",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "특정 표적장기 독성-1회 노출 / 3(호흡기자극) / H335",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "수생환경 유해성-급성 / 분류되지 않음 / ",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "수생환경 유해성-만성 / 분류되지 않음 / ",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "오존층 유해성 / 분류되지 않음 / ",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "인화성 액체 / 2 / H225",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "물반응성 물질 및 혼합물 / 1 / H260",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 4 / H302",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-흡입 / 3 / H331",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 1A / H314",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C004-688-19A&bcPtn=0&shMd=0&txNumSh=NzUtNTQtNw==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C004-688-19A Dichloro(methyl)silane CH4Cl2Si",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "Dichloromethylsilane",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=190817d5-2296-f111-8075-00224896a864",
+    "content": "Skin sensitization - category 1 · H317 · May cause an allergic skin reaction.",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=190817d5-2296-f111-8075-00224896a864",
+    "content": "Carcinogenicity - category 1A · H350i · May cause cancer by inhalation",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=190817d5-2296-f111-8075-00224896a864",
+    "content": "Specific target organ toxicity (repeated exposure) - category 1 · H372 · Causes damage to organs through prolonged or repeated exposure",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "Hazardous Substances Data Bank (HSDB)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "log Kow = 1.7 at 25 °C",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "CAMEO Chemicals",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "106.7 °F at 760 mmHg (USCG, 1999)",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "Hazardous Substances Data Bank (HSDB)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "41 °C",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "41 °C",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "429.0 [mmHg]",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "Hazardous Substances Data Bank (HSDB)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "429 mm Hg at 25 °C",
+    "at": "2026-12-11 09:58"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "Vapor pressure, kPa at 20 °C: 47.1",
+    "at": "2026-12-11 09:58"
+   }
+  ],
+  "errors": {}
+ },
+ "1883769-74-1": {
+  "collected_at": "2026-12-11 09:59",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "국내고시",
+    "item": "유해성심사",
+    "source": "유해성심사결과 고시",
+    "result": "있음",
+    "url": "",
+    "content": "[2018-565] 기타 / o 분류 및 표시\n- 적용 불가\no 그밖에 안전관리에 필요한 사항\n- 없음",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "68611-34-7": {
+  "collected_at": "2026-12-11 09:59",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-흡입 / 2 / H330",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "심한 눈 손상/눈 자극성 / 2A / H319",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "호흡기 과민성 / 1 / H334",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "특정 표적장기 독성-1회 노출 / 3 / H335,H336",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "2. 접착제ㆍ결합제 (AdhesiveㆍBinding agents)",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C015-137-13A&bcPtn=0&shMd=0&txNumSh=Njg2MTEtMzQtNw==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C015-137-13A Isocyanate terminated polymer of 1,3-diisocyanato(methyl)benzene / alpha-hydro-omega-hydroxypoly[oxy(methylethylene)] / alpha,alpha',alpha''-propane-1,2,3-triyltris{omega-hydroxypoly[oxy(methylethylene)]} (C9H6N2O2.(C3H6O)nH2O.(C3H6O)n(C3H6O)n(C3H6O)nC3H8O3)x",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=fc45e8bb-2296-f111-8075-6045bdc431aa",
+    "content": "Skin irritation - category 2 · H315 · Causes skin irritation",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=fc45e8bb-2296-f111-8075-6045bdc431aa",
+    "content": "Skin sensitization - category 1 · H317 · May cause an allergic skin reaction.",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=fc45e8bb-2296-f111-8075-6045bdc431aa",
+    "content": "Eye irritation - category 2A · H319 · Causes serious eye irritation",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=fc45e8bb-2296-f111-8075-6045bdc431aa",
+    "content": "Acute toxicity (inhalation) - category 2 · H330 · Fatal if inhaled",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=fc45e8bb-2296-f111-8075-6045bdc431aa",
+    "content": "Respiratory sensitisation - category 1 · H334 · May cause allergy or asthma symptoms or breathing difficulties if inhaled",
+    "at": "2026-12-11 09:59"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=fc45e8bb-2296-f111-8075-6045bdc431aa",
+    "content": "Specific target organ toxicity (single exposure) - category 3 · H335 · May cause respiratory irritation",
+    "at": "2026-12-11 09:59"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "2410292-24-7": {
+  "collected_at": "2026-12-11 10:01",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "4835-96-5": {
+  "collected_at": "2026-12-11 10:01",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11031110",
+    "content": "l-Menthyl acrylate",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11031110",
+    "content": "L-MENTHYLACRYLATE · MFCD00080539 · (1R,2S,5R)-2-isopropyl-5-methylcyclohexyl acrylate · (-)-MENTHYL ACRYLATE · L-Menthyl acrylate, 97% · SCHEMBL17204731 · DTXSID601358775 · Q63395854",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11031110",
+    "content": "[(1R,2S,5R)-5-methyl-2-propan-2-ylcyclohexyl] prop-2-enoate",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11031110",
+    "content": "C13H22O2",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11031110",
+    "content": "210.31",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11031110",
+    "content": "XJBRSZAYOKVFRH-GRYCIOLGSA-N",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11031110",
+    "content": "11031110",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:01"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:01"
+   }
+  ],
+  "errors": {}
+ },
+ "31898-68-7": {
+  "collected_at": "2026-12-11 10:02",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11469419",
+    "content": "2,2-Bis(trifluoromethyl)oxirane",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11469419",
+    "content": "DTXSID80953823 · 2,2-bis[trifluoromethyl]oxirane · RefChem:440859 · DTXCID901381864 · Oxirane,2,2-bis(trifluoromethyl)- · Oxirane, 2,2-bis(trifluoromethyl)- · MFCD07784232 · 3,3,3-Trifluoro-2-(trifluoromethyl)-1,2-propenoxide",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11469419",
+    "content": "2,2-bis(trifluoromethyl)oxirane",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11469419",
+    "content": "C4H2F6O",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11469419",
+    "content": "180.05",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11469419",
+    "content": "NYZSKEULTVZUAW-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11469419",
+    "content": "11469419",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "인화성 액체 / 3 / H226",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-흡입 / 4 / H332",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 2 / H315",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   }
+  ],
+  "errors": {}
+ },
+ "935279-75-7": {
+  "collected_at": "2026-12-11 10:02",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86612200",
+    "content": "Sodium 1,1,3,3,3-pentafluoro-2-hydroxypropane-1-sulfonate",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86612200",
+    "content": "sodium 1,1,3,3,3-pentafluoro-2-hydroxypropanesulfonate · SCHEMBL482857 · MFCD35133334 · AS-92423 · SY326148 · H56923 · F575599 · sodium 1,1,3,3,3-pentafluoro-2-hydroxy-propanesulfonate",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86612200",
+    "content": "sodium 1,1,3,3,3-pentafluoro-2-hydroxypropane-1-sulfonate",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86612200",
+    "content": "C3H2F5NaO4S",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86612200",
+    "content": "252.09",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86612200",
+    "content": "MCTUECRIKRXPET-UHFFFAOYSA-M",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/86612200",
+    "content": "86612200",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:02"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:02"
+   }
+  ],
+  "errors": {}
+ },
+ "2978784-04-0": {
+  "collected_at": "2026-12-11 10:03",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/169053270",
+    "content": "2-Chlorophenanthro[2,3-b]benzofuran",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/169053270",
+    "content": "SCHEMBL26217542",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/169053270",
+    "content": "19-chloro-10-oxapentacyclo[11.8.0.03,11.04,9.016,21]henicosa-1,3(11),4,6,8,12,14,16(21),17,19-decaene",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/169053270",
+    "content": "C20H11ClO",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/169053270",
+    "content": "302.8",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/169053270",
+    "content": "GDQWWNJEHDSJQU-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/169053270",
+    "content": "169053270",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   }
+  ],
+  "errors": {}
+ },
+ "114601-77-3": {
+  "collected_at": "2026-12-11 10:03",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C008-346-00A&bcPtn=0&shMd=0&txNumSh=MTE0NjAxLTc3LTM=&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C008-346-00A Ammonium bis(fluorosulfonyl)azanide F2H4N2O4S2",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:03"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:03"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "147398-31-0": {
+  "collected_at": "2026-12-11 10:04",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C007-992-40A&bcPtn=0&shMd=0&txNumSh=MTQ3Mzk4LTMxLTA=&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C007-992-40A Polymer of 3-hydroxybutanoic acid / 3-hydroxyhexanoic acid -",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:04"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:04"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "3091803-31-2": {
+  "collected_at": "2026-12-11 10:06",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "50. 계면활성제ㆍ표면활성제 (Surface-active agents)",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "325991-26-2": {
+  "collected_at": "2026-12-11 10:06",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/21954474",
+    "content": "2-(Adamantan-1-yl)butan-2-yl methacrylate",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/21954474",
+    "content": "2-(1-adamantyl)butan-2-yl 2-methylprop-2-enoate · SCHEMBL1143635 · DTXSID201387180 · DS-021887 · 1-Methyl-1-Ethyl-1-Adamantylmethanol Methacrylate",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/21954474",
+    "content": "2-(1-adamantyl)butan-2-yl 2-methylprop-2-enoate",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/21954474",
+    "content": "C18H28O2",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/21954474",
+    "content": "276.4",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/21954474",
+    "content": "VETHGFSIJSVUSX-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/21954474",
+    "content": "21954474",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 분류되지 않음 / ",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C008-400-99A&bcPtn=0&shMd=0&txNumSh=MzI1OTkxLTI2LTI=&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C008-400-99A 2-(1-Adamantyl)butan-2-yl methacrylate C18H28O2",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:06"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:06"
+   }
+  ],
+  "errors": {}
+ },
+ "90506-69-7": {
+  "collected_at": "2026-12-11 10:07",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 4 / H302",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 1B / H314",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "심한 눈 손상/눈 자극성 / 1 / H318",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C023-857-02A&bcPtn=0&shMd=0&txNumSh=OTA1MDYtNjktNw==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C023-857-02A Phosphoric acid, mono- and bis(2-ethylhexyl) esters -",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "2665-13-6": {
+  "collected_at": "2026-12-11 10:07",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "Tri(butylene glycol) biborate",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "Biobor · Biobor jf · CCRIS 808 · BORESTER 36 · OO5501V2AU · DTXSID0032528 · 1,3-BUTYLENE GLYCOL BIS(4-METHYL-1,3,2-DIOXABORINANE) · RefChem:898955",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "4-methyl-2-[4-[(4-methyl-1,3,2-dioxaborinan-2-yl)oxy]butan-2-yloxy]-1,3,2-dioxaborinane",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "C12H24B2O6",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "285.9",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "220-198-4",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "RCIYLEACODIIKU-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62455",
+    "content": "62455",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "14. 부식방지제 (Corrosion inhibitors)",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C012-609-68A&bcPtn=0&shMd=0&txNumSh=MjY2NS0xMy02&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C012-609-68A 1,3-Bis[(4-methyl-1,3,2-dioxaborinan-2-yl)oxy]butane C12H24B2O6",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "-1.6379 (모델추정 -1.6379)",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "323.226 °C (모델추정 323.226 °C)",
+    "at": "2026-12-11 10:07"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0.0003 mmHg (모델추정 0.0003 mmHg)",
+    "at": "2026-12-11 10:07"
+   }
+  ],
+  "errors": {}
+ },
+ "1959631-07-2": {
+  "collected_at": "2026-12-11 10:08",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "2377798-35-9": {
+  "collected_at": "2026-12-11 10:08",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156561160",
+    "content": "Schembl30746679",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156561160",
+    "content": "SCHEMBL23605740 · SY509671 · 2-(3-Biphenylyl)-4-(2-bromophenyl)-6-phenyl-1,3,5-triazine",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156561160",
+    "content": "2-(2-bromophenyl)-4-phenyl-6-(3-phenylphenyl)-1,3,5-triazine",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156561160",
+    "content": "C27H18BrN3",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156561160",
+    "content": "464.4",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156561160",
+    "content": "RBEYZYIFMDVMLR-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156561160",
+    "content": "156561160",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:08"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:08"
+   }
+  ],
+  "errors": {}
+ },
+ "55919-77-2": {
+  "collected_at": "2026-12-11 10:09",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "2-Propenoic acid, 3-hydroxy-2,2-bis(hydroxymethyl)propyl ester",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "RefChem:482073 · 3-Hydroxy-2,2-bis(hydroxymethyl)propyl acrylate · pentaerythritol acrylate · [3-hydroxy-2,2-bis(hydroxymethyl)propyl] prop-2-enoate · pentaerythritol monoacrylate · SCHEMBL123908 · DTXSID70204518 · 3-HYDROXY-2,2-BIS(HYDROXYMETHYL)PROPYL PROP-2-ENOATE",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "[3-hydroxy-2,2-bis(hydroxymethyl)propyl] prop-2-enoate",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "C8H14O5",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "190.19",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "259-906-1",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "ZCZFEIZSYJAXKS-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91938",
+    "content": "91938",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "국내고시",
+    "item": "유해성심사",
+    "source": "유해성심사결과 고시",
+    "result": "있음",
+    "url": "",
+    "content": "[2021-190] 인체급성유해성물질에 해당함 / o 분류 및 표시\n- 급성독성-경구(3.1) 구분 3\no 그밖에 안전관리에 필요한 사항\n- 유해화학물질 영업허가 등 화학물질관리법에 따른 규정을 준수할 것",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질의 유해성심사결과 고시",
+    "result": "해당",
+    "url": "",
+    "content": "인체등유해성물질 인체급성유해성물질에 해당함",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고·등록",
+    "source": "화학물질정보처리시스템",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C009-690-66A&bcPtn=0&shMd=0&txNumSh=NTU5MTktNzctMg==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C009-690-66A 3-Hydroxy-2,2-bis(hydroxymethyl)propyl acrylate C8H14O5",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "-0.4069 (모델추정 -0.4069)",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "339.075 °C (모델추정 339.075 °C)",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0 mmHg (모델추정 0 mmHg)",
+    "at": "2026-12-11 10:09"
+   }
+  ],
+  "errors": {}
+ },
+ "53417-29-1": {
+  "collected_at": "2026-12-11 10:09",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "2-Propenoic acid, 1,1'-(2,2-bis(hydroxymethyl)-1,3-propanediyl) ester",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "RefChem:479078 · Pentaerythritol diacrylate · 2,2-Bis(hydroxymethyl)-1,3-propanediyl diacrylate · 2,2-bis(acryloyloxymethyl)-1,3-propanediol · S9UAP2JY9M · SCHEMBL274920 · 2,2-Bis(hydroxymethyl)propane-1,3-diyl diprop-2-enoate · DTXSID70968087",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "[2,2-bis(hydroxymethyl)-3-prop-2-enoyloxypropyl] prop-2-enoate",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "C11H16O6",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "244.24",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "258-545-7",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "CQHKDHVZYZUZMJ-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/93284",
+    "content": "93284",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "국내고시",
+    "item": "유해성심사",
+    "source": "유해성심사결과 고시",
+    "result": "있음",
+    "url": "",
+    "content": "[2021-190] 인체급성유해성물질에 해당함 / o 분류 및 표시\n- 급성독성-경구(3.1) 구분 3\no 그밖에 안전관리에 필요한 사항\n- 유해화학물질 영업허가 등 화학물질관리법에 따른 규정을 준수할 것",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질의 유해성심사결과 고시",
+    "result": "해당",
+    "url": "",
+    "content": "인체등유해성물질 인체급성유해성물질에 해당함",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고·등록",
+    "source": "화학물질정보처리시스템",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C007-204-16A&bcPtn=0&shMd=0&txNumSh=NTM0MTctMjktMQ==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C007-204-16A 2,2-Bis(hydroxymethyl)propane-1,3-diyl diacrylate C11H16O6",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "-0.0468 (모델추정 -0.0468)",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "338.966 °C (모델추정 338.966 °C)",
+    "at": "2026-12-11 10:09"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0 mmHg (모델추정 0 mmHg)",
+    "at": "2026-12-11 10:09"
+   }
+  ],
+  "errors": {}
+ },
+ "3524-68-3": {
+  "collected_at": "2026-12-11 10:10",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "Pentaerythritol triacrylate",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "PETA · Pentaerythrityl triacrylate · Gafgard 233 · Kayarad PET 30 · Sartomer SR 444 · Tetramethylolmethane triacrylate · Setalux UV 2242 · Aronix M 305",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "[2-(hydroxymethyl)-3-prop-2-enoyloxy-2-(prop-2-enoyloxymethyl)propyl] prop-2-enoate",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "C14H18O7",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "298.29",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "222-540-8",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "HVVWZTWDBSEWIH-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/19042",
+    "content": "19042",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "기존화학물질",
+    "url": "",
+    "content": "KE-No. KE-29581 (가목) 2-Propenoic acid 2-(hydroxymethyl)-2-[[(1-oxo-2-propenyl)oxy]methyl]-1,3-propane",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "유해성심사",
+    "source": "유해성심사결과 고시",
+    "result": "있음",
+    "url": "",
+    "content": "[2021-190] 인체급성유해성물질에 해당함 / o 분류 및 표시\n- 급성독성-경구(3.1) 구분 3\no 그밖에 안전관리에 필요한 사항\n- 유해화학물질 영업허가 등 화학물질관리법에 따른 규정을 준수할 것",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "기존화학물질 고시 가목",
+    "result": "해당",
+    "url": "",
+    "content": "기존화학물질 고유번호 KE-29581",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질의 유해성심사결과 고시",
+    "result": "해당",
+    "url": "",
+    "content": "인체등유해성물질 인체급성유해성물질에 해당함",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고·등록",
+    "source": "화학물질정보처리시스템",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C005-516-60A&bcPtn=0&shMd=0&txNumSh=MzUyNC02OC0z&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C005-516-60A 2-[(Acryloyloxy)methyl]-2-(hydroxymethyl)propane-1,3-diyl diacrylate C14H18O7",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "펜타에리트리톨 트리아크릴산(PENTAERYTHRITOL TRIACRYLATE)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=05fcfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Skin irritation - category 2 · H315 · Causes skin irritation",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=05fcfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Skin sensitization - category 1 · H317 · May cause an allergic skin reaction.",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=05fcfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Eye irritation - category 2 · H319 · Causes serious eye irritation",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "CAMEO Chemicals",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "401 to 419 °F at 760 mmHg (Detonates) (NTP, 1992)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0.9069 (모델추정 0.9069)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(실측)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "205 °C (모델추정 355.805 °C)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0.0358 mmHg (모델추정 0.0358 mmHg)",
+    "at": "2026-12-11 10:10"
+   }
+  ],
+  "errors": {}
+ },
+ "4986-89-4": {
+  "collected_at": "2026-12-11 10:10",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "Pentaerythritol tetraacrylate",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "pentaerythrityl tetraacrylate · 50LIA3DGN1 · DTXSID8042264 · DTXCID6022264 · RefChem:859747 · Tetrameth · 2,2-Bis((acryloyloxy)methyl)propane-1,3-diyl diacrylate · Pentaerythritol Tetraacrylate (stabilized with MEHQ)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "[3-prop-2-enoyloxy-2,2-bis(prop-2-enoyloxymethyl)propyl] prop-2-enoate",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "C17H20O8",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "352.3",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "225-644-1",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "KNSXNCFKSZZHEA-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62556",
+    "content": "62556",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "기존화학물질",
+    "url": "",
+    "content": "KE-No. KE-29445 (가목) 2-Propenoic acid 2,2-bis[[(1-oxo-2-propenyl)oxy]methyl]-1,3-propanediyl ester ; ",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "유해성심사",
+    "source": "유해성심사결과 고시",
+    "result": "있음",
+    "url": "",
+    "content": "[2021-190] 인체급성유해성물질에 해당함 / o 분류 및 표시\n- 급성독성-경구(3.1) 구분 3\no 그밖에 안전관리에 필요한 사항\n- 유해화학물질 영업허가 등 화학물질관리법에 따른 규정을 준수할 것",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "기존화학물질 고시 가목",
+    "result": "해당",
+    "url": "",
+    "content": "기존화학물질 고유번호 KE-29445",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질의 유해성심사결과 고시",
+    "result": "해당",
+    "url": "",
+    "content": "인체등유해성물질 인체급성유해성물질에 해당함",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고·등록",
+    "source": "화학물질정보처리시스템",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C005-518-86A&bcPtn=0&shMd=0&txNumSh=NDk4Ni04OS00&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C005-518-86A 2,2-Bis[(acryloyloxy)methyl]propane-1,3-diyl diacrylate C17H20O8",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "펜타시약 테트라크릴산염(PENTAERYTHRITOL TETRACRYLATE)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=10fcfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Skin irritation - category 2 · H315 · Causes skin irritation",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=10fcfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Skin sensitization - category 1 · H317 · May cause an allergic skin reaction.",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=10fcfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Eye irritation - category 2 · H319 · Causes serious eye irritation",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "SangsterLogP",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "2.23",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(실측)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "2.11 (모델추정 2.267)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "372.468 °C (모델추정 372.468 °C)",
+    "at": "2026-12-11 10:10"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0 mmHg (모델추정 0 mmHg)",
+    "at": "2026-12-11 10:10"
+   }
+  ],
+  "errors": {}
+ },
+ "90244-89-6": {
+  "collected_at": "2026-12-11 10:11",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 과민성 / 1 / H317",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "수생환경 유해성-만성 / 2 / H411",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "37. 향료 (Odor agents)",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C023-757-31A&bcPtn=0&shMd=0&txNumSh=OTAyNDQtODktNg==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C023-757-31A Cistus labdaniferus, ext., sapond. -",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "85702-90-5": {
+  "collected_at": "2026-12-11 10:11",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "2,9,11,13-Tetraazanonadecanethioic acid, 19-isocyanato-11-(6-isocyanatohexyl)-10,12-dioxo-, S-(3-(trimethoxysilyl)propyl) ester",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "EC 402-290-8 · DTXSID6072924 · RefChem:446524 · DTXCID3048491 · SCHEMBL31734300 · IUUDMTXXKNFQGD-UHFFFAOYSA-N · NS00122377",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "S-(3-trimethoxysilylpropyl) N-[6-[[6-isocyanatohexyl(6-isocyanatohexylcarbamoyl)carbamoyl]amino]hexyl]carbamothioate",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "C29H54N6O8SSi",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "674.9",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "695-688-8",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "IUUDMTXXKNFQGD-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/174502",
+    "content": "174502",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "인화성 액체 / 3 / H226",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 분류되지 않음 / ",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "호흡기 과민성 / 1 / H334",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 과민성 / 1 / H317",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "생식세포 변이원성 / 분류되지 않음 / ",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "수생환경 유해성-급성 / 분류되지 않음 / ",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "인화성 액체 / 3 / H226",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "호흡기 과민성 / 1 / H334",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 과민성 / 1 / H317",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "인화성 액체 / 3 / H226",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "호흡기 과민성 / 1 / H334",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "수생환경 유해성-만성 / 4 / H413",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "2. 접착제ㆍ결합제 (AdhesiveㆍBinding agents)",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C015-911-51A&bcPtn=0&shMd=0&txNumSh=ODU3MDItOTAtNQ==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C015-911-51A 2,9,11,13-Tetraazanonadecanethioic acid, 19-isocyanato-11-(6-isocyanatohexyl)-10,12-dioxo-, S-[3-(trimethoxysilyl)propyl] ester C29H54N6O8SSi",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "S-(3-trimethoxysilyl)propyl 19-isocyanato-11-(6-isocyanatohexyl)-10,12-dioxo-2,9,11,13-tetraazanonadecanethioate",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b4fbfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Skin sensitization - category 1 · H317 · May cause an allergic skin reaction.",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b4fbfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Respiratory sensitisation - category 1 · H334 · May cause allergy or asthma symptoms or breathing difficulties if inhaled",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "있음",
+    "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b4fbfab8-2296-f111-8075-7ced8d32f5e5",
+    "content": "Flammable liquid - category 3 · H226 · Flammable liquid and vapour",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "7.8227 (모델추정 7.8227)",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "842.28 °C (모델추정 842.28 °C)",
+    "at": "2026-12-11 10:11"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0 mmHg (모델추정 0 mmHg)",
+    "at": "2026-12-11 10:11"
+   }
+  ],
+  "errors": {}
+ },
+ "28473-19-0": {
+  "collected_at": "2026-12-11 10:12",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "Decanedioic acid, 1,10-diisodecyl ester",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "Diisodecyl sebacate · EC 249-047-0 · RefChem:585383 · bis(8-methylnonyl) decanedioate · SCHEMBL250257 · OAXZVLMNNOOMGN-UHFFFAOYSA-N · NS00002348",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "bis(8-methylnonyl) decanedioate",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "C30H58O4",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "482.8",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "249-047-0",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "OAXZVLMNNOOMGN-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119968",
+    "content": "119968",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 분류되지 않음 / ",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "수생환경 유해성-급성 / 분류되지 않음 / ",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "35. 윤활유 및 첨가제 (Lubricants and additives)",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C009-641-18A&bcPtn=0&shMd=0&txNumSh=Mjg0NzMtMTktMA==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C009-641-18A Diisodecyl decanedioate C30H58O4",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "12.0442 (모델추정 12.0442)",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "472.044 °C (모델추정 472.044 °C)",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0 mmHg (모델추정 0 mmHg)",
+    "at": "2026-12-11 10:12"
+   }
+  ],
+  "errors": {}
+ },
+ "3029330-11-5": {
+  "collected_at": "2026-12-11 10:12",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "50. 계면활성제ㆍ표면활성제 (Surface-active agents)",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:12"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:12"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "919004-95-8": {
+  "collected_at": "2026-12-11 10:13",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156780856",
+    "content": "Ammonium 2a{[difluoro(trifluoromethoxy)methoxy]difluoromethoxy}a2,2adifluoroacetate",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156780856",
+    "content": "DTXSID501034126",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156780856",
+    "content": "azanium 2-[[difluoro(trifluoromethoxy)methoxy]-difluoromethoxy]-2,2-difluoroacetate",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156780856",
+    "content": "C5H4F9NO5",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156780856",
+    "content": "329.07",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156780856",
+    "content": "FEQZNDANIXWBOT-UHFFFAOYSA-N",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/156780856",
+    "content": "156780856",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "50. 계면활성제ㆍ표면활성제 (Surface-active agents)",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   }
+  ],
+  "errors": {}
+ },
+ "26247-06-3": {
+  "collected_at": "2026-12-11 10:13",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C011-468-72A&bcPtn=0&shMd=0&txNumSh=MjYyNDctMDYtMw==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C011-468-72A Poly[iminobutane-1,4-diylimino(1,10-dioxodecane-1,10-diyl)] -",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:13"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:13"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "2829271-24-9": {
+  "collected_at": "2026-12-11 10:14",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "33. 중간체 (Intermediates)",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "없음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/srhInput",
+    "content": "",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 10:14"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 10:14"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "58421-55-9": {
+  "collected_at": "2026-12-11 13:45",
+  "rows": [
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경구 / 분류되지 않음 / ",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "급성 독성-경피 / 분류되지 않음 / ",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 2 / H315",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "심한 눈 손상/눈 자극성 / 2 / H319",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 과민성 / 1 / H317",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "생식세포 변이원성 / 1B / H340",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "생식독성 / 2 / H361",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "수생환경 유해성-만성 / 2 / H411",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 2 / H315",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 과민성 / 1 / H317",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 2 / H315",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 과민성 / 1 / H317",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "2. 접착제ㆍ결합제 (AdhesiveㆍBinding agents)",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C005-541-14A&bcPtn=0&shMd=0&txNumSh=NTg0MjEtNTUtOQ==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C005-541-14A Polymer of 2-(chloromethyl)oxirane / methylenediphenol (C3H5ClO.C13H12O2)x",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "Epoxy resin intermediate (reaction products of methylene bisphenol and chloromethyl oxirance)",
+    "at": "2026-12-11 13:45"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 13:45"
+   }
+  ],
+  "errors": {
+   "identity": "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+  }
+ },
+ "13859-65-9": {
+  "collected_at": "2026-12-11 13:46",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "Tetrakis(trifluorophosphine)nickel",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "tetrakis(trifluorophosphane)nickel · DTXSID90160723 · (Ni(PF3)4) · [Ni(PF3)4] · RefChem:188747 · DTXCID4083214 · tetrakis(trifluoridophosphorus)nickel · tetrakis(phosphorus trifluoride)nickel",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "nickel;tetrakis(trifluorophosphane)",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "F12NiP4",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "410.569",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "237-597-4",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "TXBNRHVYQQTHJK-UHFFFAOYSA-N",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/83776",
+    "content": "83776",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "오존층 유해성 / 분류되지 않음 / ",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "55. 기타 (Others)",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C023-098-82A&bcPtn=0&shMd=0&txNumSh=MTM4NTktNjUtOQ==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C023-098-82A Tetrakis(trifluorophosphine)nickel F12NiP4",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "-2.3682 (모델추정 -2.3682)",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "567.567 °C (모델추정 567.567 °C)",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0 mmHg (모델추정 0 mmHg)",
+    "at": "2026-12-11 13:46"
+   }
+  ],
+  "errors": {}
+ },
+ "90-01-7": {
+  "collected_at": "2026-12-11 13:46",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "Salicyl Alcohol",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "2-HYDROXYBENZYL ALCOHOL · 2-(Hydroxymethyl)phenol · Saligenin · o-Hydroxybenzyl alcohol · Benzenemethanol, 2-hydroxy- · Saligenol · Diathesin · Salicylalkohol",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "2-(hydroxymethyl)phenol",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "C7H8O2",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "124.14",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "201-960-5",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "CQRYARSYNCAZFO-UHFFFAOYSA-N",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem (CAS Common Chemistry API 키 미설정)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5146",
+    "content": "5146",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "피부 부식성/자극성 / 2 / H315",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "심한 눈 손상/눈 자극성 / 2A / H319",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 유해성분류",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "특정 표적장기 독성-1회 노출 / 3 / H335,H336",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고 용도",
+    "source": "화학물질정보처리시스템",
+    "result": "있음",
+    "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
+    "content": "14. 부식방지제 (Corrosion inhibitors)",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "분류",
+    "source": "ECHA CHEM",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "없음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C006-337-54A&bcPtn=0&shMd=0&txNumSh=OTAtMDEtNw==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C006-337-54A Salicyl alcohol C7H8O2",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "있음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
+    "content": "더보기",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "SangsterLogP",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "0.56",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/",
+    "content": "0.000825 [mmHg]",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(실측)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0.73 (모델추정 0.5953)",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "260.578 °C (모델추정 260.578 °C)",
+    "at": "2026-12-11 13:46"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0.0004 mmHg (모델추정 0.0004 mmHg)",
+    "at": "2026-12-11 13:46"
    }
   ],
   "errors": {}
