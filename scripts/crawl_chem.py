@@ -7,6 +7,7 @@ PC에서 미리 모아 두고, 서버는 그 파일을 읽어 즉시 뿌린다(a
   py scripts/crawl_chem.py --file "D:\\받은파일함\\대상물질.xlsx"
   py scripts/crawl_chem.py --cas 71-43-2 108-88-3
   py scripts/crawl_chem.py --file 목록.xlsx --refresh      # 이미 모은 것도 다시
+  py scripts/crawl_chem.py --file 목록.txt --stale 30      # 새 물질 + 30일 지난 자료만 (매일 루틴용)
   py scripts/crawl_chem.py --file 목록.xlsx --limit 20     # 앞 20건만(시험용)
 
 특징:
@@ -118,6 +119,8 @@ async def main():
     ap.add_argument("--refresh", action="store_true", help="이미 수집한 것도 다시 수집")
     ap.add_argument("--limit", type=int, default=0, help="앞에서 N 건만")
     ap.add_argument("--delay", type=float, default=1.5, help="물질 사이 대기 초(기본 1.5)")
+    ap.add_argument("--stale", type=int, default=0, metavar="일수",
+                    help="수집한 지 N일이 지난 물질을 다시 수집(매일 돌리는 루틴용)")
     args = ap.parse_args()
 
     targets = list(args.cas)
@@ -139,12 +142,31 @@ async def main():
         except Exception:
             data = {}
 
-    todo = targets if args.refresh else [c for c in targets if c not in data]
+    if args.refresh:
+        todo, how = targets, "전체 재수집"
+    else:
+        todo = [c for c in targets if c not in data]
+        how = "새로 추가된 것만"
+        if args.stale:                      # 오래된 자료도 함께 다시 받는다
+            from datetime import datetime, timedelta
+            cutoff = datetime.now(store.KST) - timedelta(days=args.stale)
+            old = []
+            for c in targets:
+                rec = data.get(c)
+                if not rec or c in todo:
+                    continue
+                try:
+                    at = datetime.strptime(rec.get("collected_at", ""), "%Y-%m-%d %H:%M").replace(tzinfo=store.KST)
+                except Exception:
+                    at = None
+                if at is None or at < cutoff:
+                    old.append(c)
+            todo += old
+            how = f"새로 추가된 것 + {args.stale}일 지난 것({len(old)}건)"
     if args.limit:
         todo = todo[: args.limit]
 
-    print(f"대상 {len(targets)}건 / 수집할 것 {len(todo)}건"
-          f"{' (이미 수집된 것은 건너뜀)' if not args.refresh else ' (전체 재수집)'}")
+    print(f"대상 {len(targets)}건 / 수집할 것 {len(todo)}건 ({how})")
     if not todo:
         print("새로 수집할 물질이 없습니다.")
         return 0
