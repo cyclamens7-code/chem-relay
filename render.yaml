@@ -14,5 +14,11 @@ services:
         sync: false          # 공공데이터포털 인증키. 대시보드에서 직접 입력(깃허브에 저장 안 됨)
       - key: KECO_NCIS_URL
         value: https://apis.data.go.kr/B552584/kecoapi/ncissbstn
+      # 접속 잠금(HTTP Basic). 둘 다 채워야 켜지고, 비우면 공개 상태가 된다.
+      # 내부 검토용으로 쓰는 동안에는 반드시 설정할 것.
+      - key: AUTH_USER
+        sync: false
+      - key: AUTH_PASS
+        sync: false
       - key: CACHE_DIR
         value: /tmp/cache
