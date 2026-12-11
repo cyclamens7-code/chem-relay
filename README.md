@@ -32,6 +32,7 @@ Render 대시보드 → 서비스 → **Environment** 탭에서 직접 입력해
 | `KECO_API_KEY` | 선택 | 1번 기본정보의 **한국환경공단 공식 API**(KE번호·국문명·물질분류) — 없으면 해당 블록만 숨겨짐 |
 | `KECO_NCIS_URL` | 선택 | 위 API 엔드포인트. 기본값 `https://apis.data.go.kr/B552584/kecoapi/ncissbstn`. 포털에서 주소가 바뀌면 **코드 수정 없이** 이 값만 교체 |
 | `KECO_NCIS_PARAM` | 선택 | CAS 검색 파라미터명. 비워두면 `casNo` 등 후보를 자동 탐색하므로 보통 설정 불필요 |
+| `AUTH_USER` / `AUTH_PASS` | **내부용이면 필수** | 둘 다 채우면 전체 화면·API 에 브라우저 로그인창(HTTP Basic)이 걸린다. 하나라도 비면 **누구나 접근 가능한 공개 상태**가 된다. `/api/health` 만 배포 점검용으로 열려 있다 |
 
 값을 입력하고 저장하면 Render가 자동으로 재배포합니다.
 
