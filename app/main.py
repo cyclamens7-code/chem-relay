@@ -427,8 +427,12 @@ async def fetch_pubchem(q: str) -> dict:
         # 1) name/CAS -> CID
         try:
             d = await _get_json(client, f"{PC}/compound/name/{quote(q)}/cids/JSON")
-        except Exception:
-            return {"found": False}
+        except httpx.HTTPStatusError as e:
+            if e.response.status_code == 404:          # PubChem 에 없는 물질 — 실패가 아님
+                return {"found": False, "not_found": True}
+            return {"found": False, "error": f"HTTP {e.response.status_code}"}
+        except Exception as e:
+            return {"found": False, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
         cids = (d or {}).get("IdentifierList", {}).get("CID", [])
         if not cids:
             return {"found": False}

@@ -73,8 +73,9 @@ async def crawl_one(cas: str) -> tuple:
     identity = m.merge_identity(casc, pub)
     # 기본정보가 비면 물성(cid 필요)까지 연쇄로 비므로, 조용히 넘어가지 말고 남긴다.
     # PubChem 속도제한(503 PUGREST.ServerBusy)에 걸렸을 때가 대표적이다.
-    if not identity.get("cid") and not identity.get("title"):
-        ident_err = ident_err or "기본정보 조회 실패(PubChem 503/속도제한 가능성)"
+    # PubChem 에 아예 없는 물질(404)은 실패가 아니다 — 신규·특수 물질에 흔하다.
+    if not identity.get("cid") and not identity.get("title") and pub.get("error"):
+        ident_err = ident_err or f"기본정보 조회 실패(PubChem {pub['error']})"
 
     jobs = {
         "kreach":      m.fetch_kreach(cas=cas),
