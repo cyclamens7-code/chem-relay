@@ -13,8 +13,19 @@ if [ -f .env ]; then set -a; . ./.env; set +a; fi
 
 mkdir -p logs
 LOG="logs/crawl-$(date +%Y%m%d).log"
+
+# 동시에 두 번 돌지 않게 잠금(긴 수집이 다음 날 cron 과 겹치면 crawled.json 을 서로 덮어쓴다)
+LOCK="logs/.crawl.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  if [ -f "$LOCK/pid" ] && kill -0 "$(cat "$LOCK/pid")" 2>/dev/null; then
+    echo "$(date '+%F %T')  이전 크롤이 아직 실행 중(pid $(cat "$LOCK/pid")) — 이번 회차 건너뜀" >> "$LOG"
+    exit 0
+  fi
+  rm -rf "$LOCK"; mkdir "$LOCK"          # 남은 잠금(비정상 종료) 정리
+fi
+echo $$ > "$LOCK/pid"
 TMP="$(mktemp -t chemlist)"
-trap 'rm -f "$TMP"' EXIT
+trap 'rm -f "$TMP"; rm -rf "$LOCK"' EXIT
 
 # 대상 목록을 한 파일로 합친다. 엑셀은 CAS 만 뽑아서 붙인다.
 FOUND=0
