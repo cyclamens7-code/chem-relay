@@ -1,5 +1,5 @@
 """
-화학물질 유해성 중계 서버 (Synology DS218+ / Container Manager 용)
+화학물질 유해성 중계 서버 (chem-relay)
 ------------------------------------------------------------------
 역할
   1) 브라우저가 직접 못 부르는 공개 DB(PubChem 등)를 서버가 대신 조회 → CORS 우회
@@ -64,7 +64,10 @@ CACHE_TTL = 60 * 60 * 24 * 30                 # 30일
 
 PC  = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 PCV = "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view"
-UA  = {"User-Agent": "chem-relay/1.0 (self-hosted; Synology)"}
+UA  = {"User-Agent": "chem-relay/1.0"}
+# ECHA CHEM 은 Azure Application Gateway 가 비(非)브라우저 User-Agent 를 403 으로 막는다.
+# 업무용 내부 검토 목적(사용자 승인)으로 ECHA 요청에만 일반 브라우저 User-Agent 를 쓴다.
+ECHA_UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Accept": "application/json"}
 
 CAS_RE = re.compile(r"^\d{2,7}-\d{2}-\d$")
 H_RE   = re.compile(r"H\d{3}[A-Za-z]?(?:\+H\d{3})*")
@@ -163,10 +166,6 @@ def _load_designated():
     return out
 DESIGNATED = _load_designated()
 
-# 각 물질 결과물 엑셀의 '(참고) 분류표시' 시트(국외 DB별 유해성 분류·표시)를
-# scripts/build_classification_reference.py 로 미리 추출한 결과.
-# {CAS: {"name":..., "rows":[{"category","item","grade","db","source_url"}, ...]}}
-CLASSIFICATION_REF = _load_json("classification_reference.json")
 
 # US NTP 발암성 보고서(Report on Carcinogens, 15판) CASRN 목록.
 # 의회 보고서라 신규 발간 시에만 바뀌므로 scripts/build_ntp_roc.py 로 미리 추출해 둔다.
@@ -998,7 +997,7 @@ async def fetch_echa_clp(q: str) -> dict:
         return out
 
     try:
-        async with httpx.AsyncClient(timeout=20, headers=UA) as client:
+        async with httpx.AsyncClient(timeout=20, headers=ECHA_UA) as client:
             r = await client.get(f"{ECHA_CHEM_BASE}/api-substance/v1/substance",
                                   params={"pageIndex": 1, "pageSize": 1, "searchText": q})
             if r.status_code != 200:
@@ -1319,9 +1318,16 @@ async def fetch_kosha(cas: str) -> dict:
             soup = BeautifulSoup(r.text, "html.parser")
     except Exception:
         return empty
-    name_el = next((a for a in soup.find_all("a") if cas in soup.get_text() and a.get_text(strip=True)
-                     and "getDetail" in (a.get("href") or "")), None)
-    if not name_el or cas not in soup.get_text():
+    # 결과 페이지는 검색어(CAS)를 그대로 다시 보여주고, 결과가 없어도 '더보기'(getDetailLIst)
+    # 링크가 있으므로, CAS가 적힌 결과 표 행(tr) 안의 getDetail 링크만 등재로 인정한다.
+    def _hit(a):
+        href = a.get("href") or ""
+        if "getDetail" not in href or "getDetailLIst" in href or not a.get_text(strip=True):
+            return False
+        tr = a.find_parent("tr")
+        return bool(tr and cas in tr.get_text(" ", strip=True).split())
+    name_el = next((a for a in soup.find_all("a") if _hit(a)), None)
+    if not name_el:
         return empty
     return {"found": True, "name": name_el.get_text(strip=True), "record_url": KOSHA_SEARCH_URL}
 
@@ -1395,7 +1401,6 @@ async def api_chem(q: str = Query(..., min_length=1)):
             fb_ident = result.get("identity") or {}
             result["isomer_check"] = isomer_hydrate_check(
                 [fb_ident.get("title")] + list(fb_ident.get("other_names") or []), exclude_cas=fbcas)
-            result["classification_ref"] = (CLASSIFICATION_REF.get(fbcas) or {}).get("rows", [])
             result["kreach"] = await fetch_kreach(cas=fbcas)
             result["echa_clp"] = await fetch_echa_clp(fbcas)
             result["ntp"] = ntp_lookup(fbcas)
@@ -1408,7 +1413,6 @@ async def api_chem(q: str = Query(..., min_length=1)):
             result["notice"] = {"existing": {"is_existing": None}, "review": {"reviewed": False},
                                  "designated": [], "designated_detail": "", "name_query": True}
             result["isomer_check"] = {"matched": False, "candidates": []}
-            result["classification_ref"] = []
             result["kreach"] = {"implemented": True, "found": False, "reason": "name_query",
                                  "links": KREACH_LINKS}
             result["echa_clp"] = {"found": False, "harmonised": [], "industry": [], "record_url": None}
@@ -1445,7 +1449,6 @@ async def api_chem(q: str = Query(..., min_length=1)):
         data["notice"] = korea_notice_lookup(q)
         data["isomer_check"] = isomer_hydrate_check(
             [identity.get("title")] + list(identity.get("other_names") or []), exclude_cas=q)
-        data["classification_ref"] = (CLASSIFICATION_REF.get(q) or {}).get("rows", [])
         data["kreach"] = await fetch_kreach(cas=q)
         data["echa_clp"] = await fetch_echa_clp(q)
         data["ntp"] = ntp_lookup(q)
@@ -1458,7 +1461,6 @@ async def api_chem(q: str = Query(..., min_length=1)):
         data["notice"] = {"existing": {"is_existing": None}, "review": {"reviewed": False},
                            "designated": [], "designated_detail": "", "name_query": True}
         data["isomer_check"] = {"matched": False, "candidates": []}
-        data["classification_ref"] = []
         data["kreach"] = {"implemented": True, "found": False, "reason": "name_query",
                            "links": KREACH_LINKS}
         data["echa_clp"] = {"found": False, "harmonised": [], "industry": [], "record_url": None}
