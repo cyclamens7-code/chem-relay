@@ -1102,7 +1102,7 @@
  },
  "_meta": {
   "version": 1,
-  "updated_at": "2026-12-14 10:40"
+  "updated_at": "2026-12-15 00:29"
  },
  "7790-21-8": {
   "collected_at": "2026-12-11 08:26",
@@ -9672,7 +9672,7 @@
   "errors": {}
  },
  "71-43-2": {
-  "collected_at": "2026-12-14 10:39",
+  "collected_at": "2026-12-15 00:28",
   "rows": [
    {
     "tab": "일반정보",
@@ -9681,7 +9681,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "Benzene",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일반정보",
@@ -9690,7 +9690,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "benzol · Cyclohexatriene · benzole · Pyrobenzole · Benzine · Coal naphtha · Pyrobenzol · Benzen",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일반정보",
@@ -9699,7 +9699,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "benzene",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일반정보",
@@ -9708,7 +9708,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "C6H6",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일반정보",
@@ -9717,7 +9717,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "78.11",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일반정보",
@@ -9726,7 +9726,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "200-753-7",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일반정보",
@@ -9735,7 +9735,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "UHOVQNZJYSORNB-UHFFFAOYSA-N",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일반정보",
@@ -9744,7 +9744,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
     "content": "241",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9753,7 +9753,7 @@
     "result": "기존화학물질",
     "url": "",
     "content": "KE-No. KE-02150 (가목) Benzene",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9762,7 +9762,7 @@
     "result": "있음",
     "url": "",
     "content": "[2022-317] 인체만성유해성물질에 해당함 / o 분류 및 표시\n- 인화성 액체(2.6) 구분 2\n- 피부 부식성/자극성(3.2) 구분 2\n- 심한 눈 손상/눈 자극성(3.3) 구분 2\n- 생식세포 변이원성(3.5) 구분 1B\n- 발암성(3.6) 구분 1A\n- 특정 표적장기 독성-반복 노출(3.9) 구분 1\n- 흡인 유해성(3.10) 구분 1\n- 수생환경 유해성(4.1) 만성 구분 3\no 그 밖에 안전관리에 관한 사항\n- 유해화학물질영업허가 등 화학물질관리법에 따른 규정을 준수할 것",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9771,7 +9771,7 @@
     "result": "해당",
     "url": "",
     "content": "기존화학물질 고유번호 KE-02150",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9780,7 +9780,7 @@
     "result": "해당",
     "url": "",
     "content": "인체등유해성물질 인체만성유해성물질에 해당함",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9789,7 +9789,7 @@
     "result": "해당",
     "url": "",
     "content": "유독물질 인체만성유해성 (번호 97-1-99)",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9798,7 +9798,7 @@
     "result": "해당",
     "url": "",
     "content": "사고대비물질 번호 5",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9807,7 +9807,7 @@
     "result": "해당",
     "url": "",
     "content": "중점관리물질 별표-25",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9816,7 +9816,7 @@
     "result": "해당",
     "url": "",
     "content": "등록대상기존화학물질 번호 19",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "국내고시",
@@ -9825,7 +9825,7 @@
     "result": "있음",
     "url": "",
     "content": "유독물질 : 인체만성유해성 : 0.1% / 사고대비물질 : 벤젠 및 이를 85% 이상 함유한 혼합물",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "KREACH",
@@ -9834,7 +9834,115 @@
     "result": "검색됨",
     "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
     "content": "상세 유해성분류·용도 정보 없음",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "KE번호",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "KE-02150",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질명(국문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "벤젠",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질명(영문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "Benzene",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "유사명(국문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "벤졸; 싸이클로헥사트라이엔; 페닐 하이드리드; 벤진",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "유사명(영문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "Benzol; Cyclohexatriene; Phenyl hydride; Benzine",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "분자식",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "C6H6",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "분자량",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "78.11",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 기존화학물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 KE-02150 / 고시 20141230",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 인체등유해성물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 97-1-99 / 함량 인체만성유해성 : 0.1% / 고시 20250807",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 사고대비물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 5 / 함량 벤젠 및 이를 85% 이상 함유한 혼합물",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 등록대상기존화학물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 19 / 고시 20150701",
+    "at": "2026-12-15 00:28"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 중점관리물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 별표-25 / 예외 CMR STOT / 고시 20220427",
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9843,7 +9951,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Flam. Liq. 2 · H225 · Highly flammable liquid and vapour.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9852,7 +9960,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Carc. 1A · H350 · May cause cancer <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9861,7 +9969,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Muta. 1B · H340 · May cause genetic defects <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9870,7 +9978,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Asp. Tox. 1 · H304 · May be fatal if swallowed and enters airways.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9879,7 +9987,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "STOT RE 1 · H372 · Causes damage to organs <or state all organs affected, if known> through prolonged or repeated exposure <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9888,7 +9996,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Skin Irrit. 2 · H315 · Causes skin irritation.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9897,7 +10005,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Eye Irrit. 2 · H319 · Causes serious eye irritation.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9906,7 +10014,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Flam. Liq. 2 · H225 · Highly flammable liquid and vapour.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9915,7 +10023,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Carc. 1A · H350 · May cause cancer <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9924,7 +10032,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Muta. 1B · H340 · May cause genetic defects <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9933,7 +10041,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Asp. Tox. 1 · H304 · May be fatal if swallowed and enters airways.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9942,7 +10050,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "STOT RE 1 · H372 · Causes damage to organs <or state all organs affected, if known> through prolonged or repeated exposure <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9951,7 +10059,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Skin Irrit. 2 · H315 · Causes skin irritation.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "ECHA CHEM",
@@ -9960,7 +10068,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.685/overview",
     "content": "Eye Irrit. 2 · H319 · Causes serious eye irritation.",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "US NTP",
@@ -9969,7 +10077,7 @@
     "result": "있음",
     "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
     "content": "발암성 확인됨(Known to be a Human Carcinogen)",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "IARC",
@@ -9978,16 +10086,16 @@
     "result": "있음",
     "url": "https://monographs.iarc.who.int/list-of-classifications/",
     "content": "Group 1 Benzene",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "덴마크 CLP",
     "item": "자가분류",
     "source": "Danish EPA",
-    "result": "조회 실패",
+    "result": "없음",
     "url": "https://clp-vejlliste.mst.dk/default.aspx",
-    "content": "ConnectTimeout",
-    "at": "2026-12-14 10:39"
+    "content": "",
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "일본 NITE",
@@ -9996,7 +10104,7 @@
     "result": "있음",
     "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C004-660-51A&bcPtn=0&shMd=0&txNumSh=NzEtNDMtMg==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
     "content": "C004-660-51A Benzene C6H6",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "US ATSDR",
@@ -10005,7 +10113,7 @@
     "result": "있음",
     "url": "https://wwwn.cdc.gov/TSP/substances/ToxSubstance.aspx?toxid=14",
     "content": "Benzene",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "KOSHA",
@@ -10014,7 +10122,7 @@
     "result": "있음",
     "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
     "content": "벤젠",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "호주 HCIS",
@@ -10023,7 +10131,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=120480ae-2296-f111-8075-00224896a864",
     "content": "Aspiration hazard - category 1 · H304 · May be fatal if swallowed and enters airways",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "호주 HCIS",
@@ -10032,7 +10140,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=120480ae-2296-f111-8075-00224896a864",
     "content": "Skin irritation - category 2 · H315 · Causes skin irritation",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "호주 HCIS",
@@ -10041,7 +10149,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=120480ae-2296-f111-8075-00224896a864",
     "content": "Eye irritation - category 2 · H319 · Causes serious eye irritation",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "호주 HCIS",
@@ -10050,7 +10158,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=120480ae-2296-f111-8075-00224896a864",
     "content": "Germ cell mutagenicity - category 1B · H340 · May cause genetic defects",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "호주 HCIS",
@@ -10059,7 +10167,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=120480ae-2296-f111-8075-00224896a864",
     "content": "Carcinogenicity - category 1A · H350 · May cause cancer",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "호주 HCIS",
@@ -10068,7 +10176,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=120480ae-2296-f111-8075-00224896a864",
     "content": "Specific target organ toxicity (repeated exposure) - category 1 · H372 · Causes damage to organs through prolonged or repeated exposure",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "호주 HCIS",
@@ -10077,7 +10185,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=120480ae-2296-f111-8075-00224896a864",
     "content": "Flammable liquid - category 2 · H225 · Highly flammable liquid and vapour",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10086,7 +10194,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "log Kow = 2.13",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10095,7 +10203,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "2.13",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10104,7 +10212,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "2.13",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10113,7 +10221,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "176.2 °F at 760 mmHg (NTP, 1992)",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10122,7 +10230,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "80.08 °C",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10131,7 +10239,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "80.00 to 81.00 °C. @ 760.00 mm Hg",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10140,7 +10248,7 @@
     "result": "있음",
     "url": "https://episuite.dev/",
     "content": "2.13 (모델추정 1.993)",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10149,7 +10257,7 @@
     "result": "있음",
     "url": "https://episuite.dev/",
     "content": "80 °C (모델추정 102.235 °C)",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    },
    {
     "tab": "물리화학",
@@ -10158,15 +10266,13 @@
     "result": "있음",
     "url": "https://episuite.dev/",
     "content": "94.8 mmHg (모델추정 87.1815 mmHg)",
-    "at": "2026-12-14 10:39"
+    "at": "2026-12-15 00:28"
    }
   ],
-  "errors": {
-   "denmark_clp": "ConnectTimeout"
-  }
+  "errors": {}
  },
  "50-00-0": {
-  "collected_at": "2026-12-14 10:40",
+  "collected_at": "2026-12-15 00:29",
   "rows": [
    {
     "tab": "일반정보",
@@ -10175,7 +10281,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "Formaldehyde",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일반정보",
@@ -10184,7 +10290,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "formalin · methanal · formol · Formic aldehyde · Methylene oxide · Oxomethane · Oxymethylene · Methyl aldehyde",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일반정보",
@@ -10193,7 +10299,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "formaldehyde",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일반정보",
@@ -10202,7 +10308,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "CH2O",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일반정보",
@@ -10211,7 +10317,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "30.026",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일반정보",
@@ -10220,7 +10326,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "200-001-8",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일반정보",
@@ -10229,7 +10335,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "WSFSSNUMVMOOMR-UHFFFAOYSA-N",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일반정보",
@@ -10238,7 +10344,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/712",
     "content": "712",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10247,7 +10353,7 @@
     "result": "기존화학물질",
     "url": "",
     "content": "KE-No. KE-17074 (가목) Formaldehyde ; Formalin",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10256,7 +10362,7 @@
     "result": "있음",
     "url": "",
     "content": "[2022-269] 인체급성유해성물질, 인체만성유해성물질에 해당함 / o 분류 및 표시\n- 인화성 가스(2.2) 구분 1 (*기체의 경우 해당)\n- 고압가스(2.5) 구분 2 (*기체의 경우 해당)\n- 급성독성-경구(3.1) 구분 3\n- 급성독성-경피(3.1) 구분 3\n- 급성독성-흡입(3.1) 구분 2\n- 피부 부식성/자극성(3.2) 구분 1\n- 피부 과민성(3.4) 구분 1A\n- 생식세포 변이원성(3.5) 구분 2\n- 발암성(3.6) 구분 1\no 그 밖에 안전관리에 관한 사항\n- 유해화학물질영업허가 등 화학물질관리법에 따른 규정을 준수할 것",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10265,7 +10371,7 @@
     "result": "해당",
     "url": "",
     "content": "기존화학물질 고유번호 KE-17074",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10274,7 +10380,7 @@
     "result": "해당",
     "url": "",
     "content": "인체등유해성물질 인체급성유해성물질, 인체만성유해성물질에 해당함",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10283,7 +10389,7 @@
     "result": "해당",
     "url": "",
     "content": "유독물질 인체급성유해성 · 인체만성유해성 (번호 97-1-345)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10292,7 +10398,7 @@
     "result": "해당",
     "url": "",
     "content": "사고대비물질 번호 1",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10301,7 +10407,7 @@
     "result": "해당",
     "url": "",
     "content": "제한물질 코드 06-5-5",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10310,7 +10416,7 @@
     "result": "해당",
     "url": "",
     "content": "중점관리물질 별표-1",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10319,7 +10425,7 @@
     "result": "해당",
     "url": "",
     "content": "등록대상기존화학물질 번호 1",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "국내고시",
@@ -10328,7 +10434,7 @@
     "result": "있음",
     "url": "",
     "content": "유독물질 : 인체급성유해성 : 1%, 인체만성유해성 : 0.1% / 제한물질 : 폼알데하이드 및 이를 1% 이상 함유한 혼합물 / 사고대비물질 : 포르말린 또는 포름알데히드 및 이를 1% 이상 함유한 혼합물",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "KREACH",
@@ -10337,7 +10443,124 @@
     "result": "검색됨",
     "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
     "content": "상세 유해성분류·용도 정보 없음",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "KE번호",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "KE-17074",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질명(국문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "포르말린",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질명(영문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "Formaldehyde",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "유사명(국문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "폼알데하이드; 포름알데히드; 포름올; 메탄알; 포르말리트; 포름알데히드용액",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "유사명(영문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "Formaldehyde",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "분자식",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "CH2O",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "분자량",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "30.03",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 기존화학물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 KE-17074 / 고시 20141230",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 인체등유해성물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 97-1-345 / 함량 인체급성유해성 : 1%, 인체만성유해성 : 0.1% / 고시 20250807",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 제한물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 06-5-5 / 함량 폼알데하이드 및 이를 1% 이상 함유한 혼합물 / 예외 가구용 무늬목, 직물, 3세이하 유아용제품, 도배용 풀, 피혁가공 유연제의 용도로 제조, 수입, 판매, 보관·저장, 운반, 사용을 금지 / 고시 20141230",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 사고대비물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 1 / 함량 포르말린 또는 포름알데히드 및 이를 1% 이상 함유한 혼합물",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 등록대상기존화학물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 1 / 고시 20150701",
+    "at": "2026-12-15 00:29"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 중점관리물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 별표-1 / 예외 CMR / 고시 20220427",
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "ECHA CHEM",
@@ -10346,7 +10569,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.002/overview",
     "content": "Carc. 1B · H350 · May cause cancer <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "ECHA CHEM",
@@ -10355,7 +10578,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.002/overview",
     "content": "Muta. 2 · H341 · Suspected of causing genetic defects <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "ECHA CHEM",
@@ -10364,7 +10587,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.002/overview",
     "content": "Acute Tox. 2 (Inhalation) · H330 · Fatal if inhaled.",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "ECHA CHEM",
@@ -10373,7 +10596,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.002/overview",
     "content": "Acute Tox. 4 (Oral) · H302 · Harmful if swallowed.",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "ECHA CHEM",
@@ -10382,7 +10605,7 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.002/overview",
     "content": "Skin Corr. 1B · H314 · Causes severe skin burns and eye damage.",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "ECHA CHEM",
@@ -10391,70 +10614,16 @@
     "result": "있음",
     "url": "https://chem.echa.europa.eu/100.000.002/overview",
     "content": "Skin Sens. 1A · H317 · May cause an allergic skin reaction.",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "ECHA CHEM",
-    "item": "산업계 신고분류",
+    "item": "분류",
     "source": "ECHA CHEM",
-    "result": "있음",
+    "result": "조회 실패",
     "url": "https://chem.echa.europa.eu/100.000.002/overview",
-    "content": "Carc. 2 · H351 · Suspected of causing cancer <state route of exposure if it is conclusively proven that no other routes of exposure cause the hazard>.",
-    "at": "2026-12-14 10:40"
-   },
-   {
-    "tab": "ECHA CHEM",
-    "item": "산업계 신고분류",
-    "source": "ECHA CHEM",
-    "result": "있음",
-    "url": "https://chem.echa.europa.eu/100.000.002/overview",
-    "content": "Acute Tox. 3 (Inhalation) · H331 · Toxic if inhaled.",
-    "at": "2026-12-14 10:40"
-   },
-   {
-    "tab": "ECHA CHEM",
-    "item": "산업계 신고분류",
-    "source": "ECHA CHEM",
-    "result": "있음",
-    "url": "https://chem.echa.europa.eu/100.000.002/overview",
-    "content": "Acute Tox. 3 (Dermal) · H311 · Toxic in contact with skin.",
-    "at": "2026-12-14 10:40"
-   },
-   {
-    "tab": "ECHA CHEM",
-    "item": "산업계 신고분류",
-    "source": "ECHA CHEM",
-    "result": "있음",
-    "url": "https://chem.echa.europa.eu/100.000.002/overview",
-    "content": "Acute Tox. 3 (Oral) · H301 · Toxic if swallowed.",
-    "at": "2026-12-14 10:40"
-   },
-   {
-    "tab": "ECHA CHEM",
-    "item": "산업계 신고분류",
-    "source": "ECHA CHEM",
-    "result": "있음",
-    "url": "https://chem.echa.europa.eu/100.000.002/overview",
-    "content": "Skin Corr. 1B · H314 · Causes severe skin burns and eye damage.",
-    "at": "2026-12-14 10:40"
-   },
-   {
-    "tab": "ECHA CHEM",
-    "item": "산업계 신고분류",
-    "source": "ECHA CHEM",
-    "result": "있음",
-    "url": "https://chem.echa.europa.eu/100.000.002/overview",
-    "content": "Eye Dam. 1 · H318 · Causes serious eye damage.",
-    "at": "2026-12-14 10:40"
-   },
-   {
-    "tab": "ECHA CHEM",
-    "item": "산업계 신고분류",
-    "source": "ECHA CHEM",
-    "result": "있음",
-    "url": "https://chem.echa.europa.eu/100.000.002/overview",
-    "content": "Skin Sens. 1 · H317 · May cause an allergic skin reaction.",
-    "at": "2026-12-14 10:40"
+    "content": "일부 하위 조회 실패: industry",
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "US NTP",
@@ -10463,7 +10632,7 @@
     "result": "있음",
     "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
     "content": "발암성 확인됨(Known to be a Human Carcinogen)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "IARC",
@@ -10472,16 +10641,16 @@
     "result": "있음",
     "url": "https://monographs.iarc.who.int/list-of-classifications/",
     "content": "Group 1 Formaldehyde",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "덴마크 CLP",
     "item": "자가분류",
     "source": "Danish EPA",
-    "result": "조회 실패",
+    "result": "없음",
     "url": "https://clp-vejlliste.mst.dk/default.aspx",
-    "content": "ConnectTimeout",
-    "at": "2026-12-14 10:40"
+    "content": "",
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "일본 NITE",
@@ -10490,7 +10659,7 @@
     "result": "있음",
     "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C004-685-91A&bcPtn=0&shMd=0&txNumSh=NTAtMDAtMA==&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
     "content": "C004-685-91A Formaldehyde CH2O",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "US ATSDR",
@@ -10499,7 +10668,7 @@
     "result": "있음",
     "url": "https://wwwn.cdc.gov/TSP/substances/ToxSubstance.aspx?toxid=39",
     "content": "Formaldehyde",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "KOSHA",
@@ -10508,7 +10677,7 @@
     "result": "있음",
     "url": "https://msds.kosha.or.kr/MSDSInfo/kcic/msdssearchAll.do",
     "content": "포름알데히드",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10517,7 +10686,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Acute toxicity (ingestion) - category 3 · H301 · Toxic if swallowed",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10526,7 +10695,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Acute toxicity (ingestion) - category 4 · H302 · Harmful if swallowed",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10535,7 +10704,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Acute toxicity (dermal) - category 3 · H311 · Toxic in contact with skin",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10544,7 +10713,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Skin corrosion - category 1 · H314 · Causes severe skin burns and eye damage",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10553,7 +10722,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Skin sensitization - category 1A · H317 · May cause an allergic skin reaction.",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10562,7 +10731,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Acute toxicity (inhalation) - category 2 · H330 · Fatal if inhaled",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10571,7 +10740,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Germ cell mutagenicity - category 2 · H341 · Suspected of causing genetic defects",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10580,7 +10749,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Carcinogenicity - category 1B · H350 · May cause cancer",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "호주 HCIS",
@@ -10589,7 +10758,7 @@
     "result": "있음",
     "url": "https://hcis.safeworkaustralia.gov.au/chemical/?id=b59ae6cb-2296-f111-8075-7ced8d32f5e5",
     "content": "Carcinogenicity - category 1B · H350i · May cause cancer by inhalation",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10598,7 +10767,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "0.35",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10607,7 +10776,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "log Kow = 0.35",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10616,7 +10785,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "0.35",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10625,7 +10794,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "-6 °F at 760 mmHg (NIOSH, 2024)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10634,7 +10803,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "-3.1 °F at 760 mmHg ; commercial aqueous formaldehyde boils at 205 °F (EPA, 1998)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10643,7 +10812,7 @@
     "result": "있음",
     "url": "https://pubchem.ncbi.nlm.nih.gov/",
     "content": "214 °F at 760 mmHg (NIOSH, 2024)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10652,7 +10821,7 @@
     "result": "있음",
     "url": "https://episuite.dev/",
     "content": "0.35 (모델추정 0.35)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10661,7 +10830,7 @@
     "result": "있음",
     "url": "https://episuite.dev/",
     "content": "-19.5 °C (모델추정 9.5038 °C)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    },
    {
     "tab": "물리화학",
@@ -10670,11 +10839,11 @@
     "result": "있음",
     "url": "https://episuite.dev/",
     "content": "3890 mmHg (모델추정 3535.26 mmHg)",
-    "at": "2026-12-14 10:40"
+    "at": "2026-12-15 00:29"
    }
   ],
   "errors": {
-   "denmark_clp": "ConnectTimeout"
+   "echa_clp": "일부 하위 조회 실패: industry"
   }
  }
 }

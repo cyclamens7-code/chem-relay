@@ -16,6 +16,10 @@ services:
         value: https://apis.data.go.kr/B552584/kecoapi/ncissbstn
       - key: ECOLIFE_API_KEY
         sync: false          # 초록누리 OPEN API 인증키. 대시보드에서 직접 입력
+      - key: DENMARK_RELAY_URL
+        value: https://chem-relay-dk.cyclamens7.workers.dev
+      - key: DENMARK_RELAY_TOKEN
+        sync: false          # 덴마크 CLP 중계 토큰(맥미니 .env 와 같은 값). 대시보드에서 직접 입력
       # 접속 잠금(HTTP Basic). 둘 다 채워야 켜지고, 비우면 공개 상태가 된다.
       # 내부 검토용으로 쓰는 동안에는 반드시 설정할 것.
       - key: AUTH_USER

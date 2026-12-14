@@ -1,0 +1,7 @@
+# Cloudflare Workers 배포 설정 — 덴마크 CLP 중계
+#   cd relay && npx wrangler deploy
+#   비밀 토큰: npx wrangler secret put RELAY_TOKEN
+name = "chem-relay-dk"
+main = "denmark-clp-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

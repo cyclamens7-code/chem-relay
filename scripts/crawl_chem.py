@@ -170,10 +170,10 @@ async def main():
             todo += old
             how = f"새로 추가된 것 + {args.stale}일 지난 것({len(old)}건)"
         if args.retry_failed:               # 지난번에 일부 소스가 실패한 물질을 다시 받는다
-            # 오랫동안 접속이 안 되는 소스(기본: 덴마크 CLP)만 실패한 물질은 제외한다.
+            # CRAWL_RETRY_IGNORE 에 적은 소스만 실패한 물질은 제외한다(기본: 없음).
             # 그러지 않으면 모든 물질이 매일 재수집 대상이 된다.
             import os
-            ignore = {x.strip() for x in os.getenv("CRAWL_RETRY_IGNORE", "denmark_clp").split(",") if x.strip()}
+            ignore = {x.strip() for x in os.getenv("CRAWL_RETRY_IGNORE", "").split(",") if x.strip()}
             failed = [c for c in targets if c in data and c not in todo
                       and set((data[c].get("errors") or {})) - ignore]
             todo += failed

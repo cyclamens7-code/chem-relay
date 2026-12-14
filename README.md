@@ -74,7 +74,7 @@ Render 대시보드에 표시되는 서비스 URL(`https://chem-relay-xxxx.onren
 | 화학물질정보처리시스템(KREACH) 신고·등록 유해성분류·용도 | ✅ 자동(스크래핑) | 공개 API가 없어 검색→상세 폼 POST를 재현. 사이트 개편 시 `fetch_kreach()`만 수정 |
 | EU CLP(ECHA CHEM) 조화분류·산업계 신고분류 | ✅ 자동(실시간 API) | `chem.echa.europa.eu`의 공개 REST 엔드포인트 사용(로그인·키 불필요). `fetch_echa_clp()` |
 | US NTP 발암성 보고서(RoC) 등재 여부 | ✅ 자동(고정목록) | 15차 보고서(2021) CASRN 인덱스를 미리 추출(`app/data/ntp_roc.json`). 신규 발간 시 `scripts/build_ntp_roc.py` 재실행 |
-| 덴마크 CLP 데이터베이스 | ✅ 자동(실시간 스크래핑) | `clp-vejlliste.mst.dk`의 ASP.NET WebForms 검색(POST)을 재현. 사이트 개편 시 `fetch_denmark_clp()`만 수정 |
+| 덴마크 CLP 데이터베이스 | ✅ 자동(실시간 스크래핑) | `clp-vejlliste.mst.dk`의 ASP.NET WebForms 검색(POST)을 재현. 사이트 개편 시 `fetch_denmark_clp()`만 수정. 사이트가 맥미니·Render 네트워크를 막아 **Cloudflare Worker 중계**(`relay/`, 아래)를 거친다 |
 | IARC Monographs 발암성 분류(Group 1~4) | ✅ 자동(실시간) | 목록 페이지가 불러오는 JS 번들에 전체 데이터가 내장되어 있어 매 조회마다 새로 받아 파싱. `fetch_iarc_group()` |
 | 일본 NITE CHRIP 등재 확인(CHRIP_ID·일본어/영어명·분자식) | ✅ 자동(실시간 스크래핑) | 세션 쿠키 기반 GET 검색(구식 JSP)을 재현. GHS분류결과 등 세부 항목은 화면 카테고리 체크박스에 따라 표시가 크게 달라져 상세 링크만 제공. `fetch_nite_chrip()` |
 | 미국 ATSDR 등재 확인(독성프로파일 링크) | ✅ 자동(실시간 스크래핑) | ASP.NET WebForms POST 검색 재현. 서술형 독성프로파일이라 H-code표 대신 등재 여부·상세 링크 제공. `fetch_atsdr()` |
@@ -268,6 +268,17 @@ API 에 "CAS → 함유 제품", "물질명 → 위반제품" 검색은 없다. 
 대신 조회해 신고ㆍ등록 정보의 유해성 분류·표시, 용도정보를 가져옵니다(`beautifulsoup4` 사용).
 공개 API가 없어 실제 사이트의 검색 폼 POST를 재현하는 방식이라, 정부 사이트 개편 시
 `fetch_kreach()`와 `_kreach_parse_tab()`만 고치면 되도록 분리해 뒀습니다.
+
+### 덴마크 CLP 중계 — Cloudflare Workers (무료)
+
+덴마크 환경청 사이트(`clp-vejlliste.mst.dk`)가 일부 네트워크를 방화벽에서 막는다(맥미니 한국 IP·Render·미국 대역 등은
+접속 불가, 유럽 일부·Cloudflare 는 가능). 그래서 `relay/denmark-clp-worker.js` 를 Cloudflare Workers 무료 요금제에 올려
+그 서버를 거쳐 조회한다.
+
+* 이 Worker 는 덴마크 사이트로만 전달하고, 비밀 토큰(`X-Relay-Token`)이 맞는 요청만 받는다.
+* 앱 환경변수 `DENMARK_RELAY_URL`, `DENMARK_RELAY_TOKEN` 이 있으면 중계를 쓰고, 없으면 직접 접속한다.
+* 다시 배포: `cd relay && npx wrangler deploy` / 토큰 교체: `npx wrangler secret put RELAY_TOKEN`(앱 `.env` 도 같은 값으로)
+* 덴마크 목록은 **EU 조화분류(CLH)가 없는 물질**의 권고 분류라서, 벤젠·폼알데하이드처럼 CLH 가 있는 물질은 원래 결과가 없다.
 
 ### 기타 국외 유해성 분류 및 표시
 엑셀('(참고) 분류표시' 시트 1행)로 제공된 국외 DB 링크에서 찾아 표시합니다.

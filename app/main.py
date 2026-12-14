@@ -1024,6 +1024,10 @@ def ntp_lookup(cas: str) -> dict:
 #   사이트 개편 시 이 함수만 고치면 되도록 분리해 둔다.
 # ----------------------------------------------------------------------
 DENMARK_CLP_URL = "https://clp-vejlliste.mst.dk/default.aspx"
+# 덴마크 사이트가 일부 네트워크(맥미니·Render 포함)를 방화벽에서 막아, 설정돼 있으면
+# Cloudflare Worker 중계(relay/denmark-clp-worker.js)를 거쳐 조회한다.
+DENMARK_RELAY_URL   = os.getenv("DENMARK_RELAY_URL", "").strip().rstrip("/")
+DENMARK_RELAY_TOKEN = os.getenv("DENMARK_RELAY_TOKEN", "").strip()
 
 async def fetch_denmark_clp(cas: str) -> dict:
     from bs4 import BeautifulSoup
@@ -1031,8 +1035,12 @@ async def fetch_denmark_clp(cas: str) -> dict:
     if not cas:
         return empty
     try:
-        async with httpx.AsyncClient(timeout=20, headers=UA) as client:
-            r1 = await client.get(DENMARK_CLP_URL)
+        url, hdrs = DENMARK_CLP_URL, dict(UA)
+        if DENMARK_RELAY_URL and DENMARK_RELAY_TOKEN:
+            url = DENMARK_RELAY_URL + "/default.aspx"
+            hdrs["X-Relay-Token"] = DENMARK_RELAY_TOKEN
+        async with httpx.AsyncClient(timeout=30, headers=hdrs) as client:
+            r1 = await client.get(url)
             if r1.status_code != 200:
                 return {**empty, "error": f"HTTP {r1.status_code}"}
             soup1 = BeautifulSoup(r1.text, "html.parser")
@@ -1047,7 +1055,7 @@ async def fetch_denmark_clp(cas: str) -> dict:
                 "txtEinecsNavn": "", "txtBruttoformel": "",
                 "OrAnd": "rbAnd", "btnSearch": "Søg",
             }
-            r2 = await client.post(DENMARK_CLP_URL, data=data)
+            r2 = await client.post(url, data=data)
             if r2.status_code != 200:
                 return {**empty, "error": f"HTTP {r2.status_code}"}
             soup2 = BeautifulSoup(r2.text, "html.parser")
@@ -1075,6 +1083,9 @@ async def fetch_denmark_clp(cas: str) -> dict:
                 "formula": rec.get("Bruttoformel", ""),
                 "classification": [c.strip() for c in rec["Klassificering"].split(";") if c.strip()],
             })
+    # 사이트는 앞부분 일치로 찾는다(예: 71-43-2 → 71-43-20…). 온전한 CAS 면 정확히 같은 것만 남긴다.
+    if re.fullmatch(r"\d{2,7}-\d{2}-\d", cas):
+        items = [it for it in items if it["cas"].strip() == cas]
     return {"found": bool(items), "items": items, "record_url": DENMARK_CLP_URL}
 
 # ----------------------------------------------------------------------

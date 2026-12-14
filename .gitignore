@@ -10,3 +10,6 @@ logs/
 대상물질.xlsx
 .claude/
 맥미니_인수인계.md
+
+# Cloudflare wrangler 로컬 캐시
+relay/.wrangler/
