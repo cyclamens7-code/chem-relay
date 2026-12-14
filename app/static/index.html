@@ -502,7 +502,7 @@ function existVerdictBanner(d, est, casShown){
   }
   return `<div class="inference"><span class="lab">화평법 구분</span> <b>${est.label}</b> — 기존화학물질 목록(별표1~3)에서 CAS No. ${casShown} 미검색. 단, 고시 제3조(수화물·무수물, 반응생성물, 이성질체) 해당 시 기존으로 인정될 수 있어 확인 필요. <span class="src">CAS No. 기준 판단(물질명은 참고만)</span></div>`;
 }
-// 실시간 조회 국외 DB(EU CLP·US NTP) — 엑셀 스냅샷(classification_ref)보다 우선 표시
+// 실시간 조회 국외 DB(EU CLP·US NTP 등)
 function renderLiveOverseasClassification(d){
   if(!d.q_is_cas) return "";
   const echa=d.echa_clp||{}, ntp=d.ntp||{};
@@ -523,7 +523,14 @@ function renderLiveOverseasClassification(d){
         <div class="src" style="margin:4px 0 12px">출처: <a class="dbname" href="${echa.record_url}" target="_blank" rel="noopener">ECHA CHEM ↗</a> · 신고 기업 중 최다 신고 그룹 기준(참고용, 법적 구속력 없음)</div>`;
     }
   } else {
-    html+=`<div class="src" style="margin:2px 0 10px">EU CLP(ECHA CHEM) 실시간 조회: 대조된 분류 없음</div>`;
+    const echaLink = echa.record_url || `https://chem.echa.europa.eu/substance-search?searchText=${encodeURIComponent(d.query||"")}`;
+    const echaFail = echa.error || (echa.partial&&echa.partial.length);
+    html+=echaFail
+      ? `<div class="src" style="margin:2px 0 10px"><span class="chip haz">조회 실패</span> EU CLP(ECHA CHEM) 실시간 조회에 실패했습니다 — 분류가 없다는 뜻이 아닙니다. · <a class="dbname" href="${echaLink}" target="_blank" rel="noopener">ECHA CHEM에서 직접 확인 ↗</a></div>`
+      : `<div class="src" style="margin:2px 0 10px">EU CLP(ECHA CHEM) 실시간 조회: 대조된 분류 없음 · <a class="dbname" href="${echaLink}" target="_blank" rel="noopener">ECHA CHEM에서 직접 확인 ↗</a></div>`;
+  }
+  if(echa.partial&&echa.partial.length&&((echa.harmonised&&echa.harmonised.length)||(echa.industry&&echa.industry.length))){
+    html+=`<div class="src" style="margin:-6px 0 10px"><span class="chip haz">일부 조회 실패</span> ECHA 하위 조회(${echa.partial.join(", ")})가 실패해 표시된 분류가 전부가 아닐 수 있습니다. <a class="dbname" href="${echa.record_url}" target="_blank" rel="noopener">ECHA CHEM에서 확인 ↗</a></div>`;
   }
   if(ntp.listed){
     html+=`<div class="evidence"><span class="lab">US NTP — 발암성 보고서(RoC)</span> ${ntp.listing_ko||ntp.listing}<div class="src" style="margin-top:3px">출처: <a class="dbname" href="${DB.ntp.url}" target="_blank" rel="noopener">NTP RoC ↗</a> · 15차 보고서(2021) 고정 목록 대조</div></div>`;
@@ -538,7 +545,9 @@ function renderLiveOverseasClassification(d){
       </tbody></table>
       <div class="src" style="margin:4px 0 12px">출처: <a class="dbname" href="${dk.record_url}" target="_blank" rel="noopener">덴마크 CLP 데이터베이스 ↗</a> · Vejledende klassificering(권고 분류 — 법적 조화분류 아님)</div>`;
   } else {
-    html+=`<div class="src" style="margin:12px 0 10px">덴마크 CLP 데이터베이스 실시간 조회: 대조된 분류 없음</div>`;
+    html+= dk.error
+      ? `<div class="src" style="margin:12px 0 10px"><span class="chip haz">조회 실패</span> 덴마크 CLP 데이터베이스에 접속하지 못했습니다(${dk.error}) — 분류가 없다는 뜻이 아닙니다. · <a class="dbname" href="${dk.record_url||DB.denmark_clp.url}" target="_blank" rel="noopener">직접 확인 ↗</a></div>`
+      : `<div class="src" style="margin:12px 0 10px">덴마크 CLP 데이터베이스 실시간 조회: 대조된 분류 없음</div>`;
   }
   const iarc=d.iarc||{};
   const IARC_GROUP_KO={"1":"인체발암성 확인됨(Group 1)","2A":"인체발암성 개연성 있음(Group 2A)",
@@ -702,14 +711,17 @@ function renderCrawl(){
   }
   const rows=d.rows||[];
   const cnt={}; rows.forEach(r=>{ cnt[r.tab]=(cnt[r.tab]||0)+1; });
-  const hit={}; rows.forEach(r=>{ if(r.result!=="없음"&&r.result!=="미검색") hit[r.tab]=(hit[r.tab]||0)+1; });
+  const NOHIT=new Set(["없음","미검색","조회 실패"]);
+  const hit={}, fail={};
+  rows.forEach(r=>{ if(!NOHIT.has(r.result)) hit[r.tab]=(hit[r.tab]||0)+1;
+                    if(r.result==="조회 실패") fail[r.tab]=1; });
   if(!crawlTab) crawlTab=(d.tabs.find(t=>hit[t[0]])||d.tabs[0])[0];
 
   const tabs=d.tabs.map(([key,desc])=>{
-    const n=cnt[key]||0, h=hit[key]||0;
+    const n=cnt[key]||0, h=hit[key]||0, f=fail[key];
     return `<button class="cwtab ${key===crawlTab?"on":""} ${h?"":"zero"}" title="${desc}"
       onclick="crawlTab=${JSON.stringify(key).replace(/"/g,'&quot;')};renderCrawl()">
-      <b>${key}</b><span class="n">${h?`${h}건`:"없음"}</span></button>`;
+      <b>${key}</b><span class="n">${h?`${h}건`:(f?"조회 실패":"없음")}${h&&f?" · 일부 실패":""}</span></button>`;
   }).join("");
 
   const cur=rows.filter(r=>r.tab===crawlTab);
@@ -719,7 +731,7 @@ function renderCrawl(){
          <th style="width:108px">조회시간</th><th style="width:52px">링크</th><th>내용</th></tr></thead><tbody>
        ${cur.map(r=>`<tr>
          <td><b>${r.item}</b><div class="src">${r.source}</div></td>
-         <td><span class="chip ${r.result==="없음"||r.result==="미검색"?"neutral":"warn"}">${r.result}</span></td>
+         <td><span class="chip ${r.result==="조회 실패"?"haz":(r.result==="없음"||r.result==="미검색"?"neutral":"warn")}">${r.result}</span></td>
          <td class="mono" style="font-size:11px">${r.at||"-"}</td>
          <td>${r.url?`<a class="dbname" href="${r.url}" target="_blank" rel="noopener">↗</a>`:"-"}</td>
          <td class="ct">${r.content||"-"}</td></tr>`).join("")}
@@ -731,7 +743,7 @@ function renderCrawl(){
     <div class="cwhead"><div class="cwtitle">수집 자료 — 소스별</div>
       <span class="chip neutral">수집 ${d.collected_at}</span>
       <span class="src">${rows.length}개 항목</span>
-      ${errs.length?`<span class="chip haz" title="${errs.join(', ')}">조회 실패 ${errs.length}소스</span>`:""}
+      ${errs.length?`<span class="chip haz" title="${errs.map(k=>k+': '+String(d.errors[k]).replace(/"/g,'&quot;')).join('\n')}">조회 실패 ${errs.length}소스 (${errs.join(', ')})</span>`:""}
     </div>
     <div class="cwtabs">${tabs}</div>
     <div class="cwbody">${body}
@@ -745,9 +757,12 @@ function renderKeco(d){
   if(!k.enabled) return "";                      // 키 미설정이면 아예 표시하지 않음
   if(!k.found){
     const r=k.reason||"";
-    const why = r==="no_query" ? "조회할 CAS·물질명이 없습니다."
-      : /NO_OPENAPI_SERVICE|KEY|인증|REGISTERED/i.test(r)
-        ? `인증키가 아직 이 서비스에 반영되지 않았습니다. 공공데이터포털에서 활용신청 승인이 끝나면(보통 신청 후 1~2시간, 심의형은 1~2일) 자동으로 표시됩니다. <span class="src">(${r})</span>`
+    const why = r==="no_query" ? "CAS No. 또는 영문 물질명으로만 조회할 수 있습니다."
+      : r==="not_found" ? "이 CAS No.로 등록된 정보가 없습니다."
+      : /SERVICE_KEY|NOT_REGISTERED|UNREGISTERED|인증|접근거부/i.test(r)
+        ? `<span class="chip haz">조회 실패</span> 인증키가 아직 이 서비스에 반영되지 않았거나 올바르지 않습니다. 공공데이터포털 활용신청 승인 후(보통 1~2시간) 자동으로 표시됩니다. <span class="src">(${r})</span>`
+      : r.startsWith("error")
+        ? `<span class="chip haz">조회 실패</span> <span class="src">(${r})</span>`
       : `조회 결과 없음 <span class="src">(${r||"unknown"})</span>`;
     return `<div class="src" style="margin:10px 0">한국환경공단 공식 API: ${why}
       <a class="dbname" href="${k.portal_url}" target="_blank" rel="noopener">서비스 정보 ↗</a></div>`;
@@ -756,11 +771,20 @@ function renderKeco(d){
   // 공식 API가 KE번호를 주는데 내장 고시파일은 '기존'이 아니라고 본 경우 → 불일치 경고
   const conflict = est && k.keno && est.kind!=="existing" && est.kind!=="query";
   const rows=[
-    ["CAS No.", k.cas], ["KE번호(고유번호)", k.keno], ["물질명(국문)", k.name_ko],
-    ["물질명(영문)", k.name_en], ["분자식", k.formula], ["분자량", k.mw], ["물질분류", k.category],
+    ["CAS No.", k.cas], ["KE번호(고유번호)", k.keno || k.korexst], ["물질명(국문)", k.name_ko],
+    ["물질명(영문)", k.name_en], ["유사명(국문)", k.syn_ko], ["유사명(영문)", k.syn_en],
+    ["분자식", k.formula], ["분자량", k.mw], ["물질ID", k.sbstn_id],
   ].filter(([,v])=>v);
+  const types=k.types||[];
+  const typeTbl = types.length
+    ? `<div class="src" style="margin:12px 0 6px"><b>물질분류</b> (화학물질관리법 등 고시 기준)</div>
+      <table class="tbl"><thead><tr><th style="width:150px">분류유형</th><th style="width:110px">고유번호</th><th>함량정보</th><th>예외정보</th><th style="width:96px">고시일자</th></tr></thead><tbody>
+      ${types.map(t=>`<tr><td><span class="chip warn">${t.type||"—"}</span></td><td class="mono">${t.unq_no||"—"}</td><td>${t.content||"—"}</td><td>${t.exception||"—"}</td><td class="mono">${t.date||"—"}</td></tr>${t.notice?`<tr><td colspan="5" class="src">고시정보: ${t.notice}</td></tr>`:""}`).join("")}
+      </tbody></table>`
+    : `<div class="src" style="margin-top:8px">물질분류: 해당 없음</div>`;
   return `<div class="gt" style="margin-top:18px">국내 공식 정보 — 한국환경공단<span class="badge">공공데이터포털 API</span></div>
     <table class="tbl">${rows.map(([a,b])=>`<tr><td style="width:150px"><b>${a}</b></td><td class="mono">${b}</td></tr>`).join("")}</table>
+    ${typeTbl}
     ${conflict?`<div class="inference" style="margin-top:8px"><span class="lab">⚠ 고시파일 대조 결과와 불일치</span>
       공식 API는 이 물질에 <b>KE번호 ${k.keno}</b>를 부여하고 있으나, 내장 기존화학물질 고시 대조에서는 <b>${est.label}</b>로 판정되었습니다.
       내장 고시파일이 최신이 아닐 수 있으니 <b>공식 API 결과(KE번호 보유 = 기존화학물질)를 우선</b> 검토하세요.</div>`:""}
@@ -923,14 +947,12 @@ function parseContent(detail){
 }
 // 4번(유해성 요약)은 국내외에서 "평가가 완료"된 자료만 근거로 삼는다:
 // 국내 유해성심사 결과 + EU CLH(조화분류). 미확정 국제 매핑은 사용하지 않는다.
-function summaryFromEvaluated(domRows, clhRows, sts, echaLive){
+function summaryFromEvaluated(domRows, sts, echaLive, echaUrl){
   const domItems = (domRows||[]).map(r=>`<li><b>${r.item}</b> — <span class="gradechip">${r.grade||"—"}</span>${r.h?` <span class="hcode">${r.h}</span>`:""}</li>`).join("");
-  // EU CLH: 실시간 조회(echaLive)가 있으면 우선 사용, 없으면 엑셀 스냅샷(clhRows)으로 대체
+  // EU CLH: ECHA CHEM 실시간 조회 결과만 사용한다.
   const liveClh = echaLive && echaLive.length ? echaLive : null;
-  const hasClh = liveClh ? true : !!(clhRows && clhRows.length);
-  const clhItems = liveClh
-    ? liveClh.map(r=>`<li><b>${r.item}</b>${r.h?` <span class="hcode">${r.h}</span>`:""} — ${r.text||""}</li>`).join("")
-    : (clhRows||[]).map(r=>{const h=hcodeFor(r.item,r.grade);return `<li><b>${r.item}</b> — <span class="gradechip">${r.grade||"—"}</span>${h?` <span class="hcode">${h}</span>`:""}</li>`;}).join("");
+  const hasClh = !!liveClh;
+  const clhItems = (liveClh||[]).map(r=>`<li><b>${r.item}</b>${r.h?` <span class="hcode">${r.h}</span>`:""} — ${r.text||""}</li>`).join("");
   if(!domRows.length && !hasClh){
     return `<p class="si">국내 유해성심사·EU CLH(조화분류) 중 평가가 완료된 자료가 확인되지 않습니다. 아래 DB에서 핵심 종말점을 직접 확인하세요.</p>
       <div class="src" style="margin:12px 0 2px">유해성 근거 확인 DB</div>${dbLinks(GROUPS.human)}`;
@@ -942,7 +964,7 @@ function summaryFromEvaluated(domRows, clhRows, sts, echaLive){
   }
   if(hasClh){
     body+=`<div class="evidence"><span class="lab">확인된 유해성 — EU CLH(조화분류)</span> EU CLP(Harmonised classification and labelling) · ECHA${liveClh?' <span class="livepill">실시간 조회</span>':''}</div>
-      <ul class="hazsum">${clhItems}</ul>`;
+      <ul class="hazsum">${clhItems}</ul>${echaUrl?`<div class="src" style="margin:-4px 0 10px">출처: <a class="dbname" href="${echaUrl}" target="_blank" rel="noopener">ECHA CHEM ↗</a></div>`:""}`;
   }
   body+=`<div class="src">위 항목은 3번(유해성 분류 및 표시)에서 국내외 평가가 완료된 자료만 요약한 것입니다. 그 외 국외 DB 대조 결과는 3번의 "2) 기타 국외 유해성 분류 및 표시"를 참고하세요.</div>`;
   return body;
@@ -976,8 +998,6 @@ function renderNone(d){
   $("#sec1").innerHTML=`${existBanner}<div class="errbox">PubChem·CAS Common Chemistry에 개별 화합물 레코드가 없습니다(UVCB·혼합물에서 흔함). SMILES·InChIKey는 조회 불가.</div>${renderKeco(d)}${renderPhys(d.phys)}<div style="margin-top:12px">${legend}${dbLinks(GROUPS.ident)}</div>`;
 
   const domRows = parseKGhs((nr.classification)||"").map(x=>({item:x.item, code:x.code, grade:x.grade, h:hcodeFor(x.item,x.grade)}));
-  const classRef = d.classification_ref||[];
-  const clhRows = classRef.filter(x=>/EU CLP\(Harmonised/i.test(x.db||""));
   const kreachHaz = (d.kreach&&d.kreach.hazard)||[];
   let s3=`<div class="gt" style="margin-top:0">1) 국내 유해성심사 결과<span class="badge">기후에너지환경부 고시</span></div>`;
   s3+= domRows.length
@@ -985,9 +1005,6 @@ function renderNone(d){
     : `<div class="errbox">국내 유해성심사결과 고시(별표)에서 확인된 분류가 없습니다.</div>`;
   s3+=`<div class="gt">2) 기타 국외 유해성 분류 및 표시<span class="badge">DB별 대조</span></div>`;
   s3+= renderLiveOverseasClassification(d);
-  s3+= classRef.length
-    ? `<table class="tbl"><thead><tr><th>유해성 분류 (항목)</th><th style="width:130px">구분</th><th style="width:90px">H-code</th><th>출처</th></tr></thead><tbody>${classRef.map(x=>{const h=hcodeFor(x.item,x.grade);return `<tr><td>${x.item}</td><td><span class="gradechip">${x.grade||"—"}</span></td><td>${h?`<span class="hcode">${h}</span>`:"—"}</td><td>${x.source_url?`<a class="dbname" href="${x.source_url}" target="_blank" rel="noopener">${x.db}</a>`:`<span class="src">${x.db}</span>`}</td></tr>`;}).join("")}</tbody></table>`
-    : `<div class="errbox">이 물질은 제출 자료('참고 분류표시' 시트)에서 자동 대조된 국외 DB 분류가 없습니다. 아래 DB에서 직접 확인하세요.</div>`;
   s3+= `<p class="si" style="margin:14px 0 8px">'(참고) 분류표시' 시트 1행 기준 국외 유해성 분류 DB(EU CLP·덴마크 CLP 포함) — 직접 검색용:</p>${dbLinks(GROUPS.classificationRefDbs)}`;
   if(kreachHaz.length){
     s3+=`<div class="src" style="margin:16px 0 6px"><b>화학물질정보처리시스템 신고ㆍ등록 정보</b></div>
@@ -997,7 +1014,7 @@ function renderNone(d){
   }
   s3+=`<div class="src" style="margin:14px 0 2px">국내·조화분류 교차확인 DB</div>${dbLinks(["kreach","echa_clh","iarc","ntp","kosha"])}`;
   $("#sec3").innerHTML=s3;
-  $("#sec4").innerHTML=summaryFromEvaluated(domRows, clhRows, [], (d.echa_clp&&d.echa_clp.harmonised)||[]);
+  $("#sec4").innerHTML=summaryFromEvaluated(domRows, [], (d.echa_clp&&d.echa_clp.harmonised)||[], d.echa_clp&&d.echa_clp.record_url);
   // §2 유해성심사 + 기관 분리
   const sec2=$("#sec2");
   if(sec2 && d.notice){
@@ -1069,8 +1086,6 @@ function renderData(d){
   const kghs = parseKGhs((d.notice&&d.notice.review&&d.notice.review.classification)||"");
   const content = parseContent((d.notice&&d.notice.designated_detail)||"");
   const domRows = kghs.map(x=>({item:x.item, code:x.code, grade:x.grade, h:hcodeFor(x.item,x.grade)}));
-  const classRef = d.classification_ref||[];   // '(참고) 분류표시' 시트 추출본: [{category,item,grade,db,source_url}]
-  const clhRows = classRef.filter(x=>/EU CLP\(Harmonised/i.test(x.db||""));   // EU CLH(조화분류)
   const kreach = d.kreach||{};
   const kreachHaz = kreach.hazard||[];
 
@@ -1096,15 +1111,7 @@ function renderData(d){
   // 2) 기타 국외 유해성 분류 및 표시
   ghsHtml += `<div class="gt">2) 기타 국외 유해성 분류 및 표시<span class="badge">DB별 대조</span></div>`;
   ghsHtml += renderLiveOverseasClassification(d);
-  if(classRef.length){
-    ghsHtml += `<table class="tbl"><thead><tr><th>유해성 분류 (항목)</th><th style="width:130px">구분</th><th style="width:90px">H-code</th><th>출처</th></tr></thead><tbody>
-      ${classRef.map(x=>{const h=hcodeFor(x.item,x.grade);return `<tr><td>${x.item}</td><td><span class="gradechip">${x.grade||"—"}</span></td><td>${h?`<span class="hcode">${h}</span>`:"—"}</td><td>${x.source_url?`<a class="dbname" href="${x.source_url}" target="_blank" rel="noopener">${x.db}</a>`:`<span class="src">${x.db}</span>`}</td></tr>`;}).join("")}
-      </tbody></table>
-      <div class="src" style="margin-top:5px">출처: 물질별 제출 자료('참고 분류표시' 시트) — 자동 대조된 값입니다. 시트에 미기재된 DB는 자동 반영되지 않으니 아래 DB에서 직접 교차 확인하세요.</div>`;
-  } else {
-    ghsHtml += `<div class="errbox">이 물질은 제출 자료('참고 분류표시' 시트)에서 자동 대조된 국외 DB 분류가 없습니다. 신규 조회 물질이거나 시트가 비어있는 경우입니다 — 아래 DB에서 직접 확인하세요.</div>`;
-  }
-  ghsHtml += `<p class="si" style="margin:14px 0 8px">'(참고) 분류표시' 시트 1행 기준 국외 유해성 분류 DB(EU CLP·덴마크 CLP 포함) — 자동 대조 여부와 무관하게 직접 검색용으로 항상 제공됩니다.</p>${dbLinks(GROUPS.classificationRefDbs)}`;
+  ghsHtml += `<p class="si" style="margin:14px 0 8px">'(참고) 분류표시' 시트 1행 기준 국외 유해성 분류 DB(EU CLP·덴마크 CLP 포함) — 직접 검색용으로 항상 제공됩니다.</p>${dbLinks(GROUPS.classificationRefDbs)}`;
   if(kreachHaz.length){
     ghsHtml += `<div class="src" style="margin:16px 0 6px"><b>화학물질정보처리시스템 신고ㆍ등록 정보</b></div>
       <table class="tbl"><thead><tr><th style="width:52px">구분</th><th>유해성 분류(항목)</th><th style="width:110px">등급</th><th>유해ㆍ위험문구</th></tr></thead><tbody>
@@ -1118,7 +1125,7 @@ function renderData(d){
   $("#sec3").innerHTML=ghsHtml;
 
   // 4번 유해성 요약 — 국내외에서 평가가 "완료"된 자료만: 국내 유해성심사 + EU CLH(조화분류)
-  $("#sec4").innerHTML=summaryFromEvaluated(domRows, clhRows, sts, (d.echa_clp&&d.echa_clp.harmonised)||[]);
+  $("#sec4").innerHTML=summaryFromEvaluated(domRows, sts, (d.echa_clp&&d.echa_clp.harmonised)||[], d.echa_clp&&d.echa_clp.record_url);
   // §2 국내 규제현황 상단에 유해성심사 결과 + 기후에너지환경부/고용노동부 분리 표시
   const sec2=$("#sec2");
   if(sec2 && d.notice){

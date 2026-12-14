@@ -123,6 +123,8 @@ async def main():
     ap.add_argument("--refresh", action="store_true", help="이미 수집한 것도 다시 수집")
     ap.add_argument("--limit", type=int, default=0, help="앞에서 N 건만")
     ap.add_argument("--delay", type=float, default=1.5, help="물질 사이 대기 초(기본 1.5)")
+    ap.add_argument("--retry-failed", action="store_true",
+                    help="지난 수집에서 조회 실패가 있던 물질을 다시 수집(접속 불가로 알려진 소스는 제외)")
     ap.add_argument("--stale", type=int, default=0, metavar="일수",
                     help="수집한 지 N일이 지난 물질을 다시 수집(매일 돌리는 루틴용)")
     args = ap.parse_args()
@@ -167,6 +169,15 @@ async def main():
                     old.append(c)
             todo += old
             how = f"새로 추가된 것 + {args.stale}일 지난 것({len(old)}건)"
+        if args.retry_failed:               # 지난번에 일부 소스가 실패한 물질을 다시 받는다
+            # 오랫동안 접속이 안 되는 소스(기본: 덴마크 CLP)만 실패한 물질은 제외한다.
+            # 그러지 않으면 모든 물질이 매일 재수집 대상이 된다.
+            import os
+            ignore = {x.strip() for x in os.getenv("CRAWL_RETRY_IGNORE", "denmark_clp").split(",") if x.strip()}
+            failed = [c for c in targets if c in data and c not in todo
+                      and set((data[c].get("errors") or {})) - ignore]
+            todo += failed
+            how += f" + 조회 실패 재시도({len(failed)}건, 제외: {', '.join(sorted(ignore)) or '없음'})"
     if args.limit:
         todo = todo[: args.limit]
 

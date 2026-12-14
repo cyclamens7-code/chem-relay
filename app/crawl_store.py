@@ -142,10 +142,18 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
     # ── 한국환경공단 공식 API ──────────────────────────────────────
     kc = got.get("keco") or {}
     if kc.get("found"):
-        for label, key in [("KE번호", "keno"), ("물질명(국문)", "name_ko"), ("물질명(영문)", "name_en"),
-                           ("분자식", "formula"), ("분자량", "mw"), ("물질분류", "category")]:
-            if kc.get(key):
+        for label, key in [("KE번호", "keno"), ("기존물질 구분", "korexst"), ("물질명(국문)", "name_ko"),
+                           ("물질명(영문)", "name_en"), ("유사명(국문)", "syn_ko"), ("유사명(영문)", "syn_en"),
+                           ("분자식", "formula"), ("분자량", "mw")]:
+            if kc.get(key) and not (key == "korexst" and kc.get("keno")):
                 rows.append(R("환경공단API", label, "한국환경공단", "있음", kc.get("portal_url", ""), _txt(kc[key])))
+        for t in (kc.get("types") or []):
+            parts = [f"고유번호 {t['unq_no']}" if t.get("unq_no") else "",
+                     f"함량 {t['content']}" if t.get("content") else "",
+                     f"예외 {t['exception']}" if t.get("exception") else "",
+                     f"고시 {t['date']}" if t.get("date") else ""]
+            rows.append(R("환경공단API", f"물질분류: {t.get('type') or '-'}", "한국환경공단", "해당",
+                          kc.get("portal_url", ""), _txt(" / ".join(x for x in parts if x))))
     elif kc.get("enabled"):
         rows.append(R("환경공단API", "조회", "한국환경공단", FAIL if fail_reason("keco", kc) else "없음",
                       kc.get("portal_url", ""), _txt(kc.get("reason"))))

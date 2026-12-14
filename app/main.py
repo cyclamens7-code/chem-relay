@@ -44,10 +44,8 @@ CAS_CC_BASE    = "https://commonchemistry.cas.org/api"
 # 국내 공식 출처라 내장 고시파일 대조 결과를 교차검증하는 데 쓴다.
 #   KECO_API_KEY : 공공데이터포털 인증키(디코딩/인코딩 어느 쪽이든 허용)
 #   KECO_NCIS_URL: 엔드포인트. 포털에서 운영주소가 바뀌면 코드 수정 없이 교체 가능.
-#   KECO_NCIS_PARAM: CAS 검색 파라미터명. 비워두면 후보들을 순서대로 자동 탐색한다.
 KECO_API_KEY    = os.getenv("KECO_API_KEY", "")
 KECO_NCIS_URL   = os.getenv("KECO_NCIS_URL", "https://apis.data.go.kr/B552584/kecoapi/ncissbstn")
-KECO_NCIS_PARAM = os.getenv("KECO_NCIS_PARAM", "")
 
 # ── 접속 잠금(비밀번호) ─────────────────────────────────────────────
 # 아이디/비밀번호를 환경변수로 설정하면 전체 사이트에 로그인창이 걸립니다.
@@ -706,10 +704,6 @@ async def fetch_phys_props(cid, cas: str) -> dict:
 #   공식 규격 문서를 코드에 하드코딩하지 않고, 파라미터명·응답 구조를 유연하게
 #   탐색하도록 만들어 포털 쪽 규격이 조금 달라도 동작하게 한다.
 # ----------------------------------------------------------------------
-_KECO_CAS_PARAMS  = ["casNo", "casno", "srchCasNo", "searchCasNo", "casRn", "searchWord", "srchWord"]
-_KECO_NAME_PARAMS = ["sbstnNm", "chemNm", "searchWord", "srchWord", "korNm"]
-_keco_param_cache = {}   # {"cas": "casNo", "name": "sbstnNm"} — 한 번 통한 이름을 재사용
-
 def _keco_service_key() -> str:
     """포털 인증키는 인코딩/디코딩 두 형태로 배포된다. httpx가 다시 인코딩하므로
     항상 '디코딩된' 형태로 만들어 넘긴다(그래야 %2F 등이 이중 인코딩되지 않음)."""
@@ -717,138 +711,103 @@ def _keco_service_key() -> str:
     k = (KECO_API_KEY or "").strip()
     return unquote(k) if "%" in k else k
 
-def _keco_find_items(payload):
-    """data.go.kr 응답(JSON/XML 파싱본)에서 레코드 목록을 재귀적으로 찾아낸다."""
-    found = []
-    def walk(n):
-        if isinstance(n, dict):
-            for k, v in n.items():
-                if k.lower() in ("item", "items", "row") and v is not None:
-                    if isinstance(v, list):
-                        found.extend([x for x in v if isinstance(x, dict)])
-                    elif isinstance(v, dict):
-                        # {"items": {"item": [...]}} 형태
-                        inner = v.get("item") if "item" in v else None
-                        if isinstance(inner, list):
-                            found.extend([x for x in inner if isinstance(x, dict)])
-                        elif isinstance(inner, dict):
-                            found.append(inner)
-                        else:
-                            found.append(v)
-                walk(v)
-        elif isinstance(n, list):
-            for x in n:
-                walk(x)
-    walk(payload)
-    return found
+def _keco_endpoint() -> str:
+    # 공식 명세: Base URL apis.data.go.kr/B552584/kecoapi/ncissbstn + GET /chemSbstnList
+    base = (KECO_NCIS_URL or "").strip().rstrip("/")
+    return base if base.endswith("/chemSbstnList") else base + "/chemSbstnList"
 
-def _keco_parse(text: str):
-    """JSON이면 그대로, XML이면 dict로 바꿔 레코드 목록과 에러메시지를 돌려준다."""
-    t = (text or "").strip()
-    if not t:
-        return [], "empty"
-    if t.startswith("{") or t.startswith("["):
-        try:
-            data = json.loads(t)
-        except Exception:
-            return [], "json_parse_error"
-    else:
-        try:
-            from bs4 import BeautifulSoup
-            soup = BeautifulSoup(t, "xml") if "<?xml" in t[:80] else BeautifulSoup(t, "html.parser")
-        except Exception:
-            return [], "xml_parse_error"
-        rows = soup.find_all(re.compile(r"^item$", re.I))
-        recs = []
-        for row in rows:
-            rec = {}
-            for ch in row.find_all(recursive=False):
-                rec[ch.name] = ch.get_text(strip=True)
-            if rec:
-                recs.append(rec)
-        if recs:
-            return recs, None
-        err = soup.find(re.compile(r"^(errMsg|returnAuthMsg|resultMsg)$", re.I))
-        return [], (err.get_text(strip=True) if err else "no_items")
-    items = _keco_find_items(data)
-    if items:
-        return items, None
-    # 에러 메시지 추출
-    msg = ""
-    def findmsg(n):
-        nonlocal msg
-        if isinstance(n, dict):
-            for k, v in n.items():
-                if k.lower() in ("errmsg", "returnauthmsg", "resultmsg") and isinstance(v, str) and not msg:
-                    msg = v
-                findmsg(v)
-        elif isinstance(n, list):
-            for x in n:
-                findmsg(x)
-    findmsg(data)
-    return [], (msg or "no_items")
+_KECO_KE_RE = re.compile(r"\bKE-\d{3,6}\b", re.I)
 
-def _keco_pick(rec: dict, *needles):
-    """필드명이 규격마다 조금씩 달라, 키 이름에 특정 문자열이 들어간 값을 찾아온다."""
-    for k, v in (rec or {}).items():
-        kl = str(k).lower()
-        if any(n in kl for n in needles):
-            s = str(v).strip()
-            if s and s.lower() not in ("none", "null"):
-                return s
-    return ""
+def _keco_err_text(text: str) -> str:
+    """JSON/XML 어느 쪽이든 resultCode·resultMsg(또는 returnAuthMsg 등)를 뽑는다."""
+    m_code = re.search(r'resultCode["\s:>]+"?([^"<,}\s]+)', text or "")
+    m_msg = re.search(r'(?:resultMsg|returnAuthMsg|errMsg)["\s:>]+"?([^"<]+)', text or "")
+    return " ".join(x for x in [m_code.group(1) if m_code else "", m_msg.group(1).strip() if m_msg else ""] if x)
 
 async def fetch_keco_ncis(cas: str = None, name: str = None) -> dict:
+    """한국환경공단 화학물질 정보 조회 서비스(공공데이터포털 15149420) — 공식 명세 그대로 호출.
+
+    요청: serviceKey, pageNo, numOfRows, searchGubun(1:영문명, 2:CAS번호, 3:고유번호), searchNm, returnType
+    응답 items[]: sbstnId, casNo, korexst, sbstnNmKor/Eng, sbstnNm2Kor/Eng(유사명), mlcfrm, mlcwgt,
+                  typeList[]: sbstnClsfTypeNm(물질분류유형), unqNo(고유번호), contInfo(함량정보),
+                              excpInfo(예외정보), ancmntYmd(고시일자), ancmntInfo(고시정보)
+    실패(접속·인증·HTTP 오류)는 reason="error:..." 로, 결과 없음은 reason="not_found" 로 구분한다.
+    """
     empty = {"enabled": bool(KECO_API_KEY), "found": False,
              "portal_url": "https://www.data.go.kr/data/15149420/openapi.do"}
     if not KECO_API_KEY:
         return {**empty, "reason": "no_api_key"}
-    query = (cas or "").strip() or (name or "").strip()
-    if not query:
+    cas = (cas or "").strip()
+    name = (name or "").strip()
+    if cas:
+        gubun, query = "2", cas
+    elif name and re.search(r"[A-Za-z]", name) and not re.search(r"[가-힣]", name):
+        gubun, query = "1", name          # 명세상 물질명 검색은 영문명만 지원
+    else:
         return {**empty, "reason": "no_query"}
-
-    kind = "cas" if (cas or "").strip() else "name"
-    candidates = ([KECO_NCIS_PARAM] if KECO_NCIS_PARAM else []) \
-        + ([_keco_param_cache[kind]] if _keco_param_cache.get(kind) else []) \
-        + (_KECO_CAS_PARAMS if kind == "cas" else _KECO_NAME_PARAMS)
-    seen, ordered = set(), []
-    for c in candidates:
-        if c and c not in seen:
-            seen.add(c); ordered.append(c)
-
-    last_err = None
+    params = {"serviceKey": _keco_service_key(), "pageNo": "1", "numOfRows": "20",
+              "searchGubun": gubun, "searchNm": query, "returnType": "JSON"}
     try:
         async with httpx.AsyncClient(timeout=20, headers=UA) as client:
-            for pname in ordered:
-                params = {"serviceKey": _keco_service_key(), "pageNo": 1, "numOfRows": 5,
-                          "returnType": "json", "type": "json", pname: query}
-                try:
-                    r = await client.get(KECO_NCIS_URL, params=params)
-                except Exception as e:
-                    last_err = f"error:{e}"
-                    continue
-                items, err = _keco_parse(r.text)
-                if items:
-                    _keco_param_cache[kind] = pname
-                    rec = items[0]
-                    return {
-                        **empty, "found": True, "param": pname, "count": len(items),
-                        "cas": _keco_pick(rec, "cas"),
-                        "keno": _keco_pick(rec, "keno", "ke_no", "kenum", "고유"),
-                        "name_ko": _keco_pick(rec, "korn", "knm", "kornm", "국문", "namekor"),
-                        "name_en": _keco_pick(rec, "engn", "enm", "engnm", "영문", "nameeng"),
-                        "formula": _keco_pick(rec, "formula", "분자식", "mlcl"),
-                        "mw": _keco_pick(rec, "weight", "분자량", "mlclwt"),
-                        "category": _keco_pick(rec, "clsf", "category", "분류", "type"),
-                        "raw": rec,
-                    }
-                last_err = err
-                # 인증키 문제면 파라미터를 더 시도해도 소용없다.
-                if err and ("KEY" in str(err).upper() or "인증" in str(err)):
-                    break
+            r = await client.get(_keco_endpoint(), params=params)
     except Exception as e:
-        return {**empty, "reason": f"error:{e}"}
-    return {**empty, "reason": last_err or "not_found"}
+        return {**empty, "reason": f"error:{type(e).__name__} {e}".strip()}
+    text = r.text or ""
+    if r.status_code != 200:
+        return {**empty, "reason": f"error:HTTP {r.status_code} {_keco_err_text(text)}".strip()}
+    try:
+        data = json.loads(text)
+    except Exception:
+        # 인증 오류 등은 JSON 요청에도 XML 로 오는 경우가 있다.
+        return {**empty, "reason": f"error:{_keco_err_text(text) or '응답 형식 오류'}"}
+    header = (data.get("header") or (data.get("response") or {}).get("header") or {})
+    body = (data.get("body") or (data.get("response") or {}).get("body") or {})
+    code = str(header.get("resultCode", "")).strip()
+    if code and code not in ("0", "00", "000", "200"):
+        return {**empty, "reason": f"error:{code} {header.get('resultMsg','')}".strip()}
+    items = body.get("items") or []
+    if isinstance(items, dict):
+        items = items.get("item") or []
+    if isinstance(items, dict):
+        items = [items]
+    items = [x for x in items if isinstance(x, dict)]
+    if not items:
+        return {**empty, "reason": "not_found"}
+    # CAS 검색이 부분일치로 여러 건을 줄 수 있으므로 정확히 일치하는 레코드를 고른다.
+    rec = next((x for x in items if gubun == "2" and str(x.get("casNo", "")).strip() == cas), None) \
+        or (items[0] if gubun != "2" else None)
+    if rec is None:
+        return {**empty, "reason": "not_found", "near": [x.get("casNo") for x in items[:5]]}
+    types = []
+    tl = rec.get("typeList") or []
+    if isinstance(tl, dict):
+        tl = tl.get("item") or [tl]
+    for t in tl if isinstance(tl, list) else []:
+        if not isinstance(t, dict):
+            continue
+        types.append({"type": (t.get("sbstnClsfTypeNm") or "").strip(),
+                      "unq_no": (t.get("unqNo") or "").strip(),
+                      "content": (t.get("contInfo") or "").strip(),
+                      "exception": (t.get("excpInfo") or "").strip(),
+                      "date": (t.get("ancmntYmd") or "").strip(),
+                      "notice": (t.get("ancmntInfo") or "").strip()})
+    korexst = str(rec.get("korexst") or "").strip()
+    m_ke = _KECO_KE_RE.search(korexst)
+    return {
+        **empty, "found": True, "count": len(items),
+        "sbstn_id": str(rec.get("sbstnId") or "").strip(),
+        "cas": str(rec.get("casNo") or "").strip(),
+        "keno": m_ke.group(0).upper() if m_ke else "",
+        "korexst": korexst,                      # KE번호 형식이 아니면 원문 그대로 표시
+        "name_ko": str(rec.get("sbstnNmKor") or "").strip(),
+        "name_en": str(rec.get("sbstnNmEng") or "").strip(),
+        "syn_ko": str(rec.get("sbstnNm2Kor") or "").strip(),
+        "syn_en": str(rec.get("sbstnNm2Eng") or "").strip(),
+        "formula": str(rec.get("mlcfrm") or "").strip(),
+        "mw": str(rec.get("mlcwgt") or "").strip(),
+        "types": types,
+        "category": " · ".join(dict.fromkeys(t["type"] for t in types if t["type"])),
+    }
 
 # ----------------------------------------------------------------------
 # 화학물질정보처리시스템(KREACH) 정보공개 화면 조회

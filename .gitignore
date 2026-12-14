@@ -1,0 +1,12 @@
+cache/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.venv/
+logs/
+*.json.tmp
+# 맥미니 로컬 전용 (GitHub 에 올리지 않음)
+대상물질.xlsx
+.claude/
+맥미니_인수인계.md
