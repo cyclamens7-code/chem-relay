@@ -53,6 +53,26 @@ def _txt(v, limit=400):
     return s[:limit] + ("…" if len(s) > limit else "")
 
 
+def fail_reason(key: str, v) -> str:
+    """소스 결과가 '조회 실패'인지 판단해 사유를 돌려준다('결과 없음'이면 빈 문자열).
+
+    조회 함수는 실패 시 {"error": ...} 를 붙이고, KREACH·환경공단은 reason="error:..." 를,
+    ECHA 는 일부 하위 요청 실패를 partial=[...] 로 알린다.
+    """
+    if not isinstance(v, dict):
+        return ""
+    if v.get("error"):
+        return str(v["error"])[:200]
+    if str(v.get("reason") or "").startswith("error"):
+        return str(v["reason"])[:200]
+    if key == "echa_clp" and v.get("partial"):
+        return "일부 하위 조회 실패: " + ", ".join(v["partial"])
+    return ""
+
+
+FAIL = "조회 실패"
+
+
 def flatten(cas: str, got: dict, at: str = "") -> list:
     """크롤해 온 원본 결과(got)를 화면 표의 행 목록으로 바꾼다.
 
@@ -114,6 +134,8 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
         if not (kr.get("hazard") or kr.get("uses")):
             rows.append(R("KREACH", "신고·등록", "화학물질정보처리시스템", "검색됨", kurl,
                           "상세 유해성분류·용도 정보 없음"))
+    elif fail_reason("kreach", kr):
+        rows.append(R("KREACH", "신고·등록", "화학물질정보처리시스템", FAIL, kurl, fail_reason("kreach", kr)))
     else:
         rows.append(R("KREACH", "신고·등록", "화학물질정보처리시스템", "없음", kurl, ""))
 
@@ -125,8 +147,8 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
             if kc.get(key):
                 rows.append(R("환경공단API", label, "한국환경공단", "있음", kc.get("portal_url", ""), _txt(kc[key])))
     elif kc.get("enabled"):
-        rows.append(R("환경공단API", "조회", "한국환경공단", "없음", kc.get("portal_url", ""),
-                      _txt(kc.get("reason"))))
+        rows.append(R("환경공단API", "조회", "한국환경공단", FAIL if fail_reason("keco", kc) else "없음",
+                      kc.get("portal_url", ""), _txt(kc.get("reason"))))
 
     # ── ECHA CHEM (EU CLP) ────────────────────────────────────────
     ec = got.get("echa_clp") or {}
@@ -138,7 +160,11 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
     for i in (ec.get("industry") or [])[:20]:
         rows.append(R("ECHA CHEM", "산업계 신고분류", "ECHA CHEM", "있음", eurl,
                       f"{i.get('item','')} · {i.get('h','')} · {i.get('text','')}".strip(" ·")))
-    if not (ec.get("harmonised") or ec.get("industry")):
+    ef = fail_reason("echa_clp", ec)
+    if ef:
+        # 일부만 실패해도 남긴다 — 받아온 분류가 전부라고 오해하지 않도록.
+        rows.append(R("ECHA CHEM", "분류", "ECHA CHEM", FAIL, eurl or "https://chem.echa.europa.eu/", ef))
+    elif not (ec.get("harmonised") or ec.get("industry")):
         rows.append(R("ECHA CHEM", "분류", "ECHA CHEM", "없음", eurl, ""))
 
     # ── 단순 등재형 소스들 ────────────────────────────────────────
@@ -148,27 +174,34 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
                   _txt(nt_.get("listing_ko") or "")))
 
     ia = got.get("iarc") or {}
-    rows.append(R("IARC", "발암성 분류", "IARC Monographs", ok(ia.get("listed")),
-                  ia.get("record_url", ""),
-                  f"Group {ia.get('group','')} {ia.get('name','')}".strip() if ia.get("listed") else ""))
+    rows.append(R("IARC", "발암성 분류", "IARC Monographs",
+                  FAIL if fail_reason("iarc", ia) else ok(ia.get("listed")), ia.get("record_url", ""),
+                  f"Group {ia.get('group','')} {ia.get('name','')}".strip() if ia.get("listed")
+                  else fail_reason("iarc", ia)))
 
     dk = got.get("denmark_clp") or {}
     for it in (dk.get("items") or [])[:20]:
         rows.append(R("덴마크 CLP", "자가분류", "Danish EPA", "있음", dk.get("record_url", ""), _txt(it)))
     if not (dk.get("items") or []):
-        rows.append(R("덴마크 CLP", "자가분류", "Danish EPA", "없음", dk.get("record_url", ""), ""))
+        rows.append(R("덴마크 CLP", "자가분류", "Danish EPA",
+                      FAIL if fail_reason("denmark_clp", dk) else "없음",
+                      dk.get("record_url", ""), fail_reason("denmark_clp", dk)))
 
     ni = got.get("nite") or {}
-    rows.append(R("일본 NITE", "CHRIP 등재", "NITE CHRIP", ok(ni.get("found")), ni.get("record_url", ""),
-                  f"{ni.get('chrip_id','')} {ni.get('name_en','')} {ni.get('formula','')}".strip()))
+    rows.append(R("일본 NITE", "CHRIP 등재", "NITE CHRIP",
+                  FAIL if fail_reason("nite", ni) else ok(ni.get("found")), ni.get("record_url", ""),
+                  f"{ni.get('chrip_id','')} {ni.get('name_en','')} {ni.get('formula','')}".strip()
+                  or fail_reason("nite", ni)))
 
     at_ = got.get("atsdr") or {}
-    rows.append(R("US ATSDR", "독성 프로파일", "ATSDR", ok(at_.get("found")), at_.get("record_url", ""),
-                  _txt(at_.get("name"))))
+    rows.append(R("US ATSDR", "독성 프로파일", "ATSDR",
+                  FAIL if fail_reason("atsdr", at_) else ok(at_.get("found")), at_.get("record_url", ""),
+                  _txt(at_.get("name")) or fail_reason("atsdr", at_)))
 
     ko = got.get("kosha") or {}
-    rows.append(R("KOSHA", "MSDS 등재", "안전보건공단", ok(ko.get("found")), ko.get("record_url", ""),
-                  _txt(ko.get("name"))))
+    rows.append(R("KOSHA", "MSDS 등재", "안전보건공단",
+                  FAIL if fail_reason("kosha", ko) else ok(ko.get("found")), ko.get("record_url", ""),
+                  _txt(ko.get("name")) or fail_reason("kosha", ko)))
 
     hc = got.get("hcis") or {}
     # fetch_hcis 도 {item, h, text} 형태다.
@@ -177,8 +210,9 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
                       _txt(it if isinstance(it, str) else
                            f"{it.get('item','')} · {it.get('h','')} · {it.get('text','')}".strip(" ·"))))
     if not (hc.get("items") or []):
-        rows.append(R("호주 HCIS", "GHS 분류", "Safe Work Australia", ok(hc.get("found")),
-                      hc.get("record_url", ""), ""))
+        rows.append(R("호주 HCIS", "GHS 분류", "Safe Work Australia",
+                      FAIL if fail_reason("hcis", hc) else ok(hc.get("found")),
+                      hc.get("record_url", ""), fail_reason("hcis", hc)))
 
     # ── 물리화학적 특성 ───────────────────────────────────────────
     ph = got.get("phys") or {}
