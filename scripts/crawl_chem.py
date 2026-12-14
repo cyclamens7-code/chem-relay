@@ -97,6 +97,10 @@ async def crawl_one(cas: str) -> tuple:
             got[key] = {}
         else:
             got[key] = val
+            # 예외 없이 끝났더라도 '조회 실패'(접속 불가·HTTP 오류·일부 하위 요청 실패)면 오류로 남긴다.
+            why = store.fail_reason(key, val)
+            if why:
+                errors[key] = why
     got["ntp"] = m.ntp_lookup(cas)
     got["notice"] = m.korea_notice_lookup(cas)
     if ident_err:
@@ -190,7 +194,7 @@ async def main():
             at = store.now_kst()
             rows = store.flatten(cas, got, at)
             data[cas] = {"collected_at": at, "rows": rows, "errors": errors}
-            hit = sum(1 for r in rows if r["result"] not in ("없음", "미검색"))
+            hit = sum(1 for r in rows if r["result"] not in ("없음", "미검색", store.FAIL))
             msg = f"{hit}/{len(rows)}건" + (f" · 실패 {len(errors)}소스" if errors else "")
         except Exception as e:
             data[cas] = {"collected_at": store.now_kst(), "rows": [],
