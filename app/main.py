@@ -1966,10 +1966,35 @@ async def api_crawled_stats():
     return JSONResponse(crawl_store.stats())
 
 
+# 초록누리 — 일괄 수집 없이 화면에서 요청할 때만 실시간 호출한다.
 @app.get("/api/ecolife")
 async def api_ecolife(cas: str = Query(..., min_length=1)):
-    """초록누리: 물질 상세(실시간) + 함유 제품·위반제품(사전 색인 app/data/ecolife_index.json)."""
-    return JSONResponse(await ecolife.lookup(cas.strip()))
+    """물질정보(CAS)."""
+    return JSONResponse(await ecolife.substance(cas.strip()))
+
+
+@app.get("/api/ecolife/products")
+async def api_ecolife_products(q: str = Query(..., min_length=1), field: str = "name", page: int = 1):
+    """제품명(field=name) 또는 업체명(field=company)으로 제품 검색."""
+    return JSONResponse(await ecolife.search_products(q, field, page))
+
+
+@app.get("/api/ecolife/product")
+async def api_ecolife_product(src: str, id: str, id2: str = "", cd: str = ""):
+    """제품 상세 + 함유성분."""
+    return JSONResponse(await ecolife.product_detail(src, id, id2, cd))
+
+
+@app.get("/api/ecolife/violations")
+async def api_ecolife_violations(q: str = "", page: int = 1):
+    """위반제품 검색(제품명). 검색어가 없으면 최근 목록."""
+    return JSONResponse(await ecolife.search_violations(q, page))
+
+
+@app.get("/api/ecolife/violation")
+async def api_ecolife_violation(cd: str, id: str):
+    """위반제품 상세(위반내용·처분)."""
+    return JSONResponse(await ecolife.violation_detail(cd, id))
 
 
 @app.get("/api/health")

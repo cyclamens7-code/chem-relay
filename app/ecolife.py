@@ -1,25 +1,24 @@
-"""초록누리(생활화학제품 안전정보, ecolife.mcee.go.kr) OPEN API 연동.
+"""초록누리(생활화학제품 안전정보, ecolife.mcee.go.kr) OPEN API — 실시간 조회 전용.
 
 공식 매뉴얼(초록누리_OPEN_API_개발자_메뉴얼.pdf) 기준:
   · GET https://ecolife.mcee.go.kr/openapi/ServiceSvl?ServiceName=...&AuthKey=...
   · 결과는 XML  <rows><count/><resultcode/><pagenum/><pagesize/><row>…</row>…</rows>
   · PageCount 는 1~20 (넘으면 ERROR00050)
 
-API 에는 "이 CAS 가 들어간 제품"을 찾는 기능이 없다(함유성분은 제품번호로만 조회).
-그래서 scripts/ecolife_index.py 가 전체 제품·함유성분·위반제품을 미리 받아
-app/data/ecolife_index.json 에 색인으로 쌓고, 여기서는 그 색인을 CAS 로 찾는다.
-물질 상세정보(chmstryMttrDetail)만 CAS 로 바로 조회되므로 실시간으로 부른다.
+초록누리는 일괄 수집(크롤링)을 제한하므로 색인을 만들지 않고, 화면에서 요청할 때만
+필요한 만큼 부른다(조회 1번에 호출 1~5회, 같은 요청은 6시간 캐시).
+API 에는 "CAS → 함유 제품" 검색이 없어서, 제품은 제품명·업체명으로 찾고
+제품을 열 때 함유성분을 불러와 지금 보고 있는 물질이 들었는지 표시한다.
 """
 from __future__ import annotations
 
-import json, os, pathlib, re, time
+import asyncio, os, re, time
 import xml.etree.ElementTree as ET
 
 import httpx
 
 BASE_URL = os.getenv("ECOLIFE_URL", "https://ecolife.mcee.go.kr/openapi/ServiceSvl")
 SITE = "https://ecolife.mcee.go.kr"
-INDEX_PATH = pathlib.Path(__file__).parent / "data" / "ecolife_index.json"
 UA = {"User-Agent": "chem-relay/1.0"}
 
 RESULT_CODES = {
@@ -29,7 +28,7 @@ RESULT_CODES = {
     "ERROR00010": "등록되지 않은 서비스명 호출",
     "ERROR00020": "서비스가 중지된 서비스 호출",
     "ERROR00030": "필수 파라미터 누락",
-    "ERROR00040": "서비스 승인 이전 (초록누리에서 인증키 승인 대기 중)",
+    "ERROR00040": "서비스 승인 이전 — 초록누리 신청정보의 승인 상태·신청항목·등록 IP 를 확인하세요",
     "ERROR00050": "PageCount 는 1~20 사이",
     "ERROR99999": "정의되지 않은 기타 오류",
 }
@@ -60,14 +59,6 @@ def parse_xml(text: str) -> tuple[int, list[dict]]:
         count = 0
     rows = [{c.tag: (c.text or "").strip() for c in row} for row in root.findall("row")]
     return count, rows
-
-
-def call_sync(client: httpx.Client, service: str, **params) -> tuple[int, list[dict]]:
-    p = {"ServiceName": service, "AuthKey": api_key(), **{k: v for k, v in params.items() if v not in (None, "")}}
-    r = client.get(BASE_URL, params=p, headers=UA, timeout=40)
-    if r.status_code != 200:
-        raise EcolifeError(f"HTTP{r.status_code}", f"HTTP {r.status_code}")
-    return parse_xml(r.text)
 
 
 async def call(client: httpx.AsyncClient, service: str, **params) -> tuple[int, list[dict]]:
@@ -173,153 +164,229 @@ def group_detail(row: dict) -> list[dict]:
     return out
 
 
-# ── 색인 ───────────────────────────────────────────────────────────────────
-_idx: dict = {"mtime": None, "data": None, "by_cas": {}}
-
-def norm_cas(c: str) -> str:
-    return re.sub(r"\s+", "", c or "").lstrip("0")
+# ── 공통 ───────────────────────────────────────────────────────────────────
+_cache: dict[tuple, tuple[float, object]] = {}
+CACHE_SEC = 6 * 3600
 
 
-def load_index() -> dict | None:
-    try:
-        m = INDEX_PATH.stat().st_mtime
-    except FileNotFoundError:
-        return None
-    if _idx["mtime"] != m:
-        data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-        by_cas: dict[str, list[tuple[str, list]]] = {}
-        for no, ings in (data.get("ingredients") or {}).items():
-            for ing in ings:
-                for c in re.split(r"[,;/\s]+", ing[0] or ""):
-                    if re.fullmatch(r"\d{2,7}-\d{2}-\d", c):
-                        by_cas.setdefault(norm_cas(c), []).append((no, ing))
-        _idx.update(mtime=m, data=data, by_cas=by_cas)
-    return _idx["data"]
+async def cached_call(service: str, **params) -> tuple[int, list[dict]]:
+    key = (service, tuple(sorted((k, str(v)) for k, v in params.items() if v not in (None, ""))))
+    hit = _cache.get(key)
+    if hit and time.time() - hit[0] < CACHE_SEC:
+        return hit[1]
+    async with httpx.AsyncClient(follow_redirects=True) as client:
+        res = await call(client, service, **params)
+    if len(_cache) > 2000:
+        _cache.clear()
+    _cache[key] = (time.time(), res)
+    return res
 
 
-def index_meta(data: dict | None) -> dict:
-    if not data:
-        return {"built": False}
-    has = bool(data.get("products") or data.get("violations"))
-    return {"built": has, "built_at": data.get("built_at"), "status": data.get("status"),
-            "products": len(data.get("products") or {}),
-            "ingredients_done": len(data.get("ingredients") or {}),
-            "violations": len(data.get("violations") or {}),
-            "violation_details": sum(1 for v in (data.get("violations") or {}).values() if "violt_cn" in v)}
+def err(e: Exception) -> dict:
+    if isinstance(e, EcolifeError):
+        return {"error": str(e), "code": e.code}
+    return {"error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
 
 
 def search_url(keyword: str) -> str:
-    """초록누리 통합검색(사이트 메인에서 확인한 실제 주소). 제품 상세 주소는 공개 규칙이 없어 검색으로 연결."""
     from urllib.parse import quote
     return f"{SITE}/ecolife/search/integratedSearch?pMENU_NO=2076&keyword={quote(keyword or '')}"
 
 
-def find_products(cas: str) -> tuple[list[dict], set[str]]:
-    data = load_index()
-    if not data:
-        return [], set()
-    prods = data.get("products") or {}
-    out, names = [], set()
-    for no, ing in _idx["by_cas"].get(norm_cas(cas), []):
-        p = prods.get(no, {})
-        names.update(n for n in (ing[1], ing[2]) if n)
-        out.append({"no": no, "name": p.get("n") or "", "name_en": p.get("e") or "", "company": p.get("c") or "",
-                    "category": p.get("a") or "", "group": p.get("g") or "", "kind": p.get("k") or "",
-                    "cert_no": p.get("s") or "", "use": ing[3] if len(ing) > 3 else "",
-                    "substance": ing[1] or ing[2] or "", "url": search_url(p.get("n") or p.get("e") or "")})
-    out.sort(key=lambda r: (r["category"], r["name"]))
-    return out, names
+VIOLATION_PAGE = f"{SITE}/ecolife/chemiProd/violatePrd?pMENU_NO=600"
+CAS_RE = re.compile(r"^\d{2,7}-\d{2}-\d$")
 
 
-def _name_patterns(names: set[str]) -> list[re.Pattern]:
-    pats = []
-    for n in names:
-        n = n.strip()
-        if re.fullmatch(r"[\d\-\s.,]+", n):
-            continue
-        if re.search(r"[A-Za-z]", n):
-            if len(n) < 3:
-                continue
-            pats.append(re.compile(r"(?<![A-Za-z0-9])" + re.escape(n) + r"(?![A-Za-z0-9])", re.I))
-        elif len(n) >= 2:                          # 국문은 '벤젠'처럼 2자도 물질명
-            pats.append(re.compile(re.escape(n)))
-    return pats
+def _need_key() -> dict | None:
+    return None if api_key() else {"error": "ECOLIFE_API_KEY 미설정", "code": "NOKEY"}
 
 
-def find_violations(cas: str, names: set[str], product_names: set[str]) -> list[dict]:
-    """위반 내용(violt_cn)에 CAS·물질명이 나오거나, 함유 제품과 제품명이 같은 위반제품."""
-    data = load_index()
-    if not data:
-        return []
-    pats = _name_patterns(names)
-    pnames = {p.strip() for p in product_names if len(p.strip()) >= 4}
-    out = []
-    for key, v in (data.get("violations") or {}).items():
-        text = v.get("violt_cn") or ""
-        why = None
-        if cas and cas in text:
-            why = f"위반내용에 CAS {cas}"
+# ── 1) 물질정보 (CAS) ───────────────────────────────────────────────────────
+def _split_names(s: str) -> list[str]:
+    return [x.strip() for x in re.split(r"[;|\n]|,\s", s or "") if x.strip()]
+
+
+async def substance(cas: str) -> dict:
+    cas = (cas or "").strip()
+    res = {"enabled": bool(api_key()), "cas": cas, "search_url": search_url(cas), "violation_url": VIOLATION_PAGE}
+    if not CAS_RE.match(cas):
+        return {**res, "found": False, "reason": "CAS No. 로만 조회할 수 있습니다."}
+    if (e := _need_key()):
+        return {**res, "found": False, **e}
+    try:
+        _, rows = await cached_call("chmstryMttrDetail", casNo=cas)
+    except Exception as e:
+        return {**res, "found": False, **err(e)}
+    if not rows:
+        return {**res, "found": False}
+    row = rows[0]
+    names = [row.get("bi_mttrnm_kor", ""), row.get("bi_mttrnm_eng", "")]
+    names += _split_names(row.get("bi_similrnm_kor")) + _split_names(row.get("bi_similrnm_eng"))
+    return {**res, "found": True, "name_ko": row.get("bi_mttrnm_kor", ""), "name_en": row.get("bi_mttrnm_eng", ""),
+            "names": [n for n in dict.fromkeys(names) if n], "groups": group_detail(row)}
+
+
+# ── 2) 제품 검색 (제품명·업체명) ────────────────────────────────────────────
+#   chm  : 생활화학제품(위해우려제품, 제품군 01)   — 함유성분 목록 API 있음
+#   full : 전성분공개제품                          — 함유성분 목록 API 있음
+#   dclr : 신고대상 안전확인대상 생활화학제품      — 상세에 주요물질·보존제 등
+#   aprv : 승인대상 안전확인대상 생활화학제품      — 상세에 함유물질 주성분·부성분
+SOURCES = {"chm": "생활화학제품", "full": "전성분공개제품", "dclr": "안전확인대상(신고)", "aprv": "안전확인대상(승인)"}
+
+
+async def search_products(q: str, field: str = "name", page: int = 1) -> dict:
+    q = (q or "").strip()
+    if len(q) < 2:
+        return {"error": "검색어를 2자 이상 입력하세요.", "code": "SHORT"}
+    if (e := _need_key()):
+        return e
+    pg = {"PageCount": "20", "PageNum": str(max(1, page))}
+    jobs = {}
+    if field == "company":
+        jobs["dclr"] = cached_call("slfsfcfst02List", compNm=q, **pg)
+        jobs["aprv"] = cached_call("slfsfcfst03List", compNm=q, **pg)
+    else:
+        jobs["chm"] = cached_call("chmstryProductList", prdtarmCd="01", prdtnmKor=q, **pg)
+        jobs["full"] = cached_call("irdntChmstryProductList", prdtnmKor=q, **pg)
+        jobs["dclr"] = cached_call("slfsfcfst02List", prdtNm=q, **pg)
+        jobs["aprv"] = cached_call("slfsfcfst03List", prdtNm=q, **pg)
+    results = await asyncio.gather(*jobs.values(), return_exceptions=True)
+    out = {"q": q, "field": field, "page": page, "groups": []}
+    for src, r in zip(jobs, results):
+        g = {"source": src, "label": SOURCES[src]}
+        if isinstance(r, Exception):
+            g.update(err(r)); g["items"] = []; g["count"] = 0
         else:
-            for p in pats:
-                m = p.search(text)
-                if m:
-                    why = f"위반내용에 '{m.group(0)}'"
-                    break
-        if not why and (v.get("prdt_nm") or "").strip() in pnames:
-            why = "함유 제품과 제품명 일치"
-        if why:
-            out.append({**v, "key": key, "match": why})
-    out.sort(key=lambda r: r.get("action_de") or "", reverse=True)
+            count, rows = r
+            g["count"] = count
+            g["items"] = [_product_item(src, x) for x in rows]
+        out["groups"].append(g)
     return out
 
 
-# ── 실시간 물질 상세 (하루 캐시) ─────────────────────────────────────────────
-_detail_cache: dict[str, tuple[float, dict]] = {}
+def _product_item(src: str, r: dict) -> dict:
+    if src in ("chm", "full"):
+        return {"source": src, "id": r.get("prdt_mstr_no", ""), "cd": r.get("prdtarm_cd", ""),
+                "name": r.get("prdtnm_kor") or r.get("prdtnm_eng", ""), "name_en": r.get("prdtnm_eng", ""),
+                "company": r.get("prdtn_incme_cmpnynm", ""), "category": r.get("prdtarm", ""),
+                "kind": r.get("knd", ""), "cert_no": r.get("slfsfcfst_no", "")}
+    if src == "dclr":
+        return {"source": src, "id": r.get("mst_id", ""), "id2": r.get("est_no", ""), "name": r.get("prdt_nm", ""),
+                "company": r.get("comp_nm", ""), "category": r.get("item", ""), "cert_no": r.get("slfsfcfst_no", ""),
+                "date": r.get("reg_date", "")}
+    return {"source": src, "id": r.get("prdt_no", ""), "name": r.get("prdt_nm", ""), "company": r.get("comp_nm", ""),
+            "category": r.get("item", ""), "cert_no": r.get("slfsfcfst_no", ""), "date": r.get("reg_date", ""),
+            "open": r.get("open_yn", "")}
 
-async def fetch_substance(client: httpx.AsyncClient, cas: str) -> dict:
-    hit = _detail_cache.get(cas)
-    if hit and time.time() - hit[0] < 86400:
-        return hit[1]
+
+def _kv(row: dict, fields: list[tuple[str, str]]) -> list[dict]:
+    return [{"label": lab, "value": row[k]} for k, lab in fields if (row.get(k) or "").strip()]
+
+
+async def product_detail(src: str, pid: str, id2: str = "", cd: str = "") -> dict:
+    if (e := _need_key()):
+        return e
     try:
-        count, rows = await call(client, "chmstryMttrDetail", casNo=cas)
-    except EcolifeError as e:
-        return {"found": False, "error": str(e), "code": e.code}
+        if src in ("chm", "full"):
+            info, ings = await asyncio.gather(
+                cached_call("chmstryProductDetail", prdtMstrNo=pid, prdtarmCd=cd or "01"),
+                _all_ingredients(pid), return_exceptions=True)
+            out = {"source": src, "id": pid}
+            if isinstance(info, Exception):
+                out["info_error"] = err(info)["error"]; out["info"] = []
+            else:
+                row = info[1][0] if info[1] else {}
+                out["info"] = _kv(row, [("prdtnm_kor", "제품명"), ("prdtnm_eng", "제품명(영문)"),
+                    ("prdtarm_middlcl_nm", "제품분류"), ("knd", "종류"), ("wt", "중량"),
+                    ("prdtn_incme_cmpnynm", "업체명"), ("adres", "업체 주소"), ("cttpc", "업체 연락처"),
+                    ("stdusewt", "표준사용량"), ("childprtcpackng_trget_no", "어린이보호포장 대상"),
+                    ("slfsfcfst_no", "안전 인증 정보"), ("useuppt_atpn", "사용상 주의사항"),
+                    ("barcd_info", "바코드"), ("etc_info", "기타")])
+                out["photo"] = row.get("prdt_photo_url", "")
+            if isinstance(ings, Exception):
+                out["ingredients_error"] = err(ings)["error"]; out["ingredients"] = []
+            else:
+                out["ingredients"] = [{"cas": r.get("cas_no", ""), "name_ko": r.get("bi_mttrnm_kor", ""),
+                                       "name_en": r.get("bi_mttrnm_eng", ""), "use": r.get("chm_mttr_fnc", ""),
+                                       "h": r.get("gci_hrmflnsriskwords", "")} for r in ings]
+            return out
+        if src == "dclr":
+            _, rows = await cached_call("slfsfcfst02Detail", mstId=pid, estNo=id2)
+            row = rows[0] if rows else {}
+            return {"source": src, "id": pid, "info": _kv(row, [
+                ("prdt_nm", "제품명"), ("slfsfcfst_no", "신고번호"), ("upper_item", "품목군"), ("item", "품목"),
+                ("prdt_type", "대표/파생"), ("issu_date", "신고증명서 발급일"), ("expr_date", "시험성적서 만료일"),
+                ("inspct_org", "시험검사기관"), ("safe_sd", "검사기준"), ("df", "제형"), ("propos", "용도"),
+                ("wt_bulk", "중량/용량"), ("kid_prt_pkg", "어린이보호포장 대상"), ("usmtd", "사용방법"),
+                ("us_atnrpt", "사용상 주의사항"), ("frsaid", "응급처치"), ("mf_icm", "제조/수입"),
+                ("mf_nation", "제조국"), ("comp_nm", "제조업체"), ("in_comp_nm", "수입업체"), ("odm_comp_nm", "판매업체")]),
+                "substances": _kv(row, [("sum1", "주요물질"), ("sum2", "보존제"), ("sum3", "알레르기반응가능물질"),
+                                        ("sum4", "계면활성제"), ("sum6", "형광증백제"), ("sum5", "기타물질")])}
+        if src == "aprv":
+            _, rows = await cached_call("slfsfcfst03Detail", prdtNo=pid)
+            row = rows[0] if rows else {}
+            return {"source": src, "id": pid, "info": _kv(row, [
+                ("prdt_nm", "제품명"), ("slfsfcfst_no", "승인번호"), ("cns_date", "승인일자"), ("sts", "승인상태"),
+                ("item", "품목"), ("df", "제형"), ("sttus", "성상"), ("pkg_unt", "포장단위"), ("eff_prd", "유통기한"),
+                ("mf_icm", "제조/수입"), ("comp_nm", "업체명"), ("item_seq", "허가번호(식약처)"),
+                ("permit_date", "허가일자(식약처)")]),
+                "substances": _kv(row, [("mttr_data", "함유물질 주성분"), ("mttr_sub_data", "함유물질 부성분")])}
     except Exception as e:
-        return {"found": False, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
-    if not rows:
-        res = {"found": False}
-    else:
-        row = rows[0]
-        res = {"found": True, "name_ko": row.get("bi_mttrnm_kor", ""), "name_en": row.get("bi_mttrnm_eng", ""),
-               "synonyms_ko": row.get("bi_similrnm_kor", ""), "synonyms_en": row.get("bi_similrnm_eng", ""),
-               "groups": group_detail(row)}
-    _detail_cache[cas] = (time.time(), res)
-    return res
+        return {"source": src, "id": pid, **err(e)}
+    return {"error": "알 수 없는 제품 구분", "code": "SRC"}
 
 
-def _split_names(s: str) -> set[str]:
-    return {x.strip() for x in re.split(r"[;|\n]|,\s", s or "") if x.strip()}
+async def _all_ingredients(pid: str, max_pages: int = 5) -> list[dict]:
+    rows, page = [], 1
+    while page <= max_pages:
+        count, part = await cached_call("chmstryProductCntnIrdntList", prdtMstrNo=pid,
+                                        PageCount="20", PageNum=str(page))
+        rows += part
+        if not part or page * 20 >= count:
+            break
+        page += 1
+    return rows
 
 
-async def lookup(cas: str) -> dict:
-    cas = (cas or "").strip()
-    data = load_index()
-    res = {"enabled": bool(api_key()), "cas": cas, "index": index_meta(data),
-           "search_url": search_url(cas),
-           "violation_url": f"{SITE}/ecolife/chemiProd/violatePrd?pMENU_NO=600"}
-    if not re.fullmatch(r"\d{2,7}-\d{2}-\d", cas):
-        res["reason"] = "CAS No. 로만 조회할 수 있습니다."
-        return res
-    if res["enabled"]:
-        async with httpx.AsyncClient(follow_redirects=True) as client:
-            res["substance"] = await fetch_substance(client, cas)
-    else:
-        res["substance"] = {"found": False, "error": "ECOLIFE_API_KEY 미설정"}
-    products, names = find_products(cas)
-    s = res["substance"]
-    if s.get("found"):
-        names |= {s.get("name_ko", ""), s.get("name_en", "")}
-        names |= _split_names(s.get("synonyms_ko")) | _split_names(s.get("synonyms_en"))
-    res["products"] = products
-    res["violations"] = find_violations(cas, names, {p["name"] for p in products})
-    return res
+# ── 3) 위반제품 검색 (제품명) ───────────────────────────────────────────────
+VIOLATION_CODES = {"07": "국내위반제품", "08": "해외위반제품"}
+
+
+async def search_violations(q: str, page: int = 1) -> dict:
+    q = (q or "").strip()
+    if (e := _need_key()):
+        return e
+    pg = {"PageCount": "20", "PageNum": str(max(1, page))}
+    codes = list(VIOLATION_CODES)
+    results = await asyncio.gather(*[cached_call("violtProductList", prdtarmCd=cd, prdtnmKor=q, **pg) for cd in codes],
+                                   return_exceptions=True)
+    out = {"q": q, "page": page, "groups": []}
+    for cd, r in zip(codes, results):
+        g = {"cd": cd, "label": VIOLATION_CODES[cd]}
+        if isinstance(r, Exception):
+            g.update(err(r)); g["items"] = []; g["count"] = 0
+        else:
+            g["count"], rows = r
+            g["items"] = [{"cd": cd, "id": x.get("prdt_mstr_no", ""), "name": x.get("prdt_nm", ""),
+                           "model": x.get("modl_nm", ""), "category": x.get("prdtarm", ""),
+                           "company": x.get("mnfctur_nm", ""), "origin": x.get("origin_instt", ""),
+                           "date": x.get("action_de", "")} for x in rows]
+        out["groups"].append(g)
+    return out
+
+
+async def violation_detail(cd: str, pid: str) -> dict:
+    if (e := _need_key()):
+        return e
+    try:
+        _, rows = await cached_call("violtProductDetail", prdtMstrNo=pid, prdtarmCd=cd)
+    except Exception as e:
+        return err(e)
+    row = rows[0] if rows else {}
+    return {"cd": cd, "id": pid, "violation": row.get("violt_cn", ""), "action": row.get("action_cn", ""),
+            "info": _kv(row, [("prdt_nm", "제품명"), ("modl_nm", "모델명"), ("prdtarm", "제품분류"),
+                              ("mnfctur_nm", "업체명"), ("mnfctur_addr", "업체주소"), ("prdtn_mnfctur", "생산지"),
+                              ("act_org", "처분권자"), ("action_cn", "조치"), ("action_de", "조치일자"),
+                              ("origin_instt", "관련법령 및 출처")]),
+            "photos": [u for u in (row.get("prdt_photo_url") or "").split("||") if u.strip()],
+            "files": [u for u in (row.get("file_download_url") or "").split("||") if u.strip()]}
