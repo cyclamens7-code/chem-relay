@@ -980,12 +980,19 @@ async def fetch_echa_clp(q: str) -> dict:
     empty = {"found": False, "harmonised": [], "industry": [],
              "record_url": None, "rml_id": None, "partial": []}
 
-    async def _json(client, url, timeout):
-        try:
-            r = await client.get(url, timeout=timeout)
-            return r.json() if r.status_code == 200 else None
-        except Exception:
-            return None
+    async def _json(client, url, timeout, retries=1):
+        # 하위 엔드포인트가 간헐적으로 실패한다(예: info 가 3회 중 1회 실패해 조화분류 누락).
+        # 실패하면 잠깐 쉬었다 한 번 더 시도한다.
+        for attempt in range(retries + 1):
+            try:
+                r = await client.get(url, timeout=timeout)
+                if r.status_code == 200:
+                    return r.json()
+            except Exception:
+                pass
+            if attempt < retries:
+                await asyncio.sleep(1.5)
+        return None
 
     def _rows(payload):
         out = []
@@ -1001,7 +1008,7 @@ async def fetch_echa_clp(q: str) -> dict:
             r = await client.get(f"{ECHA_CHEM_BASE}/api-substance/v1/substance",
                                   params={"pageIndex": 1, "pageSize": 1, "searchText": q})
             if r.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r.status_code}"}
             items = (r.json() or {}).get("items") or []
             if not items:
                 return empty
@@ -1026,7 +1033,7 @@ async def fetch_echa_clp(q: str) -> dict:
 
             # 산업계 신고분류(CLH 아님) — 느린 엔드포인트라 넉넉히 기다리되,
             # 실패해도 위에서 얻은 조화분류는 그대로 살린다.
-            lst = await _json(client, f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/{rml}/classifications", 45)
+            lst = await _json(client, f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/{rml}/classifications", 45, retries=0)
             if lst is None:
                 partial.append("industry")
             else:
@@ -1034,7 +1041,7 @@ async def fetch_echa_clp(q: str) -> dict:
                 cand.sort(key=lambda x: x.get("substanceNotificationPercentage", 0), reverse=True)
                 if cand:
                     det = await _json(client,
-                                      f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/classification/{cand[0]['classificationId']}", 45)
+                                      f"{ECHA_CHEM_BASE}/api-cnl-inventory/industry/classification/{cand[0]['classificationId']}", 45, retries=1)
                     if det is None:
                         partial.append("industry-detail")
                     industry = _rows(det)
@@ -1042,8 +1049,8 @@ async def fetch_echa_clp(q: str) -> dict:
             return {"found": bool(harmonised or industry), "harmonised": harmonised,
                     "industry": industry, "record_url": record_url, "rml_id": rml,
                     "partial": partial}
-    except Exception:
-        return empty
+    except Exception as e:
+        return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
 
 def ntp_lookup(cas: str) -> dict:
     rec = NTP_ROC.get(cas or "")
@@ -1068,7 +1075,7 @@ async def fetch_denmark_clp(cas: str) -> dict:
         async with httpx.AsyncClient(timeout=20, headers=UA) as client:
             r1 = await client.get(DENMARK_CLP_URL)
             if r1.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r1.status_code}"}
             soup1 = BeautifulSoup(r1.text, "html.parser")
             def field(name):
                 el = soup1.find(id=name)
@@ -1083,10 +1090,10 @@ async def fetch_denmark_clp(cas: str) -> dict:
             }
             r2 = await client.post(DENMARK_CLP_URL, data=data)
             if r2.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r2.status_code}"}
             soup2 = BeautifulSoup(r2.text, "html.parser")
-    except Exception:
-        return empty
+    except Exception as e:
+        return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
 
     items = []
     for t in soup2.find_all("table"):
@@ -1159,11 +1166,11 @@ async def fetch_iarc_group(cas: str) -> dict:
         async with httpx.AsyncClient(timeout=20, headers=UA) as client:
             r = await client.get(IARC_APP_JS)
             if r.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r.status_code}"}
             txt = r.text
         start = txt.find("[{name:")
         if start == -1:
-            return empty
+            return {**empty, "error": "IARC 데이터 형식 변경(목록 블록 없음)"}
         depth, in_str, esc, end = 0, False, False, None
         for idx in range(start, len(txt)):
             ch = txt[idx]
@@ -1183,7 +1190,7 @@ async def fetch_iarc_group(cas: str) -> dict:
                     end = idx + 1
                     break
         if not end:
-            return empty
+            return {**empty, "error": "IARC 데이터 형식 변경(목록 끝 없음)"}
         for obj in _iarc_split_top_level_objects(txt[start:end]):
             m_cas = _IARC_CAS_RE.search(obj)
             if not m_cas or f'"{cas}"' not in m_cas.group(0):
@@ -1197,8 +1204,8 @@ async def fetch_iarc_group(cas: str) -> dict:
                 "record_url": IARC_LIST_URL,
             }
         return empty
-    except Exception:
-        return empty
+    except Exception as e:
+        return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
 
 # ----------------------------------------------------------------------
 # 일본 NITE CHRIP(화학물질종합정보제공시스템) — 등재 여부·기본정보 확인
@@ -1227,11 +1234,13 @@ async def fetch_nite_chrip(cas: str) -> dict:
         async with httpx.AsyncClient(timeout=20, headers=UA, follow_redirects=True) as client:
             await client.get(NITE_SEARCH_URL)
             r = await client.get(NITE_SEARCH_URL, params=params)
-            if r.status_code != 200 or "cmpInfDsp" not in str(r.url):
+            if r.status_code != 200:
+                return {**empty, "error": f"HTTP {r.status_code}"}
+            if "cmpInfDsp" not in str(r.url):
                 return empty
             soup = BeautifulSoup(r.text, "html.parser")
-    except Exception:
-        return empty
+    except Exception as e:
+        return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
 
     rec = {}
     for tr in soup.select("table.list-table tr"):
@@ -1270,7 +1279,7 @@ async def fetch_atsdr(cas: str) -> dict:
         async with httpx.AsyncClient(timeout=20, headers=UA, follow_redirects=True) as client:
             r1 = await client.get(ATSDR_SEARCH_URL)
             if r1.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r1.status_code}"}
             soup1 = BeautifulSoup(r1.text, "html.parser")
             def field(name):
                 el = soup1.find(id=name)
@@ -1285,10 +1294,10 @@ async def fetch_atsdr(cas: str) -> dict:
             }
             r2 = await client.post(ATSDR_SEARCH_URL, data=data)
             if r2.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r2.status_code}"}
             soup2 = BeautifulSoup(r2.text, "html.parser")
-    except Exception:
-        return empty
+    except Exception as e:
+        return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
 
     link = next((a for a in soup2.find_all("a")
                  if "ToxSubstance.aspx" in (a.get("href") or "") and cas in a.get_text()), None)
@@ -1314,10 +1323,10 @@ async def fetch_kosha(cas: str) -> dict:
         async with httpx.AsyncClient(timeout=20, headers=UA) as client:
             r = await client.post(KOSHA_SEARCH_URL, data={"searchKeyword": cas, "chkAgree": "Y"})
             if r.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r.status_code}"}
             soup = BeautifulSoup(r.text, "html.parser")
-    except Exception:
-        return empty
+    except Exception as e:
+        return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
     # 결과 페이지는 검색어(CAS)를 그대로 다시 보여주고, 결과가 없어도 '더보기'(getDetailLIst)
     # 링크가 있으므로, CAS가 적힌 결과 표 행(tr) 안의 getDetail 링크만 등재로 인정한다.
     def _hit(a):
@@ -1351,7 +1360,7 @@ async def fetch_hcis(cas: str) -> dict:
         async with httpx.AsyncClient(timeout=20, headers={**UA, "Accept": "application/json"}) as client:
             r1 = await client.get(search_url)
             if r1.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r1.status_code}"}
             items = (r1.json() or {}).get("value") or []
             match = next((x for x in items if x.get("swa_cas") == cas), items[0] if items else None)
             if not match:
@@ -1360,10 +1369,10 @@ async def fetch_hcis(cas: str) -> dict:
             detail_url = f"{HCIS_BASE}/chemical/?id={cid}"
             r2 = await client.get(detail_url)
             if r2.status_code != 200:
-                return empty
+                return {**empty, "error": f"HTTP {r2.status_code}"}
             soup = BeautifulSoup(r2.text, "html.parser")
-    except Exception:
-        return empty
+    except Exception as e:
+        return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
 
     rows = []
     table = soup.find(id="hcis-hc-merged")
