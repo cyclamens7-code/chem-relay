@@ -20,7 +20,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 import httpx, json, re, hashlib, time, pathlib, asyncio, os, secrets
 
-from . import generic_review, generic_rules, crawl_store
+from . import generic_review, generic_rules, crawl_store, ecolife
 
 # ── Gemini(Google) 설정 ─────────────────────────────────────────────
 # Google AI Studio 무료 API 키를 서버 환경변수로 주입 → 브라우저에 노출 안 됨.
@@ -1964,6 +1964,12 @@ async def api_crawled(q: str = Query(..., min_length=1)):
 @app.get("/api/crawled/stats")
 async def api_crawled_stats():
     return JSONResponse(crawl_store.stats())
+
+
+@app.get("/api/ecolife")
+async def api_ecolife(cas: str = Query(..., min_length=1)):
+    """초록누리: 물질 상세(실시간) + 함유 제품·위반제품(사전 색인 app/data/ecolife_index.json)."""
+    return JSONResponse(await ecolife.lookup(cas.strip()))
 
 
 @app.get("/api/health")

@@ -673,13 +673,105 @@ function showSection(n){
 
 // 상단 모드 전환 — '실시간 조회'(1~5번)와 '수집 자료'(크롤링)를 완전히 나눠 둔다.
 function setMode(mode){
-  const live=mode!=="crawl";
-  const pl=$("#paneLive"), pc=$("#paneCrawl");
-  if(!pl||!pc) return;
-  pl.style.display=live?"":"none";
-  pc.style.display=live?"none":"";
-  $("#modeLive").classList.toggle("on",live);
-  $("#modeCrawl").classList.toggle("on",!live);
+  const panes={live:"#paneLive",crawl:"#paneCrawl",eco:"#paneEco"},
+        btns={live:"#modeLive",crawl:"#modeCrawl",eco:"#modeEco"};
+  if(!panes[mode]) mode="live";
+  Object.keys(panes).forEach(k=>{
+    const pane=$(panes[k]), btn=$(btns[k]);
+    if(pane) pane.style.display=k===mode?"":"none";
+    if(btn) btn.classList.toggle("on",k===mode);
+  });
+}
+
+// ── 초록누리(생활화학제품 안전정보): 함유 제품 · 위반제품 · 물질정보 ──
+let ecoData=null, ecoTab="products", ecoCas=null;
+const CAS_RE=/^\d{2,7}-\d{2}-\d$/;
+function esc(s){ return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function ymd(s){ s=String(s||""); return /^\d{8}$/.test(s)?`${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6)}`:s; }
+
+async function loadEcolife(cas){
+  const box=$("#ecoPanel"), sub=$("#modeEcoSub"); if(!box) return;
+  if(!cas||!CAS_RE.test(cas)){
+    ecoCas=null;
+    box.innerHTML=`<div class="cw"><div class="cwno">초록누리 자료는 <b>CAS No.</b>로만 조회할 수 있습니다. CAS No.가 확인되면 자동으로 표시됩니다.</div></div>`;
+    if(sub) sub.textContent="CAS No. 필요"; return;
+  }
+  if(ecoCas===cas) return;
+  ecoCas=cas;
+  box.innerHTML=`<div class="cw"><div class="cwno"><span class="spin"></span> 초록누리 조회 중…</div></div>`;
+  if(sub) sub.textContent="조회 중…";
+  try{
+    const r=await fetch(`/api/ecolife?cas=${encodeURIComponent(cas)}`);
+    if(!r.ok) throw new Error("서버 응답 "+r.status);
+    ecoData=await r.json();
+  }catch(e){
+    box.innerHTML=`<div class="cw"><div class="errbox">초록누리 조회 실패: ${esc(e.message)}</div></div>`;
+    if(sub) sub.textContent="조회 실패"; return;
+  }
+  if(ecoCas!==cas) return;
+  const d=ecoData;
+  ecoTab=(d.products||[]).length?"products":((d.violations||[]).length?"violations":"substance");
+  if(sub) sub.textContent=`함유 제품 ${(d.products||[]).length} · 위반 ${(d.violations||[]).length}`;
+  renderEcolife();
+}
+
+function renderEcolife(){
+  const box=$("#ecoPanel"), d=ecoData; if(!box||!d) return;
+  const ix=d.index||{}, st=(ix.status||{}), s=d.substance||{};
+  const prods=d.products||[], viols=d.violations||[];
+  const ixNote = !ix.built
+    ? `<span class="chip haz">색인 없음</span>`
+    : `<span class="chip neutral">색인 ${esc(ix.built_at||"")}</span><span class="src">제품 ${ix.products}건 중 성분 확인 ${ix.ingredients_done}건 · 위반제품 ${ix.violations}건(상세 ${ix.violation_details}건)</span>`;
+  const ixWarn = !ix.built
+    ? `<div class="cwno" style="margin-bottom:10px">${st.error?`<span class="chip haz">색인 작성 실패</span> ${esc(st.error)}<br>`:""}<b>함유 제품·위반제품 색인이 아직 없습니다.</b> 맥미니가 매일 밤 초록누리에서 전체 제품과 성분을 받아 색인을 만듭니다. 아래 결과가 비어 있어도 "해당 제품이 없다"는 뜻이 아닙니다.</div>`
+    : (st.error ? `<div class="cwno" style="margin-bottom:10px"><span class="chip haz">색인 갱신 오류</span> ${esc(st.error)}</div>`
+       : (ix.ingredients_done<ix.products ? `<div class="cwno" style="margin-bottom:10px"><span class="chip warn">색인 작성 중</span> 제품 ${ix.products}건 중 ${ix.ingredients_done}건의 성분만 확인했습니다. 나머지는 매일 밤 이어서 받습니다. 지금 결과는 <b>일부</b>입니다.</div>` : ""));
+
+  const tabs=[["products","함유 제품",prods.length?`${prods.length}건`:"없음",prods.length],
+              ["violations","위반 현황",viols.length?`${viols.length}건`:"없음",viols.length],
+              ["substance","물질정보", s.found?"실시간":(s.error?"조회 실패":"없음"), s.found]]
+    .map(([k,t,n,h])=>`<button class="cwtab ${k===ecoTab?"on":""} ${h?"":"zero"}" onclick="ecoTab='${k}';renderEcolife()"><b>${t}</b><span class="n">${n}</span></button>`).join("");
+
+  let body="";
+  if(ecoTab==="products"){
+    body = prods.length ? `<table class="cwtbl"><thead><tr><th>제품명</th><th style="width:150px">업체</th><th style="width:110px">제품분류</th><th style="width:120px">용도(이 물질)</th><th style="width:110px">신고·승인번호</th><th style="width:40px">링크</th></tr></thead><tbody>
+      ${prods.map(p=>`<tr><td><b>${esc(p.name||p.name_en||"(이름 없음)")}</b>${p.name&&p.name_en?`<div class="src">${esc(p.name_en)}</div>`:""}<div class="src">제품번호 ${esc(p.no)}${p.group?` · ${esc(p.group)}`:""}</div></td>
+        <td>${esc(p.company)}</td><td>${esc(p.category)}${p.kind?`<div class="src">${esc(p.kind)}</div>`:""}</td>
+        <td>${esc(p.use)||"-"}<div class="src">${esc(p.substance)}</div></td><td class="mono" style="font-size:11.5px">${esc(p.cert_no)||"-"}</td>
+        <td><a class="dbname" href="${esc(p.url)}" target="_blank" rel="noopener" title="초록누리 통합검색">↗</a></td></tr>`).join("")}
+      </tbody></table>`
+      : `<div class="cwno">${ix.built?"색인된 제품 중 이 CAS를 함유한 제품이 없습니다.":"색인이 없어 확인하지 못했습니다."} <a class="dbname" href="${esc(d.search_url)}" target="_blank" rel="noopener">초록누리에서 직접 검색 ↗</a></div>`;
+  }else if(ecoTab==="violations"){
+    body = viols.length ? `<table class="cwtbl"><thead><tr><th style="width:92px">조치일</th><th>제품 · 위반내용</th><th style="width:150px">업체</th><th style="width:130px">처분 · 근거</th><th style="width:130px">연결 근거</th></tr></thead><tbody>
+      ${viols.map(v=>`<tr><td class="mono" style="font-size:11.5px">${esc(ymd(v.action_de))||"-"}</td>
+        <td><b>${esc(v.prdt_nm||v.modl_nm)}</b>${v.modl_nm&&v.modl_nm!==v.prdt_nm?`<div class="src">${esc(v.modl_nm)}</div>`:""}<div class="src">${esc(v.prdtarm)}${v.prdtarm_cd_nm?` · ${esc(v.prdtarm_cd_nm)}`:""}</div>
+            <div class="ct" style="margin-top:4px">${esc(v.violt_cn)||"<span class=src>위반내용 미수집</span>"}</div></td>
+        <td>${esc(v.mnfctur_nm)}${v.prdtn_mnfctur?`<div class="src">생산지 ${esc(v.prdtn_mnfctur)}</div>`:""}</td>
+        <td>${esc(v.action_cn)||"-"}${v.act_org?`<div class="src">${esc(v.act_org)}</div>`:""}${v.origin_instt?`<div class="src">${esc(v.origin_instt)}</div>`:""}</td>
+        <td><span class="chip warn">${esc(v.match)}</span></td></tr>`).join("")}
+      </tbody></table><div class="src" style="margin-top:8px">위반내용에 이 물질의 CAS·국문/영문명·유사명이 적혀 있거나, 이 물질을 함유한 제품과 제품명이 같은 위반제품입니다. 약칭(예: CMIT/MIT)만 적힌 건은 빠질 수 있습니다.</div>`
+      : `<div class="cwno">${ix.built?"색인된 위반제품 중 이 물질과 연결된 건이 없습니다.":"색인이 없어 확인하지 못했습니다."} <a class="dbname" href="${esc(d.violation_url)}" target="_blank" rel="noopener">초록누리 위반제품 목록 ↗</a></div>`;
+  }else{
+    if(s.found){
+      body=(s.groups||[]).map(g=>`<div class="evidence"><span class="lab">${esc(g.title)}</span></div>
+        <table class="cwtbl" style="margin-bottom:12px"><tbody>${g.items.map(it=>`<tr><td style="width:200px"><b>${esc(it.label)}</b></td><td class="ct">${
+          /^https?:\/\/\S+\.(jpg|png|gif)$/i.test(it.value)?it.value.split(/\s*[|,]\s*/).map(u=>`<img src="${esc(u)}" alt="" style="height:44px;margin-right:4px">`).join("")
+          : esc(it.value).replace(/\|/g,"<br>")}</td></tr>`).join("")}</tbody></table>`).join("")
+        || `<div class="cwno">초록누리에 등록된 상세 항목이 비어 있습니다.</div>`;
+    }else if(s.error){
+      body=`<div class="cwno"><span class="chip haz">조회 실패</span> ${esc(s.error)}<br><span class="src">정보가 없다는 뜻이 아닙니다.</span></div>`;
+    }else{
+      body=`<div class="cwno">초록누리 화학물질 정보에 이 CAS가 없습니다.</div>`;
+    }
+  }
+  box.innerHTML=`<div class="cw">
+    <div class="cwhead"><div class="cwtitle">초록누리 — 생활화학제품 안전정보</div>${ixNote}
+      <a class="dbname" href="${esc(d.search_url)}" target="_blank" rel="noopener">초록누리 ↗</a></div>
+    ${ixWarn}
+    <div class="cwtabs">${tabs}</div>
+    <div class="cwbody">${body}
+      <div class="src" style="margin-top:8px">출처: 기후에너지환경부 초록누리(ecolife.mcee.go.kr) OPEN API. 함유 제품·위반 현황은 사전 색인, 물질정보는 실시간 조회입니다.</div>
+    </div></div>`;
 }
 
 async function loadCrawled(q){
@@ -851,8 +943,10 @@ function shell(q){
   <div class="modebar">
     <button class="modebtn on" id="modeLive" onclick="setMode('live')">실시간 조회<span>1~5번 항목 · 조회할 때 직접 수집</span></button>
     <button class="modebtn" id="modeCrawl" onclick="setMode('crawl')">수집 자료<span id="modeCrawlSub">크롤링 · 소스별</span></button>
+    <button class="modebtn" id="modeEco" onclick="setMode('eco')">초록누리<span id="modeEcoSub">함유 제품 · 위반 현황</span></button>
   </div>
   <div id="paneCrawl" style="display:none"><div id="crawlPanel"></div></div>
+  <div id="paneEco" style="display:none"><div id="ecoPanel"></div></div>
   <div id="paneLive"><div class="split">
     <nav class="splitnav">${liveNav()}</nav>
     <div class="splitbody">
@@ -973,12 +1067,15 @@ function summaryFromEvaluated(domRows, sts, echaLive, echaUrl){
 async function lookup(q){
   shell(q); goBtn.disabled=true;
   loadCrawled(Q);          // 사전 크롤 자료는 즉시 뜨므로 실시간 조회와 나란히 시작한다
+  ecoCas=null; ecoData=null;
+  if(CAS_RE.test(Q)) loadEcolife(Q);   // CAS 입력이면 바로, 물질명이면 CAS 확인 후
   try{
     const r=await fetch(`${API}?q=${encodeURIComponent(Q)}`);
     if(!r.ok)throw new Error("서버 응답 "+r.status);
     const d=await r.json();
     if(!d.found){ renderNone(d); }
     else { renderData(d); }
+    loadEcolife(CAS_RE.test(Q)?Q:((d.identity||{}).cas||""));
     enrichDetail();   // 버튼 없이 자동으로 규제·지정물질 생성
   }catch(e){
     $("#sec1").innerHTML=`<div class="errbox">중계 서버 호출 실패: ${e.message}. 컨테이너가 켜져 있는지, 주소가 맞는지 확인하세요.</div>`;

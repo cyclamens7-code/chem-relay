@@ -10,3 +10,5 @@ logs/
 대상물질.xlsx
 .claude/
 맥미니_인수인계.md
+# 초록누리 색인(용량이 커서 맥미니에서만 생성)
+app/data/ecolife_index.json
