@@ -524,7 +524,13 @@ function renderLiveOverseasClassification(d){
     }
   } else {
     const echaLink = echa.record_url || `https://chem.echa.europa.eu/substance-search?searchText=${encodeURIComponent(d.query||"")}`;
-    html+=`<div class="src" style="margin:2px 0 10px">EU CLP(ECHA CHEM) 실시간 조회: 대조된 분류 없음 · <a class="dbname" href="${echaLink}" target="_blank" rel="noopener">ECHA CHEM에서 직접 확인 ↗</a></div>`;
+    const echaFail = echa.error || (echa.partial&&echa.partial.length);
+    html+=echaFail
+      ? `<div class="src" style="margin:2px 0 10px"><span class="chip haz">조회 실패</span> EU CLP(ECHA CHEM) 실시간 조회에 실패했습니다 — 분류가 없다는 뜻이 아닙니다. · <a class="dbname" href="${echaLink}" target="_blank" rel="noopener">ECHA CHEM에서 직접 확인 ↗</a></div>`
+      : `<div class="src" style="margin:2px 0 10px">EU CLP(ECHA CHEM) 실시간 조회: 대조된 분류 없음 · <a class="dbname" href="${echaLink}" target="_blank" rel="noopener">ECHA CHEM에서 직접 확인 ↗</a></div>`;
+  }
+  if(echa.partial&&echa.partial.length&&((echa.harmonised&&echa.harmonised.length)||(echa.industry&&echa.industry.length))){
+    html+=`<div class="src" style="margin:-6px 0 10px"><span class="chip haz">일부 조회 실패</span> ECHA 하위 조회(${echa.partial.join(", ")})가 실패해 표시된 분류가 전부가 아닐 수 있습니다. <a class="dbname" href="${echa.record_url}" target="_blank" rel="noopener">ECHA CHEM에서 확인 ↗</a></div>`;
   }
   if(ntp.listed){
     html+=`<div class="evidence"><span class="lab">US NTP — 발암성 보고서(RoC)</span> ${ntp.listing_ko||ntp.listing}<div class="src" style="margin-top:3px">출처: <a class="dbname" href="${DB.ntp.url}" target="_blank" rel="noopener">NTP RoC ↗</a> · 15차 보고서(2021) 고정 목록 대조</div></div>`;
@@ -539,7 +545,9 @@ function renderLiveOverseasClassification(d){
       </tbody></table>
       <div class="src" style="margin:4px 0 12px">출처: <a class="dbname" href="${dk.record_url}" target="_blank" rel="noopener">덴마크 CLP 데이터베이스 ↗</a> · Vejledende klassificering(권고 분류 — 법적 조화분류 아님)</div>`;
   } else {
-    html+=`<div class="src" style="margin:12px 0 10px">덴마크 CLP 데이터베이스 실시간 조회: 대조된 분류 없음</div>`;
+    html+= dk.error
+      ? `<div class="src" style="margin:12px 0 10px"><span class="chip haz">조회 실패</span> 덴마크 CLP 데이터베이스에 접속하지 못했습니다(${dk.error}) — 분류가 없다는 뜻이 아닙니다. · <a class="dbname" href="${dk.record_url||DB.denmark_clp.url}" target="_blank" rel="noopener">직접 확인 ↗</a></div>`
+      : `<div class="src" style="margin:12px 0 10px">덴마크 CLP 데이터베이스 실시간 조회: 대조된 분류 없음</div>`;
   }
   const iarc=d.iarc||{};
   const IARC_GROUP_KO={"1":"인체발암성 확인됨(Group 1)","2A":"인체발암성 개연성 있음(Group 2A)",
@@ -703,14 +711,17 @@ function renderCrawl(){
   }
   const rows=d.rows||[];
   const cnt={}; rows.forEach(r=>{ cnt[r.tab]=(cnt[r.tab]||0)+1; });
-  const hit={}; rows.forEach(r=>{ if(r.result!=="없음"&&r.result!=="미검색") hit[r.tab]=(hit[r.tab]||0)+1; });
+  const NOHIT=new Set(["없음","미검색","조회 실패"]);
+  const hit={}, fail={};
+  rows.forEach(r=>{ if(!NOHIT.has(r.result)) hit[r.tab]=(hit[r.tab]||0)+1;
+                    if(r.result==="조회 실패") fail[r.tab]=1; });
   if(!crawlTab) crawlTab=(d.tabs.find(t=>hit[t[0]])||d.tabs[0])[0];
 
   const tabs=d.tabs.map(([key,desc])=>{
-    const n=cnt[key]||0, h=hit[key]||0;
+    const n=cnt[key]||0, h=hit[key]||0, f=fail[key];
     return `<button class="cwtab ${key===crawlTab?"on":""} ${h?"":"zero"}" title="${desc}"
       onclick="crawlTab=${JSON.stringify(key).replace(/"/g,'&quot;')};renderCrawl()">
-      <b>${key}</b><span class="n">${h?`${h}건`:"없음"}</span></button>`;
+      <b>${key}</b><span class="n">${h?`${h}건`:(f?"조회 실패":"없음")}${h&&f?" · 일부 실패":""}</span></button>`;
   }).join("");
 
   const cur=rows.filter(r=>r.tab===crawlTab);
@@ -720,7 +731,7 @@ function renderCrawl(){
          <th style="width:108px">조회시간</th><th style="width:52px">링크</th><th>내용</th></tr></thead><tbody>
        ${cur.map(r=>`<tr>
          <td><b>${r.item}</b><div class="src">${r.source}</div></td>
-         <td><span class="chip ${r.result==="없음"||r.result==="미검색"?"neutral":"warn"}">${r.result}</span></td>
+         <td><span class="chip ${r.result==="조회 실패"?"haz":(r.result==="없음"||r.result==="미검색"?"neutral":"warn")}">${r.result}</span></td>
          <td class="mono" style="font-size:11px">${r.at||"-"}</td>
          <td>${r.url?`<a class="dbname" href="${r.url}" target="_blank" rel="noopener">↗</a>`:"-"}</td>
          <td class="ct">${r.content||"-"}</td></tr>`).join("")}
@@ -732,7 +743,7 @@ function renderCrawl(){
     <div class="cwhead"><div class="cwtitle">수집 자료 — 소스별</div>
       <span class="chip neutral">수집 ${d.collected_at}</span>
       <span class="src">${rows.length}개 항목</span>
-      ${errs.length?`<span class="chip haz" title="${errs.join(', ')}">조회 실패 ${errs.length}소스</span>`:""}
+      ${errs.length?`<span class="chip haz" title="${errs.map(k=>k+': '+String(d.errors[k]).replace(/"/g,'&quot;')).join('\n')}">조회 실패 ${errs.length}소스 (${errs.join(', ')})</span>`:""}
     </div>
     <div class="cwtabs">${tabs}</div>
     <div class="cwbody">${body}
