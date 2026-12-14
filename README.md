@@ -48,7 +48,6 @@ Render 대시보드에 표시되는 서비스 URL(`https://chem-relay-xxxx.onren
 ├─ Dockerfile               # python:3.12-slim
 ├─ requirements.txt
 ├─ scripts/
-│  └─ build_classification_reference.py   # 물질별 엑셀 → classification_reference.json 추출
 └─ app/
    ├─ main.py               # FastAPI: /api/chem, /api/enrich + UI 서빙
    ├─ generic_rules.py      # 총칭명 검토: 자동 형식점검(AI 불필요)
@@ -139,6 +138,53 @@ Render 대시보드에 표시되는 서비스 URL(`https://chem-relay-xxxx.onren
 
 JSME는 `https://cdn.jsdelivr.net/npm/jsme-editor/jsme.nocache.js` 를 CDN에서 불러옵니다(설치·빌드 불필요).
 
+## 맥미니에서 상시 운영하기
+
+집에 맥미니를 두고 24시간 켜두면 Render 무료 플랜의 제약(15분 잠듦, 디스크 휘발)이
+사라지고 **매일 자동 크롤**이 가능해진다. 밖에서는 Tailscale 로 접속한다.
+
+### 1. 옮기기
+프로젝트 폴더 전체를 복사한다(18MB 내외). 아래는 복사하지 않아도 된다.
+`__pycache__/`, `.venv/`, `cache/`, `logs/`, `.env`
+
+### 2. 설치 (한 번만)
+```bash
+bash scripts/macos_setup.sh      # 가상환경 + 라이브러리 + .env 틀 생성
+open -e .env                     # AUTH_USER / AUTH_PASS / GEMINI_API_KEY 채우기
+```
+
+### 3. 실행
+```bash
+bash scripts/macos_run.sh        # http://localhost:8000
+```
+
+### 4. 잠자기 끄기 (중요)
+잠들면 새벽 크롤이 돌지 않는다.
+```bash
+sudo pmset -a sleep 0 disablesleep 1   # 시스템 잠자기 끄기(화면은 꺼져도 됨)
+sudo pmset -a autorestart 1            # 정전 복구 시 자동 부팅
+```
+
+### 5. 매일 자동 크롤
+```bash
+crontab -e
+# 매일 새벽 3시 — 경로는 실제 위치로 바꿀 것
+0 3 * * * /bin/bash ~/chem-relay/scripts/macos_daily_crawl.sh
+```
+대상은 `app/data/watchlist.txt` 와 `대상물질.xlsx` 에서 자동으로 읽고,
+**새로 추가된 물질 + 30일 지난 자료**만 다시 모은다. 기록은 `logs/crawl-날짜.log`.
+
+### 6. 밖에서 접속 (Tailscale)
+맥미니·폰·아이패드에 각각 설치하고 같은 계정으로 로그인하면
+`http://<맥미니이름>:8000` 으로 어디서나 접속된다. 공유기 포트를 열지 않아도 되고
+CGNAT(한국 ISP 에 흔함)도 통과한다. 무료 개인 플랜은 **비상업적 용도** 한정이다.
+
+> 포트를 직접 여는 방식은 권하지 않는다. 열어야 한다면 `AUTH_USER`/`AUTH_PASS` 는 필수다.
+
+### 전기요금
+M1 맥미니는 유휴 6.8W(Apple 공식). 이 용도는 거의 유휴라 **월 약 5kWh**,
+누진 2단계 기준 **월 1,200~1,400원** 수준이다.
+
 ### 사전 크롤 — 소스별 탭으로 즉시 표시
 
 조회할 때마다 13개 소스를 실시간으로 긁으면 **한 물질에 40초 이상** 걸린다.
@@ -208,14 +254,10 @@ py scripts/crawl_chem.py --file 목록.xlsx --refresh               # 이미 모
 공개 API가 없어 실제 사이트의 검색 폼 POST를 재현하는 방식이라, 정부 사이트 개편 시
 `fetch_kreach()`와 `_kreach_parse_tab()`만 고치면 되도록 분리해 뒀습니다.
 
-### 국외 DB 대조 자료('참고 분류표시' 시트) 갱신
-물질별 결과물 엑셀(xlsm)의 2번째 시트 '(참고) 분류표시'(국외 DB별 유해성 분류·표시)를
-`app/data/classification_reference.json`(CAS 기준)으로 미리 추출해 3번 항목에 표시합니다.
-결과물 엑셀이 갱신되면 아래 스크립트를 로컬에서 다시 실행해 JSON을 갱신하고,
-바뀐 `app/data/classification_reference.json`을 GitHub에 커밋·푸시하면 Render가 재배포합니다.
-```
-py scripts/build_classification_reference.py
-```
+### 기타 국외 유해성 분류 및 표시
+엑셀('(참고) 분류표시' 시트 1행)로 제공된 국외 DB 링크에서 찾아 표시합니다.
+EU CLP(ECHA CHEM)·IARC·NTP·NITE·KOSHA·HCIS 등은 실시간 조회하고,
+자동 조회가 안 되는 DB는 링크로 직접 확인하도록 안내합니다(미리 추출한 스냅샷은 사용하지 않음).
 
 ---
 
