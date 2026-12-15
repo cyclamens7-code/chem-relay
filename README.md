@@ -198,6 +198,9 @@ py scripts/crawl_chem.py --file 목록.xlsx --refresh               # 이미 모
 ```
 
 결과는 `app/data/crawled.json` 에 쌓이고, 이 파일을 GitHub 에 올리면 Render 가 그대로 읽는다.
+매일 크롤이 끝나면 `scripts/push_crawled.sh` 가 이 파일만 커밋해 GitHub 에 자동으로 올린다(Render 자동 재배포).
+바뀐 게 없으면 건너뛰고, push 가 실패하면 다음 회차에 다시 올린다. 끄려면 `.env` 에 `AUTO_PUSH=0`.
+기록은 `logs/crawl-날짜.log` 의 `[push]` 줄.
 
 - **이어하기** — 이미 수집한 CAS 는 건너뛴다. 중간에 끊겨도 몇 건마다 저장되므로 다시 돌리면 이어서 간다.
 - **속도** — 물질당 약 25초(소스 13개 병렬 + 예의상 대기). 100건이면 약 45분, 500건이면 약 3.5시간.

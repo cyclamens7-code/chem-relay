@@ -3,6 +3,7 @@
 #   · 수집 대상(app/data/watchlist.txt, 대상물질 엑셀)에서 CAS 를 모두 모아
 #   · 새로 추가된 물질 + 30일 지난 자료를 다시 수집한다
 #   · 결과는 app/data/crawled.json, 기록은 logs/crawl-날짜.log
+#   · 끝나면 crawled.json 을 GitHub 에 올린다(scripts/push_crawled.sh)
 #
 # 직접 돌려보려면:  bash scripts/macos_daily_crawl.sh
 set -e
@@ -59,8 +60,11 @@ fi
 {
   echo "──────────────────────────────────────────"
   echo "$(date '+%F %T')  크롤 시작"
-  python scripts/crawl_chem.py --file "$TMP" --stale 30 --retry-failed
+  python scripts/crawl_chem.py --file "$TMP" --stale 30 --retry-failed \
+    || echo "$(date '+%F %T')  크롤이 오류로 끝남 — 그때까지 모은 자료는 올린다"
   echo "$(date '+%F %T')  크롤 끝"
+  # 수집 자료를 GitHub 에 올린다 → Render 가 자동 재배포 (끄려면 .env 에 AUTO_PUSH=0)
+  if [ "${AUTO_PUSH:-1}" != "0" ]; then bash scripts/push_crawled.sh || true; fi
 } >> "$LOG" 2>&1
 
 # 로그는 30일치만 남긴다
