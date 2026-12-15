@@ -1,4 +1,9 @@
-"""크롤 수집이 끝나면 휴대폰으로 알림을 보낸다 — 카카오톡 '나에게 보내기'.
+"""크롤 수집이 끝나면 휴대폰으로 알림을 보낸다.
+
+  · 메일(Gmail) — Claude Duet 이 Gmail 을 지켜보다가 휴대폰으로 알려 준다.
+      .env: NOTIFY_EMAIL_TO=받을주소  SMTP_USER=보내는 Gmail  SMTP_PASS=Gmail 앱 비밀번호(16자리)
+      제목은 항상 "[유해성 조회 콘솔] 크롤링 수집 완료 …" 로 시작한다.
+  · 카카오톡 '나에게 보내기' (아래 KAKAO_* 설정). 둘 다 설정하면 둘 다 보낸다.
 
 macos_daily_crawl.sh 가 크롤 끝에 부른다:
     python scripts/notify.py --before 2781 --log logs/crawl-20261216.log
@@ -124,6 +129,23 @@ def summary(before: int, log: str) -> str:
     return "\n".join(lines)
 
 
+def send_mail(subject: str, body: str):
+    import smtplib, ssl
+    from email.message import EmailMessage
+    user, pw = os.getenv("SMTP_USER", "").strip(), os.getenv("SMTP_PASS", "").replace(" ", "").strip()
+    m = EmailMessage()
+    m["Subject"], m["From"], m["To"] = subject, user, os.getenv("NOTIFY_EMAIL_TO", "").strip()
+    m.set_content(body + f"\n\n콘솔: {SITE}\n(맥미니 자동 크롤 알림 — scripts/notify.py)")
+    host, port = os.getenv("SMTP_HOST", "smtp.gmail.com"), int(os.getenv("SMTP_PORT", "465"))
+    with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=20) as s:
+        s.login(user, pw)
+        s.send_message(m)
+
+
+def mail_ready() -> bool:
+    return all(os.getenv(k, "").strip() for k in ("NOTIFY_EMAIL_TO", "SMTP_USER", "SMTP_PASS"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--setup", action="store_true")
@@ -133,15 +155,25 @@ def main():
     a = ap.parse_args()
     if a.setup:
         return setup()
-    if not rest_key() or not load_token().get("refresh_token"):
-        print("[notify] 카카오톡 알림 미설정 — 건너뜀")
-        return
     text = "🔔 시험 알림 — 유해성 조회 콘솔" if a.test else summary(a.before, a.log)
-    try:
-        send(text)
-        print("[notify] 카카오톡 알림 보냄")
-    except Exception as e:
-        print(f"[notify] {e}")
+    kakao = bool(rest_key() and load_token().get("refresh_token"))
+    if not (kakao or mail_ready()):
+        print("[notify] 알림 미설정(메일·카카오톡) — 건너뜀")
+        return
+    if mail_ready():
+        first = text.splitlines()[0]
+        subject = "[유해성 조회 콘솔] " + ("시험 알림" if a.test else re.sub(r"^\W+\s*", "", first))
+        try:
+            send_mail(subject, text)
+            print("[notify] 메일 보냄")
+        except Exception as e:
+            print(f"[notify] 메일 발송 실패: {type(e).__name__}: {e}")
+    if kakao:
+        try:
+            send(text)
+            print("[notify] 카카오톡 알림 보냄")
+        except Exception as e:
+            print(f"[notify] {e}")
 
 
 if __name__ == "__main__":

@@ -197,7 +197,14 @@ py scripts/crawl_chem.py --file 목록.xlsx --limit 20              # 앞 20건�
 py scripts/crawl_chem.py --file 목록.xlsx --refresh               # 이미 모은 것도 다시
 ```
 
-### 크롤 완료 알림 (카카오톡 나에게 보내기)
+### 크롤 완료 알림 (메일 → Claude Duet, 또는 카카오톡)
+
+**메일 + Claude Duet:** 크롤이 끝나면 제목이 `[유해성 조회 콘솔] 크롤링 수집 완료 …` 인 메일을 보낸다.
+Claude Duet 에 Gmail 을 연결해 두고 "이 제목 메일이 오면 알려줘"라고 해 두면 휴대폰으로 알려 준다.
+맥미니 `.env` 에 `NOTIFY_EMAIL_TO=`(받을 주소), `SMTP_USER=`(보내는 Gmail), `SMTP_PASS=`(Gmail **앱 비밀번호** 16자리,
+Google 계정 → 보안 → 2단계 인증 → 앱 비밀번호). 시험: `.venv/bin/python scripts/notify.py --test`
+
+#### 카카오톡 나에게 보내기
 
 매일 크롤이 끝나면 `scripts/notify.py` 가 저장 건수·새로 수집한 건수·실패 건수·GitHub 반영 결과를
 카카오톡 '나와의 채팅'으로 보낸다. 설정 전이면 건너뛴다.
