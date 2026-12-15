@@ -21,6 +21,20 @@ REDIRECT = os.getenv("KAKAO_REDIRECT_URI", "https://localhost/kakao")
 SITE = os.getenv("NOTIFY_LINK", "https://keco-chem.onrender.com")
 
 
+def _load_env():
+    """직접 실행할 때도 .env 를 읽는다(크롤 스크립트에서는 이미 읽혀 있음)."""
+    try:
+        for line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+            k, sep, v = line.strip().partition("=")
+            if sep and not k.startswith("#") and k not in os.environ:
+                os.environ[k] = v.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+
+
+_load_env()
+
+
 def rest_key() -> str:
     return os.getenv("KAKAO_REST_KEY", "").strip()
 
