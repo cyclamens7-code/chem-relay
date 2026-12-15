@@ -1,6 +1,6 @@
 #!/bin/bash
 # 매일 자동 크롤 — cron 이 이 파일을 부른다.
-#   · 수집 대상(app/data/watchlist.txt, 대상물질 엑셀)에서 CAS 를 모두 모아
+#   · 수집 대상(app/data/watchlist.txt, 대상물질 엑셀, 화면의 공용 목록)에서 CAS 를 모두 모아
 #   · 새로 추가된 물질 + 30일 지난 자료를 다시 수집한다
 #   · 결과는 app/data/crawled.json, 기록은 logs/crawl-날짜.log
 #   · 끝나면 crawled.json 을 GitHub 에 올린다(scripts/push_crawled.sh)
@@ -51,6 +51,9 @@ PY
     *) cat "$f" >> "$TMP" ;;
   esac
 done
+
+# 화면에서 여러 사람이 담은 공용 목록(Cloudflare D1)도 더한다
+python scripts/fetch_watchlist.py >> "$TMP" 2>> "$LOG" && FOUND=1
 
 if [ "$FOUND" -eq 0 ]; then
   echo "$(date '+%F %T')  대상 목록 없음 (app/data/watchlist.txt 또는 대상물질.xlsx)" >> "$LOG"

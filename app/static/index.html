@@ -267,13 +267,12 @@ textarea.gnin{font-family:"JetBrains Mono",monospace;min-height:58px}
       <button class="mclose" onclick="closeWatchlist()" title="닫기">✕</button>
     </div>
     <div class="mbody">
-      <div class="src" style="margin-bottom:10px">이 브라우저에 저장됩니다. 파일로 내보내 크롤러에 넘기세요.
-        <br><span class="mono" style="font-size:11.5px">py scripts/crawl_chem.py --file 내보낸파일.txt --stale 30</span></div>
+      <div class="src" style="margin-bottom:10px">모든 사용자가 함께 보는 <b>공용 목록</b>입니다. 누가 어디서 담아도 여기 모이고,
+        매일 새벽 자동 수집 때 함께 수집됩니다.</div>
       <div id="wlBody"></div>
       <div style="margin-top:14px">
         <button class="mbtn" onclick="wlExport()">목록 내보내기 (.txt)</button>
-        <button class="mbtn ghost" style="margin-left:8px"
-                onclick="if(confirm('수집 대상 목록을 모두 비웁니다. 계속할까요?')){wlSave([]);wlSyncBtn();wlBadge();wlRender();}">전체 비우기</button>
+        <button class="mbtn ghost" style="margin-left:8px" onclick="wlFetch().then(wlRender)">새로고침</button>
       </div>
     </div>
   </div>
@@ -593,40 +592,74 @@ function renderLiveOverseasClassification(d){
 let crawlData=null, crawlTab=null;
 
 /* ──────────────────────────────────────────────────────────────
-   수집 대상 목록 — 검색한 사람이 '추가' 버튼을 눌러 직접 담는다.
-   Render 무료 플랜은 디스크가 휘발성이라(재배포·잠듦 때마다 초기화) 서버에 쌓으면
-   사라진다. 그래서 브라우저(localStorage)에 남기고 파일로 내보내 크롤러에 넘긴다.
+   수집 대상 목록 — 검색한 사람이 '추가' 버튼을 눌러 담는 공용 목록.
+   서버(/api/watchlist → Cloudflare D1)에 저장되어 모든 사용자·Render·맥미니가 같은 목록을 본다.
+   매일 크롤(scripts/macos_daily_crawl.sh)이 이 목록을 읽어 수집한다.
+   예전 방식(브라우저 localStorage)에 남은 항목은 처음 열 때 공용 목록으로 옮긴다.
    ────────────────────────────────────────────────────────────── */
 const WL_KEY="chem_watchlist";
-function wlLoad(){ try{ return JSON.parse(localStorage.getItem(WL_KEY)||"[]"); }catch(e){ return []; } }
-function wlSave(a){ try{ localStorage.setItem(WL_KEY, JSON.stringify(a)); }catch(e){} }
-function wlHas(cas){ return wlLoad().some(x=>x.cas===cas); }
-function wlAdd(cas,name){
-  if(!cas) return;
-  const a=wlLoad();
-  if(a.some(x=>x.cas===cas)) return;
-  a.push({cas, name:name||"", at:new Date().toISOString().slice(0,16).replace("T"," ")});
-  wlSave(a); wlSyncBtn(); wlBadge();
+function showToast(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(showToast._t); showToast._t=setTimeout(()=>toast.classList.remove("show"),3200); }
+let wlItems=[], wlErr="", wlBusy=false;
+async function wlFetch(){
+  try{
+    const r=await fetch("/api/watchlist"); const d=await r.json();
+    if(!r.ok) throw new Error(d.error||("HTTP "+r.status));
+    wlItems=d.items||[]; wlErr="";
+  }catch(e){ wlErr=String(e.message||e); }
+  wlSyncBtn(); wlBadge();
 }
-function wlRemove(cas){ wlSave(wlLoad().filter(x=>x.cas!==cas)); wlSyncBtn(); wlBadge(); wlRender(); }
+async function wlMigrateLocal(){
+  let old=[]; try{ old=JSON.parse(localStorage.getItem(WL_KEY)||"[]"); }catch(e){}
+  if(!old.length) return;
+  let moved=0;
+  for(const x of old){
+    try{ const r=await fetch("/api/watchlist",{method:"POST",headers:{"content-type":"application/json"},
+                 body:JSON.stringify({cas:x.cas,name:x.name||""})}); if(r.ok) moved++; }catch(e){}
+  }
+  if(moved===old.length) localStorage.removeItem(WL_KEY);
+  if(moved) showToast(`이 브라우저에 담아 둔 ${moved}건을 공용 목록으로 옮겼습니다`);
+}
+function wlHas(cas){ return wlItems.some(x=>x.cas===cas); }
+async function wlAdd(cas,name){
+  if(!cas||wlBusy) return;
+  wlBusy=true; wlSyncBtn();
+  try{
+    const r=await fetch("/api/watchlist",{method:"POST",headers:{"content-type":"application/json"},
+                        body:JSON.stringify({cas,name:name||""})});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||("HTTP "+r.status));
+    showToast(d.added?"수집 대상에 추가했습니다 — 다음 자동 수집 때 수집됩니다":"이미 공용 목록에 있습니다");
+  }catch(e){ alert("수집 대상에 추가하지 못했습니다: "+(e.message||e)); }
+  wlBusy=false;
+  await wlFetch();
+}
+async function wlRemove(cas){
+  const it=wlItems.find(x=>x.cas===cas);
+  if(!confirm(`${cas}${it&&it.name?" ("+it.name+")":""} 을(를) 공용 수집 대상에서 뺄까요?\n다른 사용자 목록에서도 빠집니다.`)) return;
+  try{
+    const r=await fetch("/api/watchlist?cas="+encodeURIComponent(cas),{method:"DELETE"});
+    if(!r.ok){ const d=await r.json().catch(()=>({})); throw new Error(d.error||("HTTP "+r.status)); }
+  }catch(e){ alert("빼지 못했습니다: "+(e.message||e)); }
+  await wlFetch(); wlRender();
+}
 function wlBadge(){
-  const b=$("#wlCount"); if(b){ const n=wlLoad().length; b.textContent=n?n:""; b.style.display=n?"":"none"; }
+  const b=$("#wlCount"); if(b){ const n=wlItems.length; b.textContent=n?n:""; b.style.display=n?"":"none"; }
 }
 function wlSyncBtn(){
   const b=$("#wlAdd"); if(!b) return;
   const on=wlHas(Q);
-  b.textContent = on ? "✓ 수집 대상에 있음" : "＋ 수집 대상에 추가";
+  b.textContent = wlBusy ? "추가하는 중…" : on ? "✓ 수집 대상에 있음" : "＋ 수집 대상에 추가";
   b.classList.toggle("ghost", on);
-  b.disabled = on;
+  b.disabled = on || wlBusy;
 }
 function wlExport(){
-  const a=wlLoad();
+  const a=wlItems;
   if(!a.length){ alert("수집 대상 목록이 비어 있습니다."); return; }
   // 크롤러는 텍스트 어디에 있든 CAS 형태를 찾아내므로 주석을 같이 넣어도 된다.
-  const body=["# 수집 대상 목록 — 유해성 조회 콘솔에서 내보냄",
+  const body=["# 수집 대상 공용 목록 — 유해성 조회 콘솔에서 내보냄",
               `# 내보낸 시각: ${new Date().toLocaleString("ko-KR")}  (${a.length}건)`,
               "# 사용법: py scripts/crawl_chem.py --file 이파일 --stale 30",
-              ""].concat(a.map(x=>`${x.cas}\t${x.name||""}\t(추가 ${x.at})`)).join("\r\n");
+              ""].concat(a.map(x=>`${x.cas}\t${x.name||""}\t(추가 ${x.added_at})`)).join("\r\n");
   const blob=new Blob([body],{type:"text/plain;charset=utf-8"});
   const url=URL.createObjectURL(blob), el=document.createElement("a");
   el.href=url; el.download=`대상물질_${new Date().toISOString().slice(0,10)}.txt`;
@@ -640,17 +673,19 @@ function wlAddCurrent(){
   if(el && el.firstChild && el.firstChild.nodeType===3) nm=el.firstChild.textContent.trim();
   wlAdd(Q, nm===Q?"":nm);
 }
-function openWatchlist(){ $("#wlModal").classList.add("show"); wlRender(); }
+async function openWatchlist(){ $("#wlModal").classList.add("show"); wlRender(); await wlFetch(); wlRender(); }
 function closeWatchlist(){ $("#wlModal").classList.remove("show"); }
 function wlRender(){
-  const a=wlLoad(), box=$("#wlBody"); if(!box) return;
+  const a=wlItems, box=$("#wlBody"); if(!box) return;
+  if(wlErr){ box.innerHTML=`<div class="cwno">공용 목록을 불러오지 못했습니다.<br><span class="src">${esc(wlErr)}</span></div>`; return; }
   if(!a.length){ box.innerHTML=`<div class="cwno">아직 담은 물질이 없습니다.<br>
     <span class="src">조회 결과 화면에서 <b>＋ 수집 대상에 추가</b>를 누르면 여기에 쌓입니다.</span></div>`; return; }
   box.innerHTML=`<table class="cwtbl"><thead><tr><th style="width:120px">CAS No.</th><th>물질명</th>
-      <th style="width:120px">추가한 때</th><th style="width:44px"></th></tr></thead><tbody>
-    ${a.map(x=>`<tr><td class="mono">${x.cas}</td><td>${x.name||"-"}</td>
-      <td class="src">${x.at}</td>
-      <td><button class="mclose" title="빼기" onclick="wlRemove('${x.cas}')">✕</button></td></tr>`).join("")}
+      <th style="width:120px">추가한 때</th><th style="width:130px">수집</th><th style="width:44px"></th></tr></thead><tbody>
+    ${a.map(x=>`<tr><td class="mono">${esc(x.cas)}</td><td>${esc(x.name||"-")}</td>
+      <td class="src">${esc(x.added_at||"")}${x.added_from?`<br>${esc(x.added_from)}`:""}</td>
+      <td class="src">${x.collected_at?`✓ ${esc(x.collected_at)}`:"다음 자동 수집 때"}</td>
+      <td><button class="mclose" title="빼기" onclick="wlRemove('${esc(x.cas)}')">✕</button></td></tr>`).join("")}
     </tbody></table>`;
 }
 
@@ -1398,7 +1433,7 @@ function closeStruct(){ structModal.classList.remove("show"); }
 $("#structBtn").addEventListener("click",openStruct);
 $("#wlBtn").addEventListener("click",openWatchlist);
 $("#wlModal").addEventListener("click",e=>{ if(e.target===$("#wlModal")) closeWatchlist(); });
-wlBadge();   // 첫 화면에서 담아둔 개수 표시
+wlMigrateLocal().then(wlFetch);   // 첫 화면에서 공용 목록 개수 표시(예전 브라우저 목록은 옮김)
 $("#structClose").addEventListener("click",closeStruct);
 structModal.addEventListener("click",e=>{ if(e.target===structModal) closeStruct(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeStruct(); closeWatchlist(); } });

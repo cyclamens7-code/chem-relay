@@ -197,6 +197,13 @@ py scripts/crawl_chem.py --file 목록.xlsx --limit 20              # 앞 20건�
 py scripts/crawl_chem.py --file 목록.xlsx --refresh               # 이미 모은 것도 다시
 ```
 
+### 수집 대상 공용 목록
+
+화면의 **＋ 수집 대상에 추가** 버튼으로 담은 물질은 모든 사용자가 함께 보는 공용 목록에 저장된다
+(Render·맥미니 어디서 담아도 같은 목록). 저장소는 덴마크 중계 Worker 의 Cloudflare D1(무료)이라
+`DENMARK_RELAY_URL` / `DENMARK_RELAY_TOKEN` 만 있으면 되고, 매일 크롤이 `scripts/fetch_watchlist.py` 로
+이 목록을 읽어 함께 수집한다. 예전처럼 브라우저에만 담아 둔 항목은 처음 접속할 때 공용 목록으로 옮겨진다.
+
 결과는 `app/data/crawled.json` 에 쌓이고, 이 파일을 GitHub 에 올리면 Render 가 그대로 읽는다.
 매일 크롤이 끝나면 `scripts/push_crawled.sh` 가 이 파일만 커밋해 GitHub 에 자동으로 올린다(Render 자동 재배포).
 바뀐 게 없으면 건너뛰고, push 가 실패하면 다음 회차에 다시 올린다. 끄려면 `.env` 에 `AUTO_PUSH=0`.

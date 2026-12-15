@@ -20,7 +20,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 import httpx, json, re, hashlib, time, pathlib, asyncio, os, secrets
 
-from . import generic_review, generic_rules, crawl_store, ecolife
+from . import generic_review, generic_rules, crawl_store, ecolife, watchlist
 
 # ── Gemini(Google) 설정 ─────────────────────────────────────────────
 # Google AI Studio 무료 API 키를 서버 환경변수로 주입 → 브라우저에 노출 안 됨.
@@ -1979,6 +1979,31 @@ async def api_crawled(q: str = Query(..., min_length=1)):
 @app.get("/api/crawled/stats")
 async def api_crawled_stats():
     return JSONResponse(crawl_store.stats())
+
+
+# 수집 대상 공용 목록 — 여러 사람이 담은 CAS 를 Cloudflare D1 에 모은다(app/watchlist.py).
+@app.get("/api/watchlist")
+async def api_watchlist():
+    try:
+        return JSONResponse(await watchlist.list_items())
+    except watchlist.WatchlistError as e:
+        return JSONResponse({"error": str(e)}, status_code=502)
+
+
+@app.post("/api/watchlist")
+async def api_watchlist_add(body: dict):
+    try:
+        return JSONResponse(await watchlist.add(str(body.get("cas", "")), str(body.get("name", ""))))
+    except watchlist.WatchlistError as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+
+
+@app.delete("/api/watchlist")
+async def api_watchlist_remove(cas: str = Query(..., min_length=1)):
+    try:
+        return JSONResponse(await watchlist.remove(cas))
+    except watchlist.WatchlistError as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
 
 
 # 초록누리 — 일괄 수집 없이 화면에서 요청할 때만 실시간 호출한다.

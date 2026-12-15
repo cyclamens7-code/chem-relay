@@ -1,7 +1,14 @@
-# Cloudflare Workers 배포 설정 — 덴마크 CLP 중계
+# Cloudflare Workers 배포 설정 — 덴마크 CLP 중계 + 수집 대상 공용 목록
 #   cd relay && npx wrangler deploy
 #   비밀 토큰: npx wrangler secret put RELAY_TOKEN
 name = "chem-relay-dk"
 main = "denmark-clp-worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# 수집 대상 공용 목록(Cloudflare D1, 무료) — 여러 사람이 담은 CAS 를 한곳에 저장
+#   만들기: npx wrangler d1 create chem-watchlist  (표는 Worker 가 처음 호출될 때 스스로 만든다)
+[[d1_databases]]
+binding = "DB"
+database_name = "chem-watchlist"
+database_id = "e177006f-5e8e-4248-bc5b-f6e2202f2ae5"

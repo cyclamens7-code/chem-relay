@@ -13,3 +13,4 @@ logs/
 
 # Cloudflare wrangler 로컬 캐시
 relay/.wrangler/
+app/data/watchlist_shared.json
