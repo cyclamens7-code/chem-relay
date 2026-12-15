@@ -197,6 +197,14 @@ py scripts/crawl_chem.py --file 목록.xlsx --limit 20              # 앞 20건�
 py scripts/crawl_chem.py --file 목록.xlsx --refresh               # 이미 모은 것도 다시
 ```
 
+### 크롤 완료 알림 (카카오톡 나에게 보내기)
+
+매일 크롤이 끝나면 `scripts/notify.py` 가 저장 건수·새로 수집한 건수·실패 건수·GitHub 반영 결과를
+카카오톡 '나와의 채팅'으로 보낸다. 설정 전이면 건너뛴다.
+1. developers.kakao.com → 내 애플리케이션 → 앱 추가 → **REST API 키**를 맥미니 `.env` 에 `KAKAO_REST_KEY=` 로 저장
+2. 카카오 로그인 활성화, Redirect URI 에 `https://localhost/kakao` 등록, 동의항목에서 **카카오톡 메시지 전송** 사용
+3. 맥미니에서 `.venv/bin/python scripts/notify.py --setup` → 안내대로 로그인·코드 붙여넣기 (토큰은 `logs/.kakao_token.json`)
+
 ### 수집 대상 공용 목록
 
 화면의 **＋ 수집 대상에 추가** 버튼으로 담은 물질은 모든 사용자가 함께 보는 공용 목록에 저장된다

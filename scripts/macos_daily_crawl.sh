@@ -63,11 +63,14 @@ fi
 {
   echo "──────────────────────────────────────────"
   echo "$(date '+%F %T')  크롤 시작"
+  BEFORE=$(python -c "import json;print(len(json.load(open('app/data/crawled.json'))))" 2>/dev/null || echo 0)
   python scripts/crawl_chem.py --file "$TMP" --stale 30 --retry-failed \
     || echo "$(date '+%F %T')  크롤이 오류로 끝남 — 그때까지 모은 자료는 올린다"
   echo "$(date '+%F %T')  크롤 끝"
   # 수집 자료를 GitHub 에 올린다 → Render 가 자동 재배포 (끄려면 .env 에 AUTO_PUSH=0)
   if [ "${AUTO_PUSH:-1}" != "0" ]; then bash scripts/push_crawled.sh || true; fi
+  # 휴대폰 알림(카카오톡 나에게 보내기) — 설정 전이면 건너뜀. scripts/notify.py --setup
+  python scripts/notify.py --before "$BEFORE" --log "$LOG" || true
 } >> "$LOG" 2>&1
 
 # 로그는 30일치만 남긴다
