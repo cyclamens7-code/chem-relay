@@ -243,10 +243,13 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
     ph = got.get("phys") or {}
     labels = {"logkow": "옥탄올-물 분배계수", "boiling_point": "끓는점", "vapor_pressure": "증기압"}
     pc = ph.get("pubchem") or {}
+    _cid = ((got.get("identity") or {}).get("cid") or "")
+    pc_url = (f"https://pubchem.ncbi.nlm.nih.gov/compound/{_cid}#section=Chemical-and-Physical-Properties"
+              if _cid else "https://pubchem.ncbi.nlm.nih.gov/")
     for key, label in labels.items():
         for e in (pc.get(key) or [])[:3]:
             rows.append(R("물리화학", label, e.get("source", "PubChem"), "있음",
-                          "https://pubchem.ncbi.nlm.nih.gov/", _txt(e.get("value"))))
+                          pc_url, _txt(e.get("value"))))
     epi = (ph.get("episuite") or {}).get("props") or {}
     for key, label in labels.items():
         e = epi.get(key)
