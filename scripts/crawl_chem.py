@@ -88,6 +88,7 @@ async def crawl_one(cas: str) -> tuple:
         "hcis":        m.fetch_hcis(cas),
         "keco":        m.fetch_keco_ncis(cas=cas),
         "phys":        m.fetch_phys_props(identity.get("cid"), cas),
+        "tests":       m.fetch_test_values(identity.get("cid")),
     }
     done = await asyncio.gather(*jobs.values(), return_exceptions=True)
 

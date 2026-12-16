@@ -1,0 +1,528 @@
+"""수집 자료(crawled.json 의 행)를 DB결과물 '(참고) 분류표시' 시트 형식으로 정리한다.
+
+  · 분류표시: 구분(물리적 위험성/건강유해성/환경유해성) × 분류 항목 × DB → 구분(예: '구분 1B')
+      H코드가 있으면 H코드로, 없으면 CLP 약어(Carc. 1B)나 국내 고시 절 번호(발암성(3.6))로 항목을 정한다.
+  · 시험값: 물리화학 실험값, 급성·반복독성(LD50·LC50 …), 생태독성(LC50·EC50 …)을
+      종·경로·값·단위·시간으로 나눈다. 나누지 못한 값도 원문(raw)은 그대로 남긴다.
+
+새로 수집하지 않고, 이미 저장된 행을 읽을 때마다 계산한다(정리 규칙을 고치면 바로 전체에 반영).
+"""
+import ast, re
+from . import crawl_store
+
+PHYS, HEALTH, ENV, EU_NEW = "물리적 위험성", "건강유해성", "환경유해성", "기타(EU 신규 유해성)"
+
+# ── 분류 항목 ─────────────────────────────────────────────────────
+# 키: 항목 식별자 → (구분, 항목, 세부)
+ITEMS = {
+    "expl":   (PHYS, "폭발성_물질", ""),
+    "fgas":   (PHYS, "인화성_물질", "인화성_가스"),
+    "aero":   (PHYS, "인화성_물질", "에어로졸"),
+    "flliq":  (PHYS, "인화성_물질", "인화성_액체"),
+    "flsol":  (PHYS, "인화성_물질", "인화성_고체"),
+    "oxgas":  (PHYS, "산화성_물질", "산화성_가스"),
+    "oxliq":  (PHYS, "산화성_물질", "산화성_액체"),
+    "oxsol":  (PHYS, "산화성_물질", "산화성_고체"),
+    "press":  (PHYS, "고압가스", ""),
+    "selfr":  (PHYS, "자기반응성_물질", ""),
+    "pyrliq": (PHYS, "자연발화성_물질", "자연발화성_액체"),
+    "pyrsol": (PHYS, "자연발화성_물질", "자연발화성_고체"),
+    "pyrgas": (PHYS, "자연발화성_물질", "자연발화성_가스"),
+    "selfh":  (PHYS, "자기발열성_물질", ""),
+    "water":  (PHYS, "물반응성_물질", ""),
+    "perox":  (PHYS, "유기과산화물", ""),
+    "metcor": (PHYS, "금속부식성_물질", ""),
+    "desen":  (PHYS, "둔감화된_폭발성_물질", ""),
+    "unstab": (PHYS, "화학적_불안정성_가스", ""),
+    "at_o":   (HEALTH, "급성독성", "급성독성_경구"),
+    "at_d":   (HEALTH, "급성독성", "급성독성_경피"),
+    "at_i":   (HEALTH, "급성독성", "급성독성_흡입"),
+    "at":     (HEALTH, "급성독성", ""),
+    "skin":   (HEALTH, "피부_부식성_자극성", ""),
+    "eye":    (HEALTH, "심한_눈_손상_눈_자극성", ""),
+    "resp":   (HEALTH, "호흡기_또는_피부_과민성", "호흡기_과민성"),
+    "sens":   (HEALTH, "호흡기_또는_피부_과민성", "피부_과민성"),
+    "muta":   (HEALTH, "생식세포_변이원성", ""),
+    "carc":   (HEALTH, "발암성", ""),
+    "repr":   (HEALTH, "생식독성", ""),
+    "lact":   (HEALTH, "생식독성", "수유독성"),
+    "se":     (HEALTH, "특정표적장기_독성", "특정표적장기독성_1회노출"),
+    "re":     (HEALTH, "특정표적장기_독성", "특정표적장기독성_반복노출"),
+    "asp":    (HEALTH, "흡인_유해성", ""),
+    "aqa":    (ENV, "수생환경유해성", "급성"),
+    "aqc":    (ENV, "수생환경유해성", "만성"),
+    "ozone":  (ENV, "오존층_유해성", ""),
+    "edhh":   (EU_NEW, "내분비계_장애(인체)", ""),
+    "edenv":  (EU_NEW, "내분비계_장애(환경)", ""),
+    "pbt":    (EU_NEW, "PBT·vPvB", ""),
+    "pmt":    (EU_NEW, "PMT·vPvM", ""),
+}
+ITEM_ORDER = list(ITEMS)
+
+# H코드 → (항목, 기본 구분). 구분이 H코드만으로 정해지지 않는 것(1A/1B 등)은 본문에서 읽는다.
+H_MAP = {
+    "H200": ("expl", ""), "H201": ("expl", "1.1"), "H202": ("expl", "1.2"), "H203": ("expl", "1.3"),
+    "H204": ("expl", "1.4"), "H205": ("expl", "1.5"), "H206": ("desen", "1"), "H207": ("desen", ""),
+    "H208": ("desen", "4"), "H209": ("expl", ""), "H210": ("expl", ""), "H211": ("expl", ""),
+    "H220": ("fgas", "1"), "H221": ("fgas", "2"), "H222": ("aero", "1"), "H223": ("aero", "2"),
+    "H224": ("flliq", "1"), "H225": ("flliq", "2"), "H226": ("flliq", "3"), "H227": ("flliq", "4"),
+    "H228": ("flsol", ""), "H229": ("aero", ""), "H230": ("unstab", "A"), "H231": ("unstab", "B"),
+    "H232": ("pyrgas", "1"), "H240": ("selfr", ""), "H241": ("selfr", ""), "H242": ("selfr", ""),
+    "H250": ("pyrliq", "1"), "H251": ("selfh", "1"), "H252": ("selfh", "2"),
+    "H260": ("water", "1"), "H261": ("water", ""), "H270": ("oxgas", "1"),
+    "H271": ("oxliq", "1"), "H272": ("oxliq", ""), "H280": ("press", ""), "H281": ("press", ""),
+    "H290": ("metcor", "1"),
+    "H300": ("at_o", ""), "H301": ("at_o", "3"), "H302": ("at_o", "4"), "H303": ("at_o", "5"),
+    "H304": ("asp", "1"), "H305": ("asp", "2"),
+    "H310": ("at_d", ""), "H311": ("at_d", "3"), "H312": ("at_d", "4"), "H313": ("at_d", "5"),
+    "H314": ("skin", "1"), "H315": ("skin", "2"), "H316": ("skin", "3"),
+    "H317": ("sens", "1"), "H318": ("eye", "1"), "H319": ("eye", "2"), "H320": ("eye", "2B"),
+    "H330": ("at_i", ""), "H331": ("at_i", "3"), "H332": ("at_i", "4"), "H333": ("at_i", "5"),
+    "H334": ("resp", "1"), "H335": ("se", "3"), "H336": ("se", "3"),
+    "H340": ("muta", "1"), "H341": ("muta", "2"), "H350": ("carc", "1"), "H351": ("carc", "2"),
+    "H360": ("repr", "1"), "H361": ("repr", "2"), "H362": ("lact", "수유독성"),
+    "H370": ("se", "1"), "H371": ("se", "2"), "H372": ("re", "1"), "H373": ("re", "2"),
+    "H400": ("aqa", "1"), "H401": ("aqa", "2"), "H402": ("aqa", "3"),
+    "H410": ("aqc", "1"), "H411": ("aqc", "2"), "H412": ("aqc", "3"), "H413": ("aqc", "4"),
+    "H420": ("ozone", "1"), "H59": ("ozone", "1"),
+    "EUH380": ("edhh", "1"), "EUH381": ("edhh", "2"), "EUH430": ("edenv", "1"), "EUH431": ("edenv", "2"),
+    "EUH440": ("pbt", "PBT"), "EUH441": ("pbt", "vPvB"), "EUH450": ("pmt", "PMT"), "EUH451": ("pmt", "vPvM"),
+}
+
+# CLP 약어(ECHA·덴마크) → 항목. 긴 것부터 맞춘다.
+ABBR = [
+    ("Aquatic Chronic", "aqc"), ("Aquatic Acute", "aqa"), ("Desen. Expl.", "desen"), ("Water-react.", "water"),
+    ("Self-react.", "selfr"), ("Self-heat.", "selfh"), ("Org. Perox.", "perox"), ("Met. Corr.", "metcor"),
+    ("Press. Gas", "press"), ("Flam. Liq.", "flliq"), ("Flam. Sol.", "flsol"), ("Flam. Gas", "fgas"),
+    ("Pyr. Liq.", "pyrliq"), ("Pyr. Sol.", "pyrsol"), ("Pyr. Gas", "pyrgas"), ("Ox. Liq.", "oxliq"),
+    ("Ox. Sol.", "oxsol"), ("Ox. Gas", "oxgas"), ("Aerosol", "aero"), ("Expl.", "expl"),
+    ("Acute Tox.", "at"), ("Skin Corr.", "skin"), ("Skin Irrit.", "skin"), ("Eye Dam.", "eye"),
+    ("Eye Irrit.", "eye"), ("Resp. Sens.", "resp"), ("Skin Sens.", "sens"), ("Muta.", "muta"),
+    ("Carc.", "carc"), ("Repr.", "repr"), ("Lact.", "lact"), ("STOT SE", "se"), ("STOT RE", "re"),
+    ("Asp. Tox.", "asp"), ("Ozone", "ozone"), ("ED HH", "edhh"), ("ED ENV", "edenv"),
+    ("vPvB", "pbt"), ("PBT", "pbt"), ("vPvM", "pmt"), ("PMT", "pmt"),
+]
+
+# 국내 고시(화학물질 분류·표시 기준) 절 번호 → 항목
+KR_SECTION = {
+    "2.1": "expl", "2.2": "fgas", "2.3": "aero", "2.4": "oxgas", "2.5": "press", "2.6": "flliq",
+    "2.7": "flsol", "2.8": "selfr", "2.9": "pyrliq", "2.10": "pyrsol", "2.11": "selfh", "2.12": "water",
+    "2.13": "oxliq", "2.14": "oxsol", "2.15": "perox", "2.16": "metcor", "2.17": "desen",
+    "3.1": "at", "3.2": "skin", "3.3": "eye", "3.4": "sens", "3.5": "muta", "3.6": "carc",
+    "3.7": "repr", "3.8": "se", "3.9": "re", "3.10": "asp", "4.1": "aqa", "4.2": "ozone",
+}
+
+# 정리표의 DB 열(순서대로). 원래 행의 탭·항목으로 어느 열인지 정한다.
+DB_EU_CLH = "EU CLP 조화분류 (ECHA CHEM)"
+DB_EU_NOT = "EU CLP 신고분류 (ECHA CHEM)"
+DB_KR_REV = "기후부 유해성심사 고시"
+DB_KREACH = "K-REACH 신고·등록"
+DB_HCIS   = "호주 HCIS"
+DB_DK     = "덴마크 CLP"
+DB_IARC   = "IARC"
+DB_NTP    = "US NTP RoC"
+DB_ORDER = [DB_KR_REV, DB_KREACH, DB_EU_CLH, DB_EU_NOT, DB_HCIS, DB_DK, DB_IARC, DB_NTP]
+
+H_RE = re.compile(r"\b(EUH\d{3}|H\d{3})([A-Za-z]{0,2})\b")
+
+
+def _grade_text(g: str) -> str:
+    g = (g or "").strip().upper().replace(" ", "")
+    return f"구분 {g}" if g else ""
+
+
+def _item_from_h(h: str, suffix: str, text: str):
+    """H코드 → (항목키, 구분 문자열). 본문의 구분 표기를 우선한다."""
+    key, default = H_MAP.get(h, (None, ""))
+    if not key:
+        return None, ""
+    m = (re.search(r"category\s*([0-9][A-C]?|[A-G]\b)", text, re.I)
+         or re.search(r"구분\s*([0-9][A-C]?|[A-G]\b)", text)
+         or re.search(r"(?:^|\s|/)\s*([1-5][A-C]?)\s*(?:/|·|$)", text))
+    g = m.group(1) if m else default
+    # 같은 H코드라도 CLP 약어가 다른 경우(H240~H242: 자기반응성/유기과산화물, H228: 고체 …)
+    if h in ("H240", "H241", "H242") and re.search(r"Org\. Perox|유기과산화|organic peroxide", text, re.I):
+        key = "perox"
+    if h == "H250" and re.search(r"Pyr\. Sol|고체|solid", text, re.I):
+        key = "pyrsol"
+    if h == "H272" and re.search(r"Ox\. Sol|고체|solid", text, re.I):
+        key = "oxsol"
+    if h == "H200":
+        return key, "불안정한 폭발성 물질"
+    if h == "H261" and not g:
+        g = "2"
+    return key, _grade(key, g)
+
+
+def _grade(key: str, g: str) -> str:
+    if key == "aqa":
+        return f"급성 {g}".strip()
+    if key == "aqc":
+        return f"만성 {g}".strip()
+    if key in ("lact",) or g in ("PBT", "vPvB", "PMT", "vPvM", "수유독성"):
+        return g
+    return _grade_text(g)
+
+
+GAS_KIND = {"Comp.": "압축가스", "Liq.": "액화가스", "Ref. Liq.": "냉동액화가스", "Diss.": "용해가스"}
+
+
+def _from_abbr(text: str):
+    """'Carc. 1B', 'Acute Tox. 4 *', 'Aquatic Chronic 2' → (항목키, 구분)."""
+    t = text.strip()
+    if t.startswith("Press. Gas"):
+        m = re.search(r"\(([^)]+)\)", t)
+        return "press", GAS_KIND.get(m.group(1).strip(), m.group(1)) if m else ""
+    if t.startswith("Unst. Expl."):
+        return "expl", "불안정한 폭발성 물질"
+    for ab, key in ABBR:
+        if t.startswith(ab):
+            rest = t[len(ab):].strip()
+            m = re.match(r"([0-9][A-C]?|[A-G])\b", rest)
+            g = m.group(1) if m else ""
+            hm = H_RE.search(t)
+            if key == "at" and hm:          # 급성독성 경로는 H코드에서
+                key = H_MAP.get(hm.group(1), (key,))[0] or key
+            return key, _grade(key, g)
+    return None, ""
+
+
+KR_NAMES = [
+    ("오존층", "ozone"), ("수생환경 유해성-급성", "aqa"), ("수생환경 유해성-만성", "aqc"), ("수생환경", "aqa"),
+    ("급성 독성-경구", "at_o"), ("급성독성-경구", "at_o"), ("급성 독성-경피", "at_d"), ("급성독성-경피", "at_d"),
+    ("급성 독성-흡입", "at_i"), ("급성독성-흡입", "at_i"), ("급성", "at"),
+    ("피부 부식성", "skin"), ("심한 눈", "eye"), ("호흡기 과민성", "resp"), ("피부 과민성", "sens"),
+    ("생식세포", "muta"), ("발암성", "carc"), ("수유", "lact"), ("생식독성", "repr"),
+    ("1회 노출", "se"), ("반복 노출", "re"), ("흡인", "asp"),
+    ("둔감화", "desen"), ("폭발성", "expl"), ("인화성 가스", "fgas"), ("에어로졸", "aero"),
+    ("인화성 액체", "flliq"), ("인화성 고체", "flsol"), ("산화성 가스", "oxgas"), ("산화성 액체", "oxliq"),
+    ("산화성 고체", "oxsol"), ("고압가스", "press"), ("자기반응성", "selfr"), ("자연발화성 액체", "pyrliq"),
+    ("자연발화성 고체", "pyrsol"), ("자기발열성", "selfh"), ("물반응성", "water"), ("유기과산화물", "perox"),
+    ("금속부식성", "metcor"),
+]
+
+
+def _from_korean(text: str):
+    """K-REACH '급성 독성-경구 / 분류되지 않음 / ' · '인화성 액체 / 2 / H225'"""
+    parts = [p.strip() for p in text.split(" / ")]
+    name = parts[0] if parts else ""
+    key = next((k for n, k in KR_NAMES if n in name), None)
+    if not key:
+        return None, ""
+    g = parts[1] if len(parts) > 1 else ""
+    if "분류되지 않음" in g or "분류 안 됨" in g:
+        return key, "분류되지 않음"
+    if "자료없음" in g.replace(" ", "") or "분류불가" in g.replace(" ", ""):
+        return key, g
+    g = re.sub(r"^구분\s*", "", g)
+    return key, _grade(key, g)
+
+
+def _entry(db, key, grade, url, h="", raw=""):
+    cat, item, detail = ITEMS[key]
+    return {"category": cat, "item": item, "detail": detail, "grade": grade,
+            "h_code": h, "db": db, "url": url or "", "raw": raw, "_k": key}
+
+
+def _parse_h_line(db, content, url):
+    """'Carc. 1A · H350 · …' / 'Carcinogenicity - category 1A · H350 · …' / '인화성 액체 / 2 / H225'"""
+    hm = H_RE.search(content)
+    if hm:
+        key, grade = _item_from_h(hm.group(1), hm.group(2), content)
+        k2, g2 = _from_abbr(content)          # 'Acute Tox. 2 (Inhalation)' 처럼 약어에 구분이 있으면 그걸 쓴다
+        if not key:
+            key, grade = k2, g2
+        elif k2 and re.fullmatch(r"(구분|급성|만성) ([0-9][A-C]?|[A-G])", g2 or ""):
+            grade = _grade(key, g2.split()[-1])
+        elif k2 == "press" and g2:
+            grade = g2
+        if key:
+            return _entry(db, key, grade, url, hm.group(1) + hm.group(2), content)
+    key, grade = _from_abbr(content)
+    if not key:
+        key, grade = _from_korean(content)
+    if key:
+        return _entry(db, key, grade, url, "", content)
+    return None
+
+
+def _parse_korean_review(content, url):
+    """유해성심사 결과 본문의 '- 급성독성-경구(3.1) 구분 4' 줄들."""
+    out = []
+    for line in content.splitlines():
+        m = re.search(r"-\s*([^()\n]+?)\s*\((\d\.\d{1,2})\)\s*(?:급성|만성)?\s*(?:구분\s*([0-9][A-C]?|[A-G]))?", line)
+        if not m:
+            continue
+        name, sec, g = m.group(1), m.group(2), (m.group(3) or "")
+        key = KR_SECTION.get(sec)
+        if not key:
+            continue
+        if key == "at":
+            key = "at_o" if "경구" in name else "at_d" if "경피" in name else "at_i" if "흡입" in name else "at"
+        if key == "sens" and "호흡기" in name:
+            key = "resp"
+        if key == "aqa" and "만성" in line:
+            key = "aqc"
+        if key == "repr" and "수유" in name:
+            key = "lact"
+        out.append(_entry(DB_KR_REV, key, _grade(key, g), url, "", line.strip(" -")))
+    return out
+
+
+def _dk_items(content):
+    try:
+        d = ast.literal_eval(content)
+        return d.get("classification") or []
+    except Exception:
+        return re.findall(r"'([A-Z][^']*\d[A-C]?[^']*)'", content)
+
+
+NTP_GRADE = {"Known": "K (인체 발암물질)", "Reasonably": "R (발암 추정)"}
+
+
+def classification(rows: list) -> list:
+    out = []
+    for r in rows:
+        tab, item, c, url = r.get("tab"), r.get("item", ""), r.get("content") or "", r.get("url", "")
+        if r.get("result") in ("없음", "미검색", "조회 실패") or not c:
+            continue
+        if tab == "ECHA CHEM" and item.startswith("조화분류"):
+            e = _parse_h_line(DB_EU_CLH, c, url); e and out.append(e)
+        elif tab == "ECHA CHEM" and item.startswith("산업계"):
+            e = _parse_h_line(DB_EU_NOT, c, url); e and out.append(e)
+        elif tab == "호주 HCIS":
+            e = _parse_h_line(DB_HCIS, c, url); e and out.append(e)
+        elif tab == "KREACH" and "유해성분류" in item:
+            e = _parse_h_line(DB_KREACH, c, url); e and out.append(e)
+        elif tab == "국내고시" and item == "유해성심사":
+            out.extend(_parse_korean_review(c, url or "https://kreach.mcee.go.kr/"))
+        elif tab == "덴마크 CLP":
+            for t in _dk_items(c):
+                k, g = _from_abbr(t)
+                if k:
+                    out.append(_entry(DB_DK, k, g, url, "", t))
+        elif tab == "IARC":
+            m = re.match(r"Group\s+([0-9][AB]?)\b", c)
+            if m:
+                out.append(_entry(DB_IARC, "carc", f"Group {m.group(1)}", url, "", c))
+        elif tab == "US NTP":
+            g = next((v for k, v in NTP_GRADE.items() if k in c), c)
+            out.append(_entry(DB_NTP, "carc", g, url, "", c))
+    # 같은 DB·항목·구분 중복(ECHA 신고분류 여러 건 등) 제거
+    seen, uniq = set(), []
+    for e in out:
+        k = (e["db"], e["_k"], e["grade"], e["h_code"][:4])
+        if k not in seen:
+            seen.add(k); uniq.append(e)
+    return uniq
+
+
+def matrix(entries: list) -> dict:
+    """화면·엑셀용 표: 행 = (구분, 항목, 세부), 열 = DB."""
+    cols = [db for db in DB_ORDER if any(e["db"] == db for e in entries)]
+    rowmap = {}
+    for e in entries:
+        rk = (e["_k"],)
+        row = rowmap.setdefault(rk, {"category": e["category"], "item": e["item"], "detail": e["detail"],
+                                     "cells": {}})
+        cell = row["cells"].setdefault(e["db"], [])
+        label = e["grade"] or "해당"
+        if label not in cell:
+            cell.append(label)
+    rows = sorted(rowmap.items(), key=lambda kv: ITEM_ORDER.index(kv[0][0]))
+    return {"columns": cols, "rows": [v for _, v in rows],
+            "urls": {e["db"]: e["url"] for e in entries if e["url"]}}
+
+
+# ── 시험값 ───────────────────────────────────────────────────────
+SPECIES = {"rat": "랫드", "mouse": "마우스", "mice": "마우스", "rabbit": "토끼", "guinea pig": "기니피그",
+           "dog": "개", "cat": "고양이", "hamster": "햄스터", "monkey": "원숭이", "human": "사람",
+           "man": "사람", "woman": "사람", "chicken": "닭", "quail": "메추라기", "bird": "조류", "frog": "개구리"}
+ROUTES = {"oral": "경구", "gavage": "경구", "dermal": "경피", "skin": "경피", "ihl": "흡입", "inhalation": "흡입",
+          "ip": "복강", "intraperitoneal": "복강", "iv": "정맥", "intravenous": "정맥", "sc": "피하",
+          "subcutaneous": "피하", "im": "근육", "intramuscular": "근육", "eye": "안구", "unreported": "미기재",
+          "parenteral": "비경구", "intratracheal": "기관내"}
+TOX_EP = r"LD50|LC50|LDLo|LCLo|LD0|LC0|LD100|LC100|TDLo|TCLo|TD50|NOAEL|LOAEL|NOEL|LOEL|EC50|IC50|ED50|NOEC|LOEC|EC10|LC10"
+SPECIES_RE = re.compile(r"^(guinea pig|rats?|mouse|mice|rabbits?|dogs?|cats?|hamsters?|monkeys?|humans?|man|woman|"
+                        r"chickens?|quail|birds?|frogs?|pigs?|cattle|sheep|goats?|ferrets?)\b", re.I)
+VAL_RE = re.compile(r"([<>≥≤~]?\s*[\d][\d.,]*(?:\s*[xX×]\s*10\s*[-+]?\d+)?(?:\s*(?:-|–|to)\s*[\d][\d.,]*)?)\s*"
+                    r"((?:[a-zA-Zµ%]+)(?:\s*/\s*(?:cu m|m3|m\^3|kg bw/day|kg/day|kg|L|l|day|g)(?:\s*air)?)*)?")
+DUR_RE = re.compile(r"\b(\d+(?:\.\d+)?\s*(?:-\s*\d+\s*)?(?:hr|hrs|h|hours?|min|minutes?|days?|d|wk|weeks?|months?|mo))\b", re.I)
+ROUTES.update({"percutaneous": "경피", "dermally": "경피", "orally": "경구", "diet": "경구(사료)",
+               "drinking water": "경구(음수)", "ihl/vapor": "흡입"})
+
+
+def _species(sp: str) -> str:
+    s = (sp or "").strip()
+    k = s.lower().rstrip("s") if s.lower() not in ("mice", "guinea pigs") else s.lower()
+    return SPECIES.get(s.lower(), SPECIES.get(k, s))
+
+
+def _split_value(text: str):
+    """'3306 mg/kg/24 hr /SRP: …/' → (값, 단위, 시간, 비고)"""
+    m = VAL_RE.search(text)
+    if not m:
+        return "", "", "", text.strip()
+    val, unit = re.sub(r"\s+", "", m.group(1)), (m.group(2) or "").replace(" / ", "/").strip()
+    rest = text[m.end():]
+    d = DUR_RE.search(rest) or DUR_RE.search(text[:m.start()])
+    dur = d.group(1) if d else ""
+    note = re.sub(r"\s+", " ", re.sub(r"^[\s/]+|[\s/]+$", "", rest.replace(dur, "", 1) if dur else rest))
+    note = re.sub(r"^for\b\s*/?", "", note).strip(" /")
+    return val, unit, dur, note
+
+
+def parse_tox(raw: str) -> dict:
+    t = raw.strip()
+    m = re.match(rf"^({TOX_EP})\b[\s:;,-]*(.*)$", t, re.I)
+    if not m:
+        return {"raw": raw, "parsed": False}
+    ep, rest = m.group(1), m.group(2)
+    sp = SPECIES_RE.match(rest)
+    species = ""
+    if sp:
+        species, rest = sp.group(1), rest[sp.end():].strip()
+    else:
+        w = rest.split(" ", 1)
+        species, rest = w[0], (w[1] if len(w) > 1 else "")
+    sex = ""
+    ms = re.match(r"^\(([^)]*)\)\s*", rest)
+    if ms:
+        sex, rest = ms.group(1), rest[ms.end():]
+    route = ""
+    for k in sorted(ROUTES, key=len, reverse=True):
+        if rest.lower().startswith(k + " ") or rest.lower() == k:
+            route, rest = ROUTES[k], rest[len(k):].strip()
+            break
+    val, unit, dur, note = _split_value(rest)
+    if not val:
+        return {"raw": raw, "parsed": False}
+    return {"endpoint": ep, "species": _species(species) + (f" ({sex})" if sex else ""), "route": route,
+            "value": val, "unit": unit, "duration": dur, "note": note, "raw": raw, "parsed": True}
+
+
+def parse_ecotox(raw: str) -> dict:
+    """'LC50; Species: …; Conditions: …; Concentration: 27 ppm for 96 hr /…/' (필드 순서는 제각각)"""
+    parts = [p.strip() for p in raw.split(";")]
+    ep = parts[0] if parts and re.match(r"^[A-Z][A-Za-z0-9]*$", parts[0]) else ""
+    f = {}
+    loose = ""
+    for p in parts[1:]:
+        k, sep, v = p.partition(":")
+        if sep and len(k) < 20:
+            f[k.strip().lower()] = v.strip()
+        elif not loose and VAL_RE.search(p):            # 'diet >5900 ppm for 8 days' 처럼 이름표 없는 칸
+            loose = re.sub(r"^(?:diet|oral(?: via \w+)?|dermal|dipped or soaked[^>\d]*)\s*", "", p.strip())
+    species = f.get("species", "")
+    conc = f.get("concentration") or f.get("conc.") or f.get("conc", "") or loose
+    if not conc and species:                                # 조류 사료시험: 'Species: … oral >5,000 ppm (5 day diet)'
+        mm = re.search(r"\b(oral|diet|dermal)\b\s*(.*)$", species)
+        if mm:
+            conc, species = mm.group(2), species[:mm.start()].strip()
+    if not (ep and species and conc):
+        return {"raw": raw, "parsed": False}
+    species = re.sub(r"^/|/(?=\s|\()", "", species).strip()
+    val, unit, dur, note = _split_value(conc)
+    if not val:
+        return {"raw": raw, "parsed": False}
+    return {"endpoint": ep, "species": species, "value": val, "unit": unit, "duration": dur,
+            "conditions": f.get("conditions", "") or note, "raw": raw, "parsed": True}
+
+
+PHYS_ORDER = ["녹는점", "끓는점", "인화점", "밀도", "증기압", "용해도", "옥탄올-물 분배계수", "헨리상수", "해리상수(pKa)"]
+
+
+def test_values(rows: list) -> dict:
+    phys, tox, eco = [], [], []
+    for r in rows:
+        if r.get("result") != "있음" or not r.get("content"):
+            continue
+        base = {"source": r.get("source", ""), "url": r.get("url", "")}
+        if r.get("tab") == "물리화학":
+            phys.append({"item": r["item"], "value": r["content"], **base})
+        elif r.get("tab") == "독성시험값" and r.get("item", "").startswith("생태"):
+            eco.append({**parse_ecotox(r["content"]), **base})
+        elif r.get("tab") == "독성시험값":
+            tox.append({**parse_tox(r["content"]), **base})
+    phys.sort(key=lambda x: PHYS_ORDER.index(x["item"]) if x["item"] in PHYS_ORDER else 99)
+    return {"physchem": phys, "toxicity": tox, "ecotoxicity": eco}
+
+
+def identity(rows: list) -> dict:
+    g = {r["item"]: r["content"] for r in rows if r.get("tab") == "일반정보" and r.get("result") == "있음"}
+    k = {r["item"]: r["content"] for r in rows if r.get("tab") == "환경공단API" and r.get("result") == "있음"}
+    return {"name": g.get("물질명", ""), "name_ko": k.get("물질명(국문)", ""), "formula": g.get("화학식", ""),
+            "mw": g.get("분자량", ""), "ec": g.get("EC No.", ""), "ke": k.get("KE번호", ""),
+            "pubchem_cid": g.get("PubChem CID", "")}
+
+
+def build(cas: str) -> dict:
+    d = crawl_store.get(cas)
+    if not d.get("collected"):
+        return {"collected": False, "cas": cas}
+    rows = d.get("rows", [])
+    cls = classification(rows)
+    return {"collected": True, "cas": cas, "collected_at": d.get("collected_at", ""),
+            "identity": identity(rows),
+            "classification": [{k: v for k, v in e.items() if k != "_k"} for e in cls],
+            "matrix": matrix(cls), "test_values": test_values(rows),
+            "errors": d.get("errors", {})}
+
+
+# ── 엑셀 내보내기 ─────────────────────────────────────────────────
+def export_xlsx(cas_list=None) -> bytes:
+    """'(참고) 분류표시' 형식(물질별 행 × DB 열)과 시험값을 시트로 만든다. cas_list 가 없으면 전체."""
+    import io, openpyxl
+    from openpyxl.styles import Font, PatternFill, Alignment
+    from openpyxl.utils import get_column_letter
+    data = crawl_store.load()
+    keys = cas_list or sorted(k for k in data if not k.startswith("_"))
+    wb = openpyxl.Workbook()
+    head = Font(bold=True, color="FFFFFF"); fill = PatternFill("solid", fgColor="3B4A5A")
+    wrap = Alignment(wrap_text=True, vertical="top")
+
+    ws = wb.active; ws.title = "분류표시"
+    cols = ["CAS No.", "물질명", "구분", "분류 항목", "세부"] + DB_ORDER
+    ws.append(cols)
+    ws2 = wb.create_sheet("분류표시(원문)")
+    ws2.append(["CAS No.", "물질명", "구분", "분류 항목", "세부", "분류", "H코드", "DB", "원문", "링크"])
+    ws3 = wb.create_sheet("독성시험값")
+    ws3.append(["CAS No.", "물질명", "종류", "시험종", "경로", "값", "단위", "시간·조건", "원문", "출처"])
+    ws4 = wb.create_sheet("생태독성시험값")
+    ws4.append(["CAS No.", "물질명", "종류", "시험종", "값", "단위", "노출시간", "조건", "원문", "출처"])
+    ws5 = wb.create_sheet("물리화학")
+    ws5.append(["CAS No.", "물질명", "항목", "값", "출처"])
+
+    for cas in keys:
+        rec = data.get(cas)
+        if not rec:
+            continue
+        rows = rec.get("rows", [])
+        name = identity(rows)["name"]
+        cls = classification(rows)
+        for r in matrix(cls)["rows"]:
+            ws.append([cas, name, r["category"], r["item"], r["detail"]]
+                      + [", ".join(r["cells"].get(db, [])) for db in DB_ORDER])
+        for e in cls:
+            ws2.append([cas, name, e["category"], e["item"], e["detail"], e["grade"], e["h_code"],
+                        e["db"], e["raw"], e["url"]])
+        tv = test_values(rows)
+        for t in tv["toxicity"]:
+            ws3.append([cas, name, t.get("endpoint", ""), t.get("species", ""), t.get("route", ""),
+                        t.get("value", ""), t.get("unit", ""), t.get("duration", ""), t["raw"], t["source"]])
+        for t in tv["ecotoxicity"]:
+            ws4.append([cas, name, t.get("endpoint", ""), t.get("species", ""), t.get("value", ""),
+                        t.get("unit", ""), t.get("duration", ""), t.get("conditions", ""), t["raw"], t["source"]])
+        for t in tv["physchem"]:
+            ws5.append([cas, name, t["item"], t["value"], t["source"]])
+
+    for sh in wb.worksheets:
+        for c in sh[1]:
+            c.font, c.fill = head, fill
+        sh.freeze_panes = "C2"
+        sh.auto_filter.ref = sh.dimensions
+        for i, col in enumerate(sh.iter_cols(min_row=1, max_row=min(sh.max_row, 200)), 1):
+            w = max((len(str(c.value or "")) for c in col), default=8)
+            sh.column_dimensions[get_column_letter(i)].width = min(max(10, w * 1.1), 60)
+    buf = io.BytesIO(); wb.save(buf)
+    return buf.getvalue()

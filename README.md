@@ -212,6 +212,20 @@ Google 계정 → 보안 → 2단계 인증 → 앱 비밀번호). 시험: `.ven
 2. 카카오 로그인 활성화, Redirect URI 에 `https://localhost/kakao` 등록, 동의항목에서 **카카오톡 메시지 전송** 사용
 3. 맥미니에서 `.venv/bin/python scripts/notify.py --setup` → 안내대로 로그인·코드 붙여넣기 (토큰은 `logs/.kakao_token.json`)
 
+### 정리표 · API · 엑셀 (분류표시 / 시험값)
+
+수집 자료 탭의 **정리표**는 각 DB 원문을 DB결과물 '(참고) 분류표시' 형식(구분 × 분류 항목 × DB → 구분)으로 정리하고,
+시험값(물성 실험값 · LD50/LC50 등 독성 · 어류/물벼룩/조류 생태독성)을 종·경로·값·단위·시간으로 나눠 보여 준다.
+정리 규칙은 `app/structured.py`(H코드 → 항목, CLP 약어, 국내 고시 절 번호). 저장된 원자료에서 읽을 때마다 계산한다.
+
+| 주소 | 내용 |
+|---|---|
+| `GET /api/crawled/structured?q=CAS` | 정리표 JSON (classification · matrix · test_values) |
+| `GET /api/crawled/export.xlsx?cas=CAS,CAS` | 엑셀(분류표시 · 분류표시(원문) · 독성/생태독성 시험값 · 물리화학). cas 를 비우면 전체 |
+
+시험값은 PubChem(HSDB 등 원출처 표기)에서 받는다. 새 물질은 크롤 때 함께, 이미 수집한 물질은
+`.venv/bin/python scripts/backfill_tests.py` 로 보충한다(크롤과 같은 잠금 사용).
+
 ### 수집 대상 공용 목록
 
 화면의 **＋ 수집 대상에 추가** 버튼으로 담은 물질은 모든 사용자가 함께 보는 공용 목록에 저장된다

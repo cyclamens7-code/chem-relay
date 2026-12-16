@@ -33,6 +33,7 @@ TABS = [
     ("KOSHA",      "고용노동부 MSDS"),
     ("호주 HCIS",   "GHS 분류"),
     ("물리화학",    "PubChem 실험값 · EPA EPI Suite"),
+    ("독성시험값",  "PubChem(HSDB 등) 급성독성·생태독성 시험값"),
 ]
 TAB_KEYS = [t[0] for t in TABS]
 
@@ -238,6 +239,27 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
                           ph.get("episuite_url", "https://episuite.dev/"),
                           _txt(e.get("value")) + (f" (모델추정 {e['estimated']})" if e.get("estimated") else "")))
 
+    rows.extend(test_rows(got.get("tests") or {}, at))
+    return rows
+
+
+TEST_LABELS = {"melting_point": "녹는점", "flash_point": "인화점", "solubility": "용해도",
+               "density": "밀도", "henry": "헨리상수", "pka": "해리상수(pKa)"}
+TOX_LABELS = {"tox": "급성·반복독성 시험값", "ecotox": "생태독성 시험값"}
+
+
+def test_rows(tests: dict, at: str = "") -> list:
+    """fetch_test_values 결과 → 행. 물성은 '물리화학' 탭, 독성은 '독성시험값' 탭."""
+    at = at or now_kst()
+    vals = tests.get("values") or {}
+    url = tests.get("record_url") or "https://pubchem.ncbi.nlm.nih.gov/"
+    rows = []
+    for key, label in TEST_LABELS.items():
+        for e in vals.get(key) or []:
+            rows.append(_row("물리화학", label, e.get("source", "PubChem"), "있음", url, _txt(e.get("value")), at=at))
+    for key, label in TOX_LABELS.items():
+        for e in vals.get(key) or []:
+            rows.append(_row("독성시험값", label, e.get("source", "PubChem"), "있음", url, _txt(e.get("value")), at=at))
     return rows
 
 

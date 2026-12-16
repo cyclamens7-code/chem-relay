@@ -20,7 +20,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import Response
 import httpx, json, re, hashlib, time, pathlib, asyncio, os, secrets
 
-from . import generic_review, generic_rules, crawl_store, ecolife, watchlist
+from . import generic_review, generic_rules, crawl_store, ecolife, watchlist, structured
 
 # ── Gemini(Google) 설정 ─────────────────────────────────────────────
 # Google AI Studio 무료 API 키를 서버 환경변수로 주입 → 브라우저에 노출 안 됨.
@@ -337,14 +337,25 @@ FALLBACK = {
 #   연속으로 많이 조회할 때 특히 치명적이라, 모든 PubChem 요청을 여기로 모아
 #   동시 3건·최소 간격 0.25초로 맞추고 503 이면 쉬었다 다시 시도한다.
 # ----------------------------------------------------------------------
-_PC_SEM  = asyncio.Semaphore(3)
 _PC_GAP  = 0.25
-_PC_LOCK = asyncio.Lock()
 _PC_LAST = 0.0
+# Python 3.9 의 Semaphore/Lock 은 만들 때의 이벤트 루프에 묶인다. 모듈을 읽을 때 만들면
+# 크롤러(asyncio.run 으로 새 루프)에서 기다려야 하는 요청이 "attached to a different loop" 로
+# 실패하므로, 실행 중인 루프마다 새로 만든다.
+_PC_PRIMS = {}
+
+def _pc_prims():
+    loop = asyncio.get_running_loop()
+    p = _PC_PRIMS.get(id(loop))
+    if p is None or p[0] is not loop:
+        p = (loop, asyncio.Semaphore(3), asyncio.Lock())
+        _PC_PRIMS.clear()
+        _PC_PRIMS[id(loop)] = p
+    return p[1], p[2]
 
 async def _pc_slot():
     global _PC_LAST
-    async with _PC_LOCK:
+    async with _pc_prims()[1]:
         wait = _PC_GAP - (time.monotonic() - _PC_LAST)
         if wait > 0:
             await asyncio.sleep(wait)
@@ -354,7 +365,7 @@ async def _pc_fetch(client: httpx.AsyncClient, method: str, url: str, **kw):
     """PubChem 요청 한 건. 503 이면 간격을 늘려가며 최대 4회까지 시도한다."""
     resp = None
     for attempt in range(4):
-        async with _PC_SEM:
+        async with _pc_prims()[0]:
             await _pc_slot()
             resp = await (client.post(url, **kw) if method == "POST" else client.get(url, **kw))
         if resp.status_code != 503:
@@ -700,6 +711,37 @@ async def fetch_phys_props(cid, cas: str) -> dict:
         epi = await fetch_episuite(cas)
     return {"pubchem": result, "episuite": epi, "missing": missing,
             "episuite_url": EPISUITE_SITE}
+
+# ----------------------------------------------------------------------
+# 시험값 — PubChem(HSDB·ChemIDplus 등 원출처 표기) 의 물성 실험값과 독성·생태독성 시험값.
+#   사전 크롤 전용(scripts/crawl_chem.py, scripts/backfill_tests.py). 화면 실시간 조회에는 쓰지 않는다.
+#   값 문자열은 그대로 저장하고, 항목(LD50·종·경로·값·단위)으로 나누는 일은 app/structured.py 가 한다.
+# ----------------------------------------------------------------------
+TEST_HEADINGS = {
+    "melting_point": "Melting Point", "flash_point": "Flash Point", "solubility": "Solubility",
+    "density": "Density", "henry": "Henry's Law Constant", "pka": "Dissociation Constants",
+    "tox": "Non-Human Toxicity Values", "ecotox": "Ecotoxicity Values",
+}
+TEST_LIMITS = {"tox": 40, "ecotox": 40}          # 나머지 물성은 출처별 대표값 3개
+
+async def fetch_test_values(cid) -> dict:
+    """PubChem PUG-View 에서 시험값을 모은다. cid 가 없으면(UVCB·미등록) 빈 결과."""
+    out = {k: [] for k in TEST_HEADINGS}
+    if not cid:
+        return {"found": False, "values": out}
+    async with httpx.AsyncClient(timeout=25, headers=UA) as client:
+        got = await asyncio.gather(*[_pubchem_prop(client, cid, h) for h in TEST_HEADINGS.values()],
+                                   return_exceptions=True)
+    for key, res in zip(TEST_HEADINGS.keys(), got):
+        if isinstance(res, list):
+            seen, keep = set(), []
+            for e in res:
+                v = e.get("value", "")
+                if v and v not in seen and not v.startswith(("ATSDR Toxicological", "Ranking:", "For more ")):
+                    seen.add(v); keep.append(e)
+            out[key] = keep[:TEST_LIMITS.get(key, 3)]
+    return {"found": any(out.values()), "values": out,
+            "record_url": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}#section=Toxicity"}
 
 # ----------------------------------------------------------------------
 # 한국환경공단 화학물질 정보 조회 서비스 (공공데이터포털 오픈API)
@@ -1974,6 +2016,23 @@ async def api_crawled(q: str = Query(..., min_length=1)):
     collected=False 로 알려주고, 화면에서 실시간 조회를 권한다.
     """
     return JSONResponse(crawl_store.get(q.strip()))
+
+
+@app.get("/api/crawled/structured")
+async def api_crawled_structured(q: str = Query(..., min_length=1)):
+    """수집 자료를 '(참고) 분류표시' 형식(항목 × DB → 구분)과 시험값(종·경로·값·단위)으로 정리해 돌려준다."""
+    return JSONResponse(structured.build(q.strip()))
+
+
+@app.get("/api/crawled/export.xlsx")
+async def api_crawled_export(cas: str = ""):
+    """정리된 분류표시·시험값 엑셀. cas=쉼표로 여러 개, 비우면 수집된 전체."""
+    lst = [c.strip() for c in cas.split(",") if c.strip()] or None
+    body = await asyncio.to_thread(structured.export_xlsx, lst)
+    from urllib.parse import quote
+    fname = f"분류표시_시험값_{lst[0] if lst and len(lst) == 1 else '전체'}_{time.strftime('%Y%m%d')}.xlsx"
+    return Response(body, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(fname)}"})
 
 
 @app.get("/api/crawled/stats")
