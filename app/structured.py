@@ -119,15 +119,19 @@ DB_KR_REV = "기후부 유해성심사 고시"
 DB_KREACH = "K-REACH 신고·등록"
 DB_HCIS   = "호주 HCIS"
 DB_DK     = "덴마크 CLP"
+DB_KOSHA  = "안전보건공단 MSDS"
+DB_NITE   = "일본 NITE 통합 GHS"
 DB_IARC   = "IARC"
 DB_NTP    = "US NTP RoC"
-DB_ORDER = [DB_KR_REV, DB_KREACH, DB_EU_CLH, DB_EU_NOT, DB_HCIS, DB_DK, DB_IARC, DB_NTP]
+DB_ORDER = [DB_KR_REV, DB_KREACH, DB_KOSHA, DB_EU_CLH, DB_EU_NOT, DB_HCIS, DB_DK, DB_NITE, DB_IARC, DB_NTP]
 
 H_RE = re.compile(r"\b(EUH\d{3}|H\d{3})([A-Za-z]{0,2})\b")
 
 
 def _grade_text(g: str) -> str:
-    g = (g or "").strip().upper().replace(" ", "")
+    g = re.sub(r"\s+", " ", (g or "").strip())
+    if re.fullmatch(r"[0-9][a-cA-C]?", g):
+        g = g.upper()
     return f"구분 {g}" if g else ""
 
 
@@ -188,7 +192,15 @@ def _from_abbr(text: str):
 
 
 KR_NAMES = [
-    ("오존층", "ozone"), ("수생환경 유해성-급성", "aqa"), ("수생환경 유해성-만성", "aqc"), ("수생환경", "aqa"),
+    ("오존층", "ozone"), ("급성 수생환경", "aqa"), ("만성 수생환경", "aqc"),
+    ("수생환경 유해성 급성", "aqa"), ("수생환경 유해성 만성", "aqc"),
+    ("급성독성(경구)", "at_o"), ("급성독성(경피)", "at_d"), ("급성독성(흡입", "at_i"),
+    ("급성 독성(경구)", "at_o"), ("급성 독성(경피)", "at_d"), ("급성 독성(흡입", "at_i"),
+    ("피부 부식성/피부 자극성", "skin"), ("심한 눈 손상성", "eye"),
+    ("특정표적장기 독성(1회", "se"), ("특정표적장기 독성(반복", "re"),
+    ("특정 표적장기 독성(1회", "se"), ("특정 표적장기 독성(반복", "re"),
+    ("자기발열성", "selfh"), ("자연발화성 액체", "pyrliq"), ("자연발화성 고체", "pyrsol"),
+    ("물반응성", "water"), ("둔감화된 폭발성", "desen"), ("에어로졸", "aero"), ("수생환경 유해성-급성", "aqa"), ("수생환경 유해성-만성", "aqc"), ("수생환경", "aqa"),
     ("급성 독성-경구", "at_o"), ("급성독성-경구", "at_o"), ("급성 독성-경피", "at_d"), ("급성독성-경피", "at_d"),
     ("급성 독성-흡입", "at_i"), ("급성독성-흡입", "at_i"), ("급성", "at"),
     ("피부 부식성", "skin"), ("심한 눈", "eye"), ("호흡기 과민성", "resp"), ("피부 과민성", "sens"),
@@ -246,6 +258,20 @@ def _parse_h_line(db, content, url):
     return None
 
 
+def _parse_kv(db, content, url):
+    """'발암성 : 구분1A' / '수생환경 유해성 만성 : 구분 3' (KOSHA·NITE 표기)"""
+    name, sep, grade = content.rpartition(" : ")
+    if not sep:
+        return None
+    key = next((k for n, k in KR_NAMES if n in name), None)
+    if not key:
+        return None
+    g = re.sub(r"^구분\s*", "", grade.strip())
+    if key == "at" and "흡입" in name:
+        key = "at_i"
+    return _entry(db, key, _grade(key, g) if re.match(r"^[0-9]", g) else g, url, "", content)
+
+
 def _parse_korean_review(content, url):
     """유해성심사 결과 본문의 '- 급성독성-경구(3.1) 구분 4' 줄들."""
     out = []
@@ -294,6 +320,10 @@ def classification(rows: list) -> list:
             e = _parse_h_line(DB_HCIS, c, url); e and out.append(e)
         elif tab == "KREACH" and "유해성분류" in item:
             e = _parse_h_line(DB_KREACH, c, url); e and out.append(e)
+        elif tab == "KOSHA" and item == "GHS 분류":
+            e = _parse_kv(DB_KOSHA, c, url); e and out.append(e)
+        elif tab == "일본 NITE" and item == "통합 GHS 분류":
+            e = _parse_kv(DB_NITE, c, url); e and out.append(e)
         elif tab == "국내고시" and item == "유해성심사":
             out.extend(_parse_korean_review(c, url or "https://kreach.mcee.go.kr/"))
         elif tab == "덴마크 CLP":
@@ -432,12 +462,62 @@ def parse_ecotox(raw: str) -> dict:
 PHYS_ORDER = ["녹는점", "끓는점", "인화점", "밀도", "증기압", "용해도", "옥탄올-물 분배계수", "헨리상수", "해리상수(pKa)"]
 
 
+KOSHA_TOX_RE = re.compile(r"^(?P<ep>LD50|LC50|LDLo|LCLo|EC50|ErC50|EyC50|NOEC|NOAEL|LOAEL|TDLo|IC50)\s*"
+                          r"(?P<val>[<>≥≤~]?\s*[\d][\d.,]*)\s*(?P<unit>[^\s]+)?"
+                          r"(?:\s*(?P<dur>\d+(?:\.\d+)?\s*(?:hr|h|d|일|시간|days?)))?"
+                          r"(?:\s*(?:실험종\s*[:：]\s*)?(?P<sp>[A-Za-z][A-Za-z .]*))?(?P<rest>.*)$", re.I)
+UNIT_KO = {"㎎/㎏": "mg/kg", "㎎/ℓ": "mg/L", "㎍/ℓ": "ug/L", "㎎/㎥": "mg/m3", "㎖/㎏": "mL/kg"}
+
+
+def parse_kosha_value(raw: str, label: str = "") -> dict:
+    """'LD50 100 ㎎/㎏ 실험종 : Rat (…)' / 'LC50 5.3 ㎎/ℓ 96 hr Oncorhynchus mykiss(…)'"""
+    t = re.sub(r"\s+", " ", raw.replace("\xa0", " ")).strip()
+    pre = re.match(r"^(증기|가스|분진|미스트|고체|액체)\s+(?=[A-Z])", t)   # '증기 LC50 …'
+    if pre:
+        label = f"{label} {pre.group(1)}".strip()
+        t = t[pre.end():]
+    if not re.match(r"^[A-Za-z]{2,4}(?:50|Lo|OEC|OAEL)\b", t):
+        # '생태독성(조류) : ErC50=1.76mg/L' · '어류Pimephales promelas: NOEC=0.8mg/L 32d'
+        mm = re.search(r"\b(LD50|LC50|LDLo|LCLo|ErC50|EyC50|EC50|IC50|NOEC|NOAEL|LOAEL|TDLo)\s*[=:]?\s*"
+                       r"([<>≥≤~]?\s*[\d][\d.,]*)", t, re.I)
+        if not mm:
+            return {"raw": raw, "parsed": False}
+        sp = re.sub(r"^[가-힣()\s]*", "", t[:mm.start()]).strip(" :().")   # 값 앞부분은 보통 시험종
+        t = f"{mm.group(1)} {mm.group(2)}{t[mm.end():]}"
+        if sp and not re.search(r"실험종|기타", sp):
+            t += f" 실험종 : {sp}"
+    t = re.sub(r"(?<=[\d])(?=[a-zA-Zµ㎎㎍])", " ", t, count=1)             # '1.76mg/L' → '1.76 mg/L'
+    m = KOSHA_TOX_RE.match(t)
+    if not m:
+        return {"raw": raw, "parsed": False}
+    unit = UNIT_KO.get(m.group("unit") or "", m.group("unit") or "")
+    sp = (m.group("sp") or "").strip(" .")
+    if re.fullmatch(r"(?:E[a-z]?C|LC|LD|NOEC|IC|TD)\d*", sp):   # 한 줄에 값이 여러 개일 때 끼어든 조각
+        sp = ""
+    rest = (m.group("rest") or "").strip(" ()")
+    if not sp:
+        ms = re.search(r"\(([A-Z][a-z]+ [a-z]+)", rest)
+        sp = ms.group(1) if ms else ""
+    return {"endpoint": m.group("ep").upper().replace("RC50", "rC50").replace("YC50", "yC50"),
+            "species": sp, "route": label, "value": re.sub(r"\s+", "", m.group("val")),
+            "unit": re.sub(r"\(.*$", "", unit).rstrip(","),
+            "duration": (m.group("dur") or "").strip() or (re.search(r"\((\d+\s*(?:hr|HR|h|d|일|시간))\)", unit or "") or ["",""])[1],
+            "note": rest[:200],
+            "raw": raw, "parsed": True}
+
+
 def test_values(rows: list) -> dict:
     phys, tox, eco = [], [], []
     for r in rows:
         if r.get("result") != "있음" or not r.get("content"):
             continue
         base = {"source": r.get("source", ""), "url": r.get("url", "")}
+        item = r.get("item", "")
+        if r.get("tab") == "KOSHA" and item.startswith(("독성시험값", "생태독성")):
+            lab = (re.search(r"\((.*)\)$", item) or [None, ""])[1]
+            e = {**parse_kosha_value(r["content"], lab), **base}
+            (tox if item.startswith("독성") else eco).append(e)
+            continue
         if r.get("tab") == "물리화학":
             phys.append({"item": r["item"], "value": r["content"], **base})
         elif r.get("tab") == "독성시험값" and r.get("item", "").startswith("생태"):

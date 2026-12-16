@@ -223,8 +223,14 @@ Google 계정 → 보안 → 2단계 인증 → 앱 비밀번호). 시험: `.ven
 | `GET /api/crawled/structured?q=CAS` | 정리표 JSON (classification · matrix · test_values) |
 | `GET /api/crawled/export.xlsx?cas=CAS,CAS` | 엑셀(분류표시 · 분류표시(원문) · 독성/생태독성 시험값 · 물리화학). cas 를 비우면 전체 |
 
-시험값은 PubChem(HSDB 등 원출처 표기)에서 받는다. 새 물질은 크롤 때 함께, 이미 수집한 물질은
-`.venv/bin/python scripts/backfill_tests.py` 로 보충한다(크롤과 같은 잠금 사용).
+정리표의 DB 열: 기후부 유해성심사 고시 · K-REACH · **안전보건공단 MSDS** · EU CLP(조화/신고) · 호주 HCIS ·
+덴마크 CLP · **일본 NITE 통합 GHS** · IARC · US NTP.
+NITE 는 물질별 페이지가 아니라 공식 엑셀 한 개(약 3,200 물질)로 분류 결과를 공개하므로
+`scripts/build_nite_ghs.py` 로 `app/data/nite_ghs.json` 을 만들어 내장하고 CAS 로 대조한다(사이트를 긁지 않는다).
+안전보건공단은 MSDS 상세에서 GHS 분류와 국내 시험값(11번 독성·12번 환경)까지 읽는다.
+
+시험값은 PubChem(HSDB 등 원출처 표기)과 안전보건공단 MSDS 에서 받는다. 새 물질은 크롤 때 함께, 이미 수집한 물질은
+`.venv/bin/python scripts/backfill.py tests kosha nite` 로 보충한다(크롤과 같은 잠금 사용).
 
 ### 수집 대상 공용 목록
 

@@ -170,6 +170,20 @@ DESIGNATED = _load_designated()
 # {CAS: {"name","listing":"Known|RAHC","listing_ko"}}
 NTP_ROC = _load_json("ntp_roc.json")
 
+# 일본 NITE 통합 GHS 분류 결과 — 물질별 페이지가 아니라 공식 엑셀 한 개로 공개된다.
+# scripts/build_nite_ghs.py 로 변환해 내장한다. {CAS: {"name_ja", "items": {분류항목: 구분}}}
+NITE_GHS = (_load_json("nite_ghs.json") or {}).get("data", {})
+NITE_GHS_PAGE = "https://www.chem-info.nite.go.jp/chem/ghs/ghs_nite_download.html"
+
+
+def nite_ghs_lookup(cas: str) -> dict:
+    """NITE GHS 분류(내장 목록 대조). 사이트를 긁지 않으므로 실패하지 않는다."""
+    rec = NITE_GHS.get((cas or "").strip())
+    if not rec:
+        return {"found": False, "record_url": NITE_GHS_PAGE}
+    return {"found": True, "name_ja": rec.get("name_ja", ""), "items": rec.get("items", {}),
+            "record_url": NITE_GHS_PAGE}
+
 # ----------------------------------------------------------------------
 # 이성질체·무수물·수화물·중수소치환체 매칭 (CAS 기준 기존화학물질 판단 보완용)
 #   입력 CAS로 유추한 물질명에서 cis/trans/(E)/(Z)류 이성질체 표기, 수화물·무수물
@@ -1341,6 +1355,7 @@ async def fetch_kosha(cas: str) -> dict:
             if r.status_code != 200:
                 return {**empty, "error": f"HTTP {r.status_code}"}
             soup = BeautifulSoup(r.text, "html.parser")
+            client_cookies = client.cookies
     except Exception as e:
         return {**empty, "error": f"{type(e).__name__}: {e}".rstrip(": ")[:200]}
     # 결과 페이지는 검색어(CAS)를 그대로 다시 보여주고, 결과가 없어도 '더보기'(getDetailLIst)
@@ -1354,7 +1369,92 @@ async def fetch_kosha(cas: str) -> dict:
     name_el = next((a for a in soup.find_all("a") if _hit(a)), None)
     if not name_el:
         return empty
-    return {"found": True, "name": name_el.get_text(strip=True), "record_url": KOSHA_SEARCH_URL}
+    out = {"found": True, "name": name_el.get_text(strip=True), "record_url": KOSHA_SEARCH_URL}
+    # 목록에서 상세 번호(getDetail('msds','001097'))를 읽어 MSDS 상세까지 받아 온다.
+    mm = re.search(r"getDetail\(\s*'([^']*)'\s*,\s*'([^']*)'(?:\s*,\s*'([^']*)')?", name_el.get("href") or "")
+    if mm:
+        try:
+            out.update(await _kosha_detail(client_cookies, mm.group(1), mm.group(2), mm.group(3) or "", cas))
+        except Exception as e:
+            out["detail_error"] = f"{type(e).__name__}: {e}"[:150]
+    return out
+
+
+KOSHA_DETAIL_URL = "https://msds.kosha.or.kr/MSDSInfo/kcic/msdsdetail.do"
+# MSDS 상세에서 읽는 절. 2번=GHS 분류, 9번=물리화학, 11번=독성, 12번=환경(생태독성)
+KOSHA_SECTIONS = {"2": "유해성·위험성", "9": "물리화학적 특성", "11": "독성에 관한 정보", "12": "환경에 미치는 영향"}
+
+
+def _kosha_section_text(soup, num: str) -> str:
+    """'11. 독성에 관한 정보' 제목 다음부터 다음 제목 전까지의 글."""
+    from bs4 import BeautifulSoup  # noqa: F401
+    head = next((h for h in soup.find_all(re.compile("^h[2-5]$"))
+                 if h.get_text(strip=True).startswith(f"{num}.")), None)
+    if not head:
+        return ""
+    parts = []
+    for sib in head.next_siblings:
+        if getattr(sib, "name", None) and re.match("^h[2-5]$", sib.name):
+            break
+        if hasattr(sib, "get_text"):
+            t = sib.get_text("\n", strip=True)
+            if t:
+                parts.append(t)
+    return re.sub(r"\n{2,}", "\n", "\n".join(parts))
+
+
+_KOSHA_CLS_RE = re.compile(r"^([가-힣][가-힣()/·:\s]*?)\s*:\s*(구분\s*\S+|액화가스|압축가스|용해가스|냉동액화가스|자료없음|구분없음)\s*$")
+# 독성/생태독성 줄: 'LD50 100 ㎎/㎏ 실험종 : Rat', 'LC50 > 6.4 ㎎/ℓ  96 hr 기타(...)'
+_KOSHA_TOX_RE = re.compile(r"\b(LD50|LC50|LDLo|LCLo|EC50|ErC50|EyC50|NOEC|NOAEL|LOAEL|TDLo|IC50)\b", re.I)
+_KOSHA_SRC_RE = re.compile(r"※?\s*출처\s*[:：]\s*(.+)")
+
+
+async def _kosha_detail(cookies, view_type: str, chem_id: str, reg_id: str, cas: str) -> dict:
+    """MSDS 상세: GHS 분류(2번) + 국내 독성·생태독성 시험값(11·12번)."""
+    from bs4 import BeautifulSoup
+    async with httpx.AsyncClient(timeout=25, headers=UA, cookies=cookies, follow_redirects=True) as c:
+        r = await c.post(KOSHA_DETAIL_URL, data={"viewType": view_type, "chem_id": chem_id,
+                                                 "msds_reg_id": reg_id, "listType": "all",
+                                                 "searchKeyword": cas, "chkAgree": "Y"})
+    if r.status_code != 200:
+        return {"detail_error": f"상세 HTTP {r.status_code}"}
+    soup = BeautifulSoup(r.text, "html.parser")
+    sec = {n: _kosha_section_text(soup, n) for n in KOSHA_SECTIONS}
+
+    cls = {}
+    for line in sec["2"].splitlines():
+        m = _KOSHA_CLS_RE.match(line.strip())
+        if m and "자료없음" not in m.group(2) and "구분없음" not in m.group(2):
+            cls.setdefault(re.sub(r"\s+", " ", m.group(1)).strip(), m.group(2).strip())
+        if line.strip().startswith("나."):          # 경고표지 항목부터는 분류가 아니다
+            break
+
+    def _values(text, kind):
+        out, src, label = [], "", ""
+        for line in text.splitlines():
+            line = line.strip()
+            ms = _KOSHA_SRC_RE.match(line)
+            if ms:
+                src = ms.group(1).strip()
+                for e in out:                        # 출처는 값 뒤에 붙는다
+                    e.setdefault("source", src)
+                continue
+            if len(line) < 40 and not _KOSHA_TOX_RE.search(line) and not re.search(r"[0-9]", line):
+                label = re.sub(r"^[가-힣]\.\s*", "", line.replace("\xa0", " ")).strip(" .:")   # '경구'·'어류' 같은 소제목
+                continue
+            if _KOSHA_TOX_RE.search(line) and len(line) < 400:
+                e = {"kind": kind, "label": label, "value": re.sub(r"\s+", " ", line)}
+                inline = re.search(r"※\s*출처\s*[:：]\s*([^※]+)", line)   # 줄 안에 출처가 같이 있는 경우
+                if inline:
+                    e["source"] = inline.group(1).strip()
+                out.append(e)
+        for e in out:
+            e.setdefault("source", src or "안전보건공단 MSDS")
+        return out
+
+    return {"detail_url": KOSHA_DETAIL_URL, "chem_id": chem_id, "classification": cls,
+            "tox": _values(sec["11"], "tox")[:25], "ecotox": _values(sec["12"], "ecotox")[:25],
+            "has_detail": bool(cls or sec["11"])}
 
 # ----------------------------------------------------------------------
 # 호주 HCIS(Hazardous Chemical Information System) — GHS 분류 실시간 조회

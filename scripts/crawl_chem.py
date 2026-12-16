@@ -104,6 +104,7 @@ async def crawl_one(cas: str) -> tuple:
             if why:
                 errors[key] = why
     got["ntp"] = m.ntp_lookup(cas)
+    got["nite_ghs"] = m.nite_ghs_lookup(cas)
     got["notice"] = m.korea_notice_lookup(cas)
     if ident_err:
         errors["identity"] = ident_err

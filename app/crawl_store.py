@@ -28,9 +28,9 @@ TABS = [
     ("US NTP",     "발암성 보고서(RoC)"),
     ("IARC",       "Monographs 발암성 분류"),
     ("덴마크 CLP",  "자가분류 목록"),
-    ("일본 NITE",   "CHRIP 등재"),
+    ("일본 NITE",   "CHRIP 등재 · 통합 GHS 분류"),
     ("US ATSDR",   "독성 프로파일"),
-    ("KOSHA",      "고용노동부 MSDS"),
+    ("KOSHA",      "안전보건공단 MSDS 분류·시험값"),
     ("호주 HCIS",   "GHS 분류"),
     ("물리화학",    "PubChem 실험값 · EPA EPI Suite"),
     ("독성시험값",  "PubChem(HSDB 등) 급성독성·생태독성 시험값"),
@@ -208,9 +208,25 @@ def flatten(cas: str, got: dict, at: str = "") -> list:
                   _txt(at_.get("name")) or fail_reason("atsdr", at_)))
 
     ko = got.get("kosha") or {}
+    kurl2 = ko.get("detail_url") or ko.get("record_url", "")
     rows.append(R("KOSHA", "MSDS 등재", "안전보건공단",
                   FAIL if fail_reason("kosha", ko) else ok(ko.get("found")), ko.get("record_url", ""),
                   _txt(ko.get("name")) or fail_reason("kosha", ko)))
+    for item, grade in (ko.get("classification") or {}).items():
+        rows.append(R("KOSHA", "GHS 분류", "안전보건공단 MSDS", "있음", kurl2, _txt(f"{item} : {grade}")))
+    for e in (ko.get("tox") or []):
+        rows.append(R("KOSHA", f"독성시험값({e.get('label') or '-'})", e.get("source") or "안전보건공단 MSDS",
+                      "있음", kurl2, _txt(e.get("value"))))
+    for e in (ko.get("ecotox") or []):
+        rows.append(R("KOSHA", f"생태독성({e.get('label') or '-'})", e.get("source") or "안전보건공단 MSDS",
+                      "있음", kurl2, _txt(e.get("value"))))
+    if ko.get("detail_error"):
+        rows.append(R("KOSHA", "MSDS 상세", "안전보건공단", FAIL, kurl2, _txt(ko["detail_error"])))
+
+    ng = got.get("nite_ghs") or {}
+    for item, grade in (ng.get("items") or {}).items():
+        rows.append(R("일본 NITE", "통합 GHS 분류", "NITE 통합 GHS", "있음", ng.get("record_url", ""),
+                      _txt(f"{item} : {grade}")))
 
     hc = got.get("hcis") or {}
     # fetch_hcis 도 {item, h, text} 형태다.

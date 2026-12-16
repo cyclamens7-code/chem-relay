@@ -973,7 +973,7 @@ function renderStructHead(d){
     ${errs.length?`<span class="chip haz" title="${esc(errs.map(k=>k+': '+d.errors[k]).join('\n'))}">조회 실패 ${errs.length}소스 (${esc(errs.join(', '))})</span>`:""}
   </div>`;
 }
-const GRADE_CLS=g=>/^Group 1$|^K |1A|^구분 1$|급성 1|만성 1/.test(g)?"haz":/분류되지 않음/.test(g)?"neutral":"warn";
+const GRADE_CLS=g=>/^Group 1$|^K |1A|^구분 1\b|급성 1|만성 1/.test(g)?"haz":/분류되지 않음|자료없음/.test(g)?"neutral":"warn";
 function renderStruct(st){
   if(!st||!st.collected) return `<div class="cwno">정리할 자료가 없습니다.</div>`;
   const m=st.matrix||{columns:[],rows:[]}, tv=st.test_values||{physchem:[],toxicity:[],ecotoxicity:[]};
