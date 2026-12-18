@@ -7,8 +7,35 @@
 
 새로 수집하지 않고, 이미 저장된 행을 읽을 때마다 계산한다(정리 규칙을 고치면 바로 전체에 반영).
 """
-import ast, re
+import ast, json, pathlib, re
 from . import crawl_store
+
+# ── 미국 EPA ECOTOX Knowledgebase (내장 대조) ────────────────────
+#   공개된 전체 자료를 scripts/build_ecotox.py 로 추려 둔 것. 사이트 조회 없음.
+_ECOTOX_PATH = pathlib.Path(__file__).resolve().parent / "data" / "ecotox.json"
+ECOTOX_URL = "https://cfpub.epa.gov/ecotox/"
+_ECOTOX = None
+
+
+def ecotox_lookup(cas: str) -> list:
+    """CAS 로 ECOTOX 생태독성 시험값을 찾는다. 파일이 없으면 빈 목록."""
+    global _ECOTOX
+    if _ECOTOX is None:
+        try:
+            _ECOTOX = json.loads(_ECOTOX_PATH.read_text(encoding="utf-8")).get("data", {})
+        except Exception:
+            _ECOTOX = {}
+    out = []
+    for e in _ECOTOX.get((cas or "").strip(), []):
+        sp = e.get("species", "")
+        if e.get("common") and e["common"].lower() not in sp.lower():
+            sp = f"{sp} ({e['common']})"
+        cond = " · ".join(x for x in (e.get("group"), e.get("effect")) if x)
+        out.append({"endpoint": e["endpoint"], "species": sp, "value": e["value"],
+                    "unit": e["unit"], "duration": e.get("duration", ""),
+                    "conditions": cond, "raw": "", "parsed": True,
+                    "source": "US EPA ECOTOX", "url": ECOTOX_URL})
+    return out
 
 PHYS, HEALTH, ENV, EU_NEW = "물리적 위험성", "건강유해성", "환경유해성", "기타(EU 신규 유해성)"
 
@@ -573,6 +600,13 @@ def sources(rows: list, tabs: list, errors: dict) -> list:
     return out
 
 
+def _ecotox_source(cas: str) -> dict:
+    n = len(ecotox_lookup(cas))
+    return {"tab": "US EPA ECOTOX", "desc": "생태독성 시험값(공개 전체자료 내장 대조)",
+            "n": n, "url": ECOTOX_URL, "failed": False, "error": "",
+            "state": "있음" if n else "없음"}
+
+
 def other_rows(rows: list) -> list:
     """분류표시·시험값 어디에도 안 들어가는 나머지(등재 여부·일반정보 등)."""
     out = []
@@ -599,11 +633,13 @@ def build(cas: str) -> dict:
     rows = d.get("rows", [])
     cls = classification(rows)
     errors = d.get("errors", {})
+    tv = test_values(rows)
+    tv["ecotoxicity"] = tv["ecotoxicity"] + ecotox_lookup(cas)
     return {"collected": True, "cas": cas, "collected_at": d.get("collected_at", ""),
             "identity": identity(rows),
             "classification": [{k: v for k, v in e.items() if k != "_k"} for e in cls],
-            "matrix": matrix(cls), "test_values": test_values(rows),
-            "sources": sources(rows, d.get("tabs", crawl_store.TABS), errors),
+            "matrix": matrix(cls), "test_values": tv,
+            "sources": sources(rows, d.get("tabs", crawl_store.TABS), errors) + [_ecotox_source(cas)],
             "other": other_rows(rows),
             "errors": errors}
 
@@ -646,6 +682,7 @@ def export_xlsx(cas_list=None) -> bytes:
             ws2.append([cas, name, e["category"], e["item"], e["detail"], e["grade"], e["h_code"],
                         e["db"], e["raw"], e["url"]])
         tv = test_values(rows)
+        tv["ecotoxicity"] = tv["ecotoxicity"] + ecotox_lookup(cas)
         for t in tv["toxicity"]:
             ws3.append([cas, name, t.get("endpoint", ""), t.get("species", ""), t.get("route", ""),
                         t.get("value", ""), t.get("unit", ""), t.get("duration", ""), t["raw"], t["source"]])

@@ -222,21 +222,41 @@ iCloud 는 `SMTP_USER` 가 Apple ID 가 아니라 `@icloud.com`·`@me.com`·`@ma
 2. 카카오 로그인 활성화, Redirect URI 에 `https://localhost/kakao` 등록, 동의항목에서 **카카오톡 메시지 전송** 사용
 3. 맥미니에서 `.venv/bin/python scripts/notify.py --setup` → 안내대로 로그인·코드 붙여넣기 (토큰은 `logs/.kakao_token.json`)
 
-### 정리표 · API · 엑셀 (분류표시 / 시험값)
+### 수집 자료 탭 — 유해성 분류표시 / 시험값
 
-수집 자료 탭의 **정리표**는 각 DB 원문을 DB결과물 '(참고) 분류표시' 형식(구분 × 분류 항목 × DB → 구분)으로 정리하고,
-시험값(물성 실험값 · LD50/LC50 등 독성 · 어류/물벼룩/조류 생태독성)을 종·경로·값·단위·시간으로 나눠 보여 준다.
-정리 규칙은 `app/structured.py`(H코드 → 항목, CLP 약어, 국내 고시 절 번호). 저장된 원자료에서 읽을 때마다 계산한다.
+수집 자료는 두 탭으로 보여 준다. 소스별 원자료를 따로 두지 않고 두 탭 안에 녹였다.
+
+**1) 유해성 분류표시** — 머리에 소스별 등재 현황·링크 띠. 표는 구분 × 분류 항목 × DB 이며,
+각 칸에 정리한 구분과 **그 DB 의 원문**(H코드·CLP 약어·고시 절 번호)을 함께 둔다.
+분류에 들어가지 않는 나머지(기본정보·등재 여부·지정물질)는 '그 밖의 수집 항목'으로 접어 둔다.
+
+DB 열: 기후부 유해성심사 고시 · K-REACH · 안전보건공단 MSDS · EU CLP(조화/신고) · 호주 HCIS ·
+덴마크 CLP · 일본 NITE 통합 GHS · IARC · US NTP.
+
+**2) 시험값** — 독성(LD50·LC50·NOAEL 등) · 생태독성(어류·갑각류·조류) · 물리화학을
+종·경로·값·단위·노출시간·출처로 나눠 보여 준다.
+
+정리 규칙은 `app/structured.py`. 저장된 원자료에서 읽을 때마다 계산한다.
 
 | 주소 | 내용 |
 |---|---|
-| `GET /api/crawled/structured?q=CAS` | 정리표 JSON (classification · matrix · test_values) |
+| `GET /api/crawled/structured?q=CAS` | 정리표 JSON (classification · matrix · test_values · sources · other) |
 | `GET /api/crawled/export.xlsx?cas=CAS,CAS` | 엑셀(분류표시 · 분류표시(원문) · 독성/생태독성 시험값 · 물리화학). cas 를 비우면 전체 |
 
-정리표의 DB 열: 기후부 유해성심사 고시 · K-REACH · **안전보건공단 MSDS** · EU CLP(조화/신고) · 호주 HCIS ·
-덴마크 CLP · **일본 NITE 통합 GHS** · IARC · US NTP.
-NITE 는 물질별 페이지가 아니라 공식 엑셀 한 개(약 3,200 물질)로 분류 결과를 공개하므로
-`scripts/build_nite_ghs.py` 로 `app/data/nite_ghs.json` 을 만들어 내장하고 CAS 로 대조한다(사이트를 긁지 않는다).
+#### 내장 대조 자료 (사이트를 긁지 않는다)
+
+두 곳은 전체 자료를 공개하므로, 물질마다 조회하는 대신 한 번 받아 내장해 두고 CAS 로 대조한다.
+조회 실패가 없고 수집 속도에 영향이 없다.
+
+| 자료 | 만드는 스크립트 | 결과 파일 | 수록 |
+|---|---|---|---|
+| 일본 NITE 통합 GHS 분류 | `scripts/build_nite_ghs.py` | `app/data/nite_ghs.json` | 3,170 물질 |
+| 미국 EPA ECOTOX 생태독성 시험값 | `scripts/build_ecotox.py` | `app/data/ecotox.json` | 274 물질 · 3,418건 |
+
+ECOTOX 는 DB 전체를 압축파일(약 137MB)로 공개한다. 받은 뒤 수집 대상에 있는 물질만,
+규제에 쓰는 지표(LC50·EC50·NOEC·LOEC·NOEL·LOEL·EC10·LC10)만 추려 약 0.6MB 로 줄인다.
+어류·갑각류·조류와 OECD 표준 시험종을 앞에 두고 물질당 40건까지 남긴다.
+수집 대상이 늘면 다시 돌리면 된다(분기마다 갱신되므로 가끔 다시 받는 것도 좋다).
 안전보건공단은 MSDS 상세에서 GHS 분류와 국내 시험값(11번 독성·12번 환경)까지 읽는다.
 
 시험값은 PubChem(HSDB 등 원출처 표기)과 안전보건공단 MSDS 에서 받는다. 새 물질은 크롤 때 함께, 이미 수집한 물질은
