@@ -1,7 +1,8 @@
 """크롤 수집이 끝나면 휴대폰으로 알림을 보낸다.
 
   · 메일(Gmail) — Claude Duet 이 Gmail 을 지켜보다가 휴대폰으로 알려 준다.
-      .env: NOTIFY_EMAIL_TO=받을주소  SMTP_USER=보내는 Gmail  SMTP_PASS=Gmail 앱 비밀번호(16자리)
+      .env: NOTIFY_EMAIL_TO=받을주소  SMTP_USER=보내는 계정  SMTP_PASS=앱 암호
+            다른 메일 쓰면 SMTP_HOST(+필요시 SMTP_PORT). 465=SSL, 그 밖=STARTTLS
       제목은 항상 "[유해성 조회 콘솔] 크롤링 수집 완료 …" 로 시작한다.
   · 카카오톡 '나에게 보내기' (아래 KAKAO_* 설정). 둘 다 설정하면 둘 다 보낸다.
 
@@ -134,12 +135,25 @@ def send_mail(subject: str, body: str):
     from email.message import EmailMessage
     user, pw = os.getenv("SMTP_USER", "").strip(), os.getenv("SMTP_PASS", "").replace(" ", "").strip()
     m = EmailMessage()
-    m["Subject"], m["From"], m["To"] = subject, user, os.getenv("NOTIFY_EMAIL_TO", "").strip()
+    m["Subject"] = subject
+    m["From"] = os.getenv("SMTP_FROM", "").strip() or user
+    m["To"] = os.getenv("NOTIFY_EMAIL_TO", "").strip()
     m.set_content(body + f"\n\n콘솔: {SITE}\n(맥미니 자동 크롤 알림 — scripts/notify.py)")
-    host, port = os.getenv("SMTP_HOST", "smtp.gmail.com"), int(os.getenv("SMTP_PORT", "465"))
-    with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=20) as s:
-        s.login(user, pw)
-        s.send_message(m)
+    host = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    port = int(os.getenv("SMTP_PORT", "587" if "me.com" in host else "465"))
+    ctx = ssl.create_default_context()
+    # 465=SSL(Gmail·네이버), 587=STARTTLS(iCloud 등). 포트로 가린다.
+    if port == 465:
+        with smtplib.SMTP_SSL(host, port, context=ctx, timeout=20) as s:
+            s.login(user, pw)
+            s.send_message(m)
+    else:
+        with smtplib.SMTP(host, port, timeout=20) as s:
+            s.ehlo()
+            s.starttls(context=ctx)
+            s.ehlo()
+            s.login(user, pw)
+            s.send_message(m)
 
 
 def mail_ready() -> bool:

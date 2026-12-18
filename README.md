@@ -201,8 +201,18 @@ py scripts/crawl_chem.py --file 목록.xlsx --refresh               # 이미 모
 
 **메일 + Claude Duet:** 크롤이 끝나면 제목이 `[유해성 조회 콘솔] 크롤링 수집 완료 …` 인 메일을 보낸다.
 Claude Duet 에 Gmail 을 연결해 두고 "이 제목 메일이 오면 알려줘"라고 해 두면 휴대폰으로 알려 준다.
-맥미니 `.env` 에 `NOTIFY_EMAIL_TO=`(받을 주소), `SMTP_USER=`(보내는 Gmail), `SMTP_PASS=`(Gmail **앱 비밀번호** 16자리,
-Google 계정 → 보안 → 2단계 인증 → 앱 비밀번호). 시험: `.venv/bin/python scripts/notify.py --test`
+맥미니 `.env` 에 `NOTIFY_EMAIL_TO=`(받을 주소), `SMTP_USER=`(보내는 계정), `SMTP_PASS=`(**앱 암호**).
+받는 쪽만 Gmail 이면 되므로 보내는 계정은 어느 메일이어도 된다.
+
+| 보내는 메일 | `SMTP_HOST` | 포트 | 앱 암호 받는 곳 |
+|---|---|---|---|
+| iCloud *(현재 설정)* | `smtp.mail.me.com` | 587 STARTTLS | account.apple.com → 로그인 및 보안 → 앱 암호 |
+| Gmail | `smtp.gmail.com` *(기본값)* | 465 SSL | myaccount.google.com/apppasswords (2단계 인증 필요) |
+| 네이버 | `smtp.naver.com` | 465 SSL | 메일 환경설정 → POP3/IMAP 켜기 (계정 비밀번호) |
+
+포트는 호스트를 보고 정해지며, `SMTP_PORT` 로 덮어쓸 수 있다. 465 면 SSL, 그 밖은 STARTTLS 로 붙는다.
+iCloud 는 `SMTP_USER` 가 Apple ID 가 아니라 `@icloud.com`·`@me.com`·`@mac.com` 주소여야 한다.
+시험: `.venv/bin/python scripts/notify.py --test`
 
 #### 카카오톡 나에게 보내기
 
