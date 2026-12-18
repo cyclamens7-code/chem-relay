@@ -191,6 +191,22 @@ main{max-width:1080px;margin:0 auto;padding:0 24px 80px}
 .sttbl td,.sttbl th{white-space:nowrap}
 .sttbl td.wrap{white-space:normal;min-width:180px}
 .sttbl .chip{margin:1px 0}
+/* 소스 현황 띠 — 분류표시 탭 머리 */
+.srcstrip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.srcpill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;
+         padding:4px 10px;font-size:11.5px;background:#fff;color:var(--steel);text-decoration:none}
+.srcpill b{font-weight:600;color:var(--ink)}
+.srcpill.zero{opacity:.5}
+.srcpill.bad{border-color:#d9b2a6;background:#fdf4f1}
+.srcpill .n{font-family:"JetBrains Mono";font-size:10px;opacity:.8}
+/* 분류표시 칸: 정리한 구분 + 그 아래 원문 */
+.stcell .raw{display:block;font-size:10.5px;line-height:1.45;color:var(--steel);margin-top:3px;
+             white-space:normal;max-width:260px}
+.sttbl td.stcell{white-space:normal;min-width:150px;vertical-align:top}
+.stnote{font-size:11.5px;color:var(--steel);margin:4px 0 0}
+details.stmore{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+details.stmore summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--steel)}
+.tvsum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
 /* ── 구조식으로 검색 (이미지 판독 / 직접 그리기) ── */
 .sb.alt{background:transparent;color:#e8e3d7;outline:1.5px solid #4a4436;font-weight:500}
 .sb.alt:hover{background:#3a352b;outline-color:#6b6350}
@@ -600,7 +616,7 @@ function renderLiveOverseasClassification(d){
    사전 크롤 자료 — 소스별 탭 + '구분 | 결과 | 조회시간 | 링크 | 내용' 표.
    scripts/crawl_chem.py 로 미리 모아 둔 것을 읽기만 하므로 즉시 뜬다.
    ────────────────────────────────────────────────────────────── */
-let crawlData=null, crawlTab=null, crawlStruct=null, crawlView="struct";
+let crawlData=null, crawlStruct=null, crawlView="cls";
 
 /* ──────────────────────────────────────────────────────────────
    수집 대상 목록 — 검색한 사람이 '추가' 버튼을 눌러 담는 공용 목록.
@@ -896,7 +912,6 @@ async function loadCrawled(q){
     crawlData=await r.json();
     crawlStruct=rs.ok?await rs.json():null;
   }catch(e){ box.innerHTML=""; if(sub) sub.textContent="확인 실패"; return; }
-  crawlTab=null;
   if(sub) sub.textContent = crawlData.collected
       ? `${(crawlData.rows||[]).length}개 항목 · ${crawlData.collected_at}`
       : "아직 수집 안 됨";
@@ -915,55 +930,19 @@ function renderCrawl(){
       </div></div>`;
     return;
   }
+  const tv=(crawlStruct&&crawlStruct.test_values)||{physchem:[],toxicity:[],ecotoxicity:[]};
+  const nTest=tv.toxicity.length+tv.ecotoxicity.length+tv.physchem.length;
+  const nCls=(crawlStruct&&crawlStruct.matrix&&crawlStruct.matrix.rows.length)||0;
   const viewBar=`<div class="cwview">
-      <button class="cwvbtn ${crawlView==="struct"?"on":""}" onclick="crawlView='struct';renderCrawl()">정리표 · 분류표시 / 시험값</button>
-      <button class="cwvbtn ${crawlView==="raw"?"on":""}" onclick="crawlView='raw';renderCrawl()">소스별 원자료</button>
+      <button class="cwvbtn ${crawlView==="cls"?"on":""}" onclick="crawlView='cls';renderCrawl()">유해성 분류표시 <span class="n">${nCls?nCls+"항목":"없음"}</span></button>
+      <button class="cwvbtn ${crawlView==="test"?"on":""}" onclick="crawlView='test';renderCrawl()">시험값 <span class="n">${nTest?nTest+"건":"없음"}</span></button>
       <span style="flex:1"></span>
       <a class="mbtn ghost cwdl" href="/api/crawled/export.xlsx?cas=${encodeURIComponent(d.cas)}">이 물질 엑셀</a>
       <a class="mbtn ghost cwdl" href="/api/crawled/export.xlsx" title="수집된 전체 물질 — 시간이 조금 걸립니다">전체 엑셀</a>
       <a class="src" href="/api/crawled/structured?q=${encodeURIComponent(d.cas)}" target="_blank" rel="noopener" title="같은 내용을 JSON 으로">JSON API ↗</a>
     </div>`;
-  if(crawlView==="struct"){ box.innerHTML=`<div class="cw">${renderStructHead(d)}${viewBar}${renderStruct(crawlStruct)}</div>`; return; }
-  const rows=d.rows||[];
-  const cnt={}; rows.forEach(r=>{ cnt[r.tab]=(cnt[r.tab]||0)+1; });
-  const NOHIT=new Set(["없음","미검색","조회 실패"]);
-  const hit={}, fail={};
-  rows.forEach(r=>{ if(!NOHIT.has(r.result)) hit[r.tab]=(hit[r.tab]||0)+1;
-                    if(r.result==="조회 실패") fail[r.tab]=1; });
-  if(!crawlTab) crawlTab=(d.tabs.find(t=>hit[t[0]])||d.tabs[0])[0];
-
-  const tabs=d.tabs.map(([key,desc])=>{
-    const n=cnt[key]||0, h=hit[key]||0, f=fail[key];
-    return `<button class="cwtab ${key===crawlTab?"on":""} ${h?"":"zero"}" title="${desc}"
-      onclick="crawlTab=${JSON.stringify(key).replace(/"/g,'&quot;')};renderCrawl()">
-      <b>${key}</b><span class="n">${h?`${h}건`:(f?"조회 실패":"없음")}${h&&f?" · 일부 실패":""}</span></button>`;
-  }).join("");
-
-  const cur=rows.filter(r=>r.tab===crawlTab);
-  const body = cur.length
-    ? `<table class="cwtbl"><thead><tr>
-         <th style="width:210px">구분</th><th style="width:76px">결과</th>
-         <th style="width:108px">조회시간</th><th style="width:52px">링크</th><th>내용</th></tr></thead><tbody>
-       ${cur.map(r=>`<tr>
-         <td><b>${r.item}</b><div class="src">${r.source}</div></td>
-         <td><span class="chip ${r.result==="조회 실패"?"haz":(r.result==="없음"||r.result==="미검색"?"neutral":"warn")}">${r.result}</span></td>
-         <td class="mono" style="font-size:11px">${r.at||"-"}</td>
-         <td>${r.url?`<a class="dbname" href="${r.url}" target="_blank" rel="noopener">↗</a>`:"-"}</td>
-         <td class="ct">${r.content||"-"}</td></tr>`).join("")}
-       </tbody></table>`
-    : `<div class="cwno">이 소스에서 수집된 항목이 없습니다.</div>`;
-
-  const errs=Object.keys(d.errors||{});
-  box.innerHTML=`<div class="cw">${viewBar}
-    <div class="cwhead"><div class="cwtitle">수집 자료 — 소스별</div>
-      <span class="chip neutral">수집 ${d.collected_at}</span>
-      <span class="src">${rows.length}개 항목</span>
-      ${errs.length?`<span class="chip haz" title="${errs.map(k=>k+': '+String(d.errors[k]).replace(/"/g,'&quot;')).join('\n')}">조회 실패 ${errs.length}소스 (${errs.join(', ')})</span>`:""}
-    </div>
-    <div class="cwtabs">${tabs}</div>
-    <div class="cwbody">${body}
-      <div class="src" style="margin-top:8px">미리 수집해 둔 자료라 즉시 표시됩니다. 조회시간이 오래된 항목은 다시 수집하세요.</div>
-    </div></div>`;
+  const body = crawlView==="test" ? renderTests(crawlStruct) : renderCls(crawlStruct, d);
+  box.innerHTML=`<div class="cw">${renderStructHead(d)}${viewBar}${body}</div>`;
 }
 
 function renderStructHead(d){
@@ -974,35 +953,82 @@ function renderStructHead(d){
   </div>`;
 }
 const GRADE_CLS=g=>/^Group 1$|^K |1A|^구분 1\b|급성 1|만성 1/.test(g)?"haz":/분류되지 않음|자료없음/.test(g)?"neutral":"warn";
-function renderStruct(st){
-  if(!st||!st.collected) return `<div class="cwno">정리할 자료가 없습니다.</div>`;
-  const m=st.matrix||{columns:[],rows:[]}, tv=st.test_values||{physchem:[],toxicity:[],ecotoxicity:[]};
+const stTbl=(heads,rows)=>rows.length
+  ?`<div class="stwrap"><table class="cwtbl sttbl"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+     <tbody>${rows.join("")}</tbody></table></div>`
+  :`<div class="cwno">수집된 값이 없습니다.</div>`;
+
+// ── 탭 1. 유해성 분류표시 — 소스별로 모아 한 표에. 각 칸에 정리한 구분과 원문을 함께 ──
+function renderCls(st, d){
+  if(!st||!st.collected) return `<div class="cwbody"><div class="cwno">정리할 자료가 없습니다.</div></div>`;
+  const m=st.matrix||{columns:[],rows:[]};
+  const strip=(st.sources||[]).map(s=>{
+    const cls=s.state==="실패"?"bad":(s.n?"":"zero");
+    const tip=esc(s.desc+(s.error?` — 조회 실패: ${s.error}`:""));
+    const label=`<b>${esc(s.tab)}</b><span class="n">${s.state==="실패"?"실패":(s.n?s.n+"건":"없음")}</span>`;
+    return s.url?`<a class="srcpill ${cls}" href="${esc(s.url)}" target="_blank" rel="noopener" title="${tip}">${label} ↗</a>`
+                :`<span class="srcpill ${cls}" title="${tip}">${label}</span>`;
+  }).join("");
   let cat="";
-  const cls = m.rows.length ? `<div class="sttitle">분류표시 <span class="src">— 항목 × DB (DB결과물 '(참고) 분류표시' 형식)</span></div>
-    <div class="stwrap"><table class="cwtbl sttbl"><thead><tr><th style="width:92px">구분</th><th style="width:170px">분류 항목</th>
-      ${m.columns.map(c=>`<th>${m.urls&&m.urls[c]?`<a href="${esc(m.urls[c])}" target="_blank" rel="noopener">${esc(c)} ↗</a>`:esc(c)}</th>`).join("")}</tr></thead><tbody>
-    ${m.rows.map(r=>{ const first=r.category!==cat; cat=r.category;
-      return `<tr class="${first?"stfirst":""}"><td class="src">${first?esc(r.category):""}</td>
-        <td><b>${esc(r.item.replace(/_/g," "))}</b>${r.detail?`<div class="src">${esc(r.detail.replace(/_/g," "))}</div>`:""}</td>
-        ${m.columns.map(c=>`<td>${(r.cells[c]||[]).map(g=>`<span class="chip ${GRADE_CLS(g)}">${esc(g)}</span>`).join(" ")||'<span class="src">-</span>'}</td>`).join("")}</tr>`;}).join("")}
-    </tbody></table></div>`
-    : `<div class="sttitle">분류표시</div><div class="cwno">수집된 DB 에서 분류 정보를 찾지 못했습니다.</div>`;
-  const tbl=(title,sub,heads,rows)=>`<div class="sttitle">${title} <span class="src">${sub}</span></div>`+
-    (rows.length?`<div class="stwrap"><table class="cwtbl sttbl"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
-      <tbody>${rows.join("")}</tbody></table></div>`:`<div class="cwno">수집된 값이 없습니다.</div>`);
-  const raw=t=>`<span class="src" title="${esc(t.raw)}">${esc(t.raw.length>70?t.raw.slice(0,70)+"…":t.raw)}</span>`;
-  const phys=tbl("물리화학적 특성","— 실험값(출처 표기) · EPI Suite",["항목","값","출처"],
-    tv.physchem.map(t=>`<tr><td><b>${esc(t.item)}</b></td><td class="wrap">${esc(t.value)}</td><td class="src">${esc(t.source)}</td></tr>`));
-  const tox=tbl("독성 시험값","— LD50·LC50 등 (PubChem/HSDB)",["종류","시험종","경로","값","시간","비고·원문","출처"],
-    tv.toxicity.map(t=>t.parsed?`<tr><td><b>${esc(t.endpoint)}</b></td><td>${esc(t.species)}</td><td>${esc(t.route||"-")}</td>
-      <td class="mono">${esc(t.value)} ${esc(t.unit)}</td><td>${esc(t.duration||"-")}</td><td class="wrap">${t.note?esc(t.note):raw(t)}</td><td class="src">${esc(t.source)}</td></tr>`
-      :`<tr><td colspan="6">${esc(t.raw)}</td><td class="src">${esc(t.source)}</td></tr>`));
-  const eco=tbl("생태독성 시험값","— 어류·물벼룩·조류 등 (PubChem/HSDB)",["종류","시험종","값","노출시간","조건","출처"],
-    tv.ecotoxicity.map(t=>t.parsed?`<tr><td><b>${esc(t.endpoint)}</b></td><td class="wrap">${esc(t.species)}</td>
-      <td class="mono">${esc(t.value)} ${esc(t.unit)}</td><td>${esc(t.duration||"-")}</td><td class="src wrap">${esc(t.conditions||"")}</td><td class="src">${esc(t.source)}</td></tr>`
-      :`<tr><td colspan="5">${esc(t.raw)}</td><td class="src">${esc(t.source)}</td></tr>`));
-  return `<div class="cwbody">${cls}${phys}${tox}${eco}
-    <div class="src" style="margin-top:10px">분류표시는 수집한 각 DB 원문(H코드·CLP 약어·고시 절 번호)을 항목별로 정리한 것입니다. 원문은 '소스별 원자료'와 엑셀 '분류표시(원문)' 시트에서 확인할 수 있습니다.</div></div>`;
+  const cell=(r,c)=>{
+    const gs=r.cells[c]||[], raws=(r.raws&&r.raws[c])||[];
+    if(!gs.length) return `<td class="stcell"><span class="src">-</span></td>`;
+    return `<td class="stcell">${gs.map(g=>`<span class="chip ${GRADE_CLS(g)}">${esc(g)}</span>`).join(" ")}
+      ${raws.map(x=>`<span class="raw">${esc(x)}</span>`).join("")}</td>`;
+  };
+  const tbl = m.rows.length
+    ? `<div class="stwrap"><table class="cwtbl sttbl"><thead><tr>
+        <th style="width:84px">구분</th><th style="width:160px">분류 항목</th><th style="width:62px">H코드</th>
+        ${m.columns.map(c=>`<th>${m.urls&&m.urls[c]?`<a href="${esc(m.urls[c])}" target="_blank" rel="noopener">${esc(c)} ↗</a>`:esc(c)}</th>`).join("")}
+       </tr></thead><tbody>
+      ${m.rows.map(r=>{ const first=r.category!==cat; cat=r.category;
+        return `<tr class="${first?"stfirst":""}"><td class="src">${first?esc(r.category):""}</td>
+          <td><b>${esc(r.item.replace(/_/g," "))}</b>${r.detail?`<div class="src">${esc(r.detail.replace(/_/g," "))}</div>`:""}</td>
+          <td class="mono src">${esc((r.h_codes||[]).join(" "))||"-"}</td>
+          ${m.columns.map(c=>cell(r,c)).join("")}</tr>`;}).join("")}
+      </tbody></table></div>
+      <p class="stnote">각 칸의 작은 글씨는 그 DB의 원문입니다(H코드·CLP 약어·고시 절 번호). 정리한 구분과 원문을 함께 두어 따로 찾아볼 필요가 없게 했습니다.</p>`
+    : `<div class="cwno">수집된 DB 에서 분류 정보를 찾지 못했습니다.<br>
+        <span class="src">위 띠에서 각 DB 를 눌러 원문을 직접 확인하실 수 있습니다.</span></div>`;
+  const other=(st.other||[]);
+  const more = other.length ? `<details class="stmore"><summary>그 밖의 수집 항목 ${other.length}건 — 기본정보 · 등재 여부 · 규제 현황</summary>
+    ${stTbl(["소스","항목","결과","내용","링크"], other.map(o=>`<tr>
+      <td class="src">${esc(o.tab)}</td><td><b>${esc(o.item)}</b><div class="src">${esc(o.source)}</div></td>
+      <td><span class="chip ${o.result==="조회 실패"?"haz":(o.result==="없음"||o.result==="미검색"?"neutral":"warn")}">${esc(o.result)}</span></td>
+      <td class="wrap">${esc(o.content)}</td>
+      <td>${o.url?`<a class="dbname" href="${esc(o.url)}" target="_blank" rel="noopener">↗</a>`:"-"}</td></tr>`))}
+    </details>` : "";
+  return `<div class="cwbody"><div class="srcstrip">${strip}</div>${tbl}${more}</div>`;
+}
+
+// ── 탭 2. 시험값 — 독성·생태독성·물리화학을 출처와 함께 ──
+function renderTests(st){
+  if(!st||!st.collected) return `<div class="cwbody"><div class="cwno">정리할 자료가 없습니다.</div></div>`;
+  const tv=st.test_values||{physchem:[],toxicity:[],ecotoxicity:[]};
+  const n=tv.toxicity.length+tv.ecotoxicity.length+tv.physchem.length;
+  if(!n) return `<div class="cwbody"><div class="cwno"><b>이 물질은 수집된 시험값이 없습니다.</b><br>
+    <span class="src">시험값은 안전보건공단 MSDS(11·12번 절)와 PubChem/HSDB 에서 가져옵니다.
+    두 곳 모두 이 물질의 수치를 싣고 있지 않습니다.</span></div></div>`;
+  const raw=t=>`<span class="src" title="${esc(t.raw||"")}">${esc((t.raw||"").length>70?t.raw.slice(0,70)+"…":(t.raw||""))}</span>`;
+  const title=(t,s,c)=>`<div class="sttitle">${t} <span class="src">${s} · ${c}건</span></div>`;
+  const tox=title("독성 시험값","— LD50·LC50·NOAEL 등",tv.toxicity.length)+
+    stTbl(["종류","시험종","경로","값","시간","비고·원문","출처"], tv.toxicity.map(t=>t.parsed
+      ?`<tr><td><b>${esc(t.endpoint)}</b></td><td>${esc(t.species)}</td><td>${esc(t.route||"-")}</td>
+        <td class="mono">${esc(t.value)} ${esc(t.unit)}</td><td>${esc(t.duration||"-")}</td>
+        <td class="wrap">${t.note?esc(t.note):raw(t)}</td><td class="src">${esc(t.source)}</td></tr>`
+      :`<tr><td colspan="6" class="wrap">${esc(t.raw||"")}</td><td class="src">${esc(t.source)}</td></tr>`));
+  const eco=title("생태독성 시험값","— 어류·물벼룩·조류 등",tv.ecotoxicity.length)+
+    stTbl(["종류","시험종","값","노출시간","조건·원문","출처"], tv.ecotoxicity.map(t=>t.parsed
+      ?`<tr><td><b>${esc(t.endpoint)}</b></td><td class="wrap">${esc(t.species)}</td>
+        <td class="mono">${esc(t.value)} ${esc(t.unit)}</td><td>${esc(t.duration||"-")}</td>
+        <td class="src wrap">${esc(t.conditions||"")||raw(t)}</td><td class="src">${esc(t.source)}</td></tr>`
+      :`<tr><td colspan="5" class="wrap">${esc(t.raw||"")}</td><td class="src">${esc(t.source)}</td></tr>`));
+  const phys=title("물리화학적 특성","— 녹는점·끓는점·용해도 등",tv.physchem.length)+
+    stTbl(["항목","값","출처","링크"], tv.physchem.map(t=>`<tr><td><b>${esc(t.item)}</b></td>
+      <td class="wrap">${esc(t.value)}</td><td class="src">${esc(t.source)}</td>
+      <td>${t.url?`<a class="dbname" href="${esc(t.url)}" target="_blank" rel="noopener">↗</a>`:"-"}</td></tr>`));
+  return `<div class="cwbody">${tox}${eco}${phys}
+    <p class="stnote">출처는 원문에 적힌 기관을 그대로 옮긴 것입니다. 안전보건공단 MSDS 를 거친 값에는 국내 시험(국립환경과학원 등) 결과가 섞여 있습니다.</p></div>`;
 }
 
 // 한국환경공단 공식 API(공공데이터포털) 결과 — 내장 고시파일 판정과 교차검증한다.

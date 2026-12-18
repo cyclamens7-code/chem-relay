@@ -359,6 +359,13 @@ def matrix(entries: list) -> dict:
         label = e["grade"] or "해당"
         if label not in cell:
             cell.append(label)
+        # 같은 칸의 원문(H코드·CLP 약어·고시 원문)을 함께 들고 간다 — 화면에서 정리값 밑에 보여 준다.
+        det = row.setdefault("raws", {}).setdefault(e["db"], [])
+        txt = (e.get("raw") or "").strip()
+        if txt and txt not in det:
+            det.append(txt)
+        if e.get("h_code") and e["h_code"] not in row.setdefault("h_codes", []):
+            row["h_codes"].append(e["h_code"])
     rows = sorted(rowmap.items(), key=lambda kv: ITEM_ORDER.index(kv[0][0]))
     return {"columns": cols, "rows": [v for _, v in rows],
             "urls": {e["db"]: e["url"] for e in entries if e["url"]}}
@@ -472,13 +479,17 @@ UNIT_KO = {"㎎/㎏": "mg/kg", "㎎/ℓ": "mg/L", "㎍/ℓ": "ug/L", "㎎/㎥": 
 def parse_kosha_value(raw: str, label: str = "") -> dict:
     """'LD50 100 ㎎/㎏ 실험종 : Rat (…)' / 'LC50 5.3 ㎎/ℓ 96 hr Oncorhynchus mykiss(…)'"""
     t = re.sub(r"\s+", " ", raw.replace("\xa0", " ")).strip()
+    if not re.search(r"\d", t):          # 'LC50 > hr' 처럼 수치가 아예 없는 줄은 버린다
+        return {"raw": raw, "parsed": False, "empty": True}
     pre = re.match(r"^(증기|가스|분진|미스트|고체|액체)\s+(?=[A-Z])", t)   # '증기 LC50 …'
     if pre:
         label = f"{label} {pre.group(1)}".strip()
         t = t[pre.end():]
     if not re.match(r"^[A-Za-z]{2,4}(?:50|Lo|OEC|OAEL)\b", t):
         # '생태독성(조류) : ErC50=1.76mg/L' · '어류Pimephales promelas: NOEC=0.8mg/L 32d'
-        mm = re.search(r"\b(LD50|LC50|LDLo|LCLo|ErC50|EyC50|EC50|IC50|NOEC|NOAEL|LOAEL|TDLo)\s*[=:]?\s*"
+        # 지표와 값 사이에 '(P, F1)' · '(모체독성)' 같은 설명이 끼어드는 경우까지 받는다.
+        mm = re.search(r"\b(LD50|LC50|LDLo|LCLo|ErC50|EyC50|EC50|IC50|NOEC|NOAEL|LOAEL|TDLo)"
+                       r"(?:\s*\([^)]{0,30}\))?\s*[=:]?\s*"
                        r"([<>≥≤~]?\s*[\d][\d.,]*)", t, re.I)
         if not mm:
             return {"raw": raw, "parsed": False}
@@ -494,12 +505,14 @@ def parse_kosha_value(raw: str, label: str = "") -> dict:
     sp = (m.group("sp") or "").strip(" .")
     if re.fullmatch(r"(?:E[a-z]?C|LC|LD|NOEC|IC|TD)\d*", sp):   # 한 줄에 값이 여러 개일 때 끼어든 조각
         sp = ""
+    if re.fullmatch(r"(?i)(bw|bw/day|day|d|hr?|kg|g|L|ℓ|m3|㎥|ppm|%|/day)", sp):   # 단위 꼬리는 시험종이 아니다
+        sp = ""
     rest = (m.group("rest") or "").strip(" ()")
     if not sp:
         ms = re.search(r"\(([A-Z][a-z]+ [a-z]+)", rest)
         sp = ms.group(1) if ms else ""
     return {"endpoint": m.group("ep").upper().replace("RC50", "rC50").replace("YC50", "yC50"),
-            "species": sp, "route": label, "value": re.sub(r"\s+", "", m.group("val")),
+            "species": _species(sp), "route": label, "value": re.sub(r"\s+", "", m.group("val")),
             "unit": re.sub(r"\(.*$", "", unit).rstrip(","),
             "duration": (m.group("dur") or "").strip() or (re.search(r"\((\d+\s*(?:hr|HR|h|d|일|시간))\)", unit or "") or ["",""])[1],
             "note": rest[:200],
@@ -516,7 +529,8 @@ def test_values(rows: list) -> dict:
         if r.get("tab") == "KOSHA" and item.startswith(("독성시험값", "생태독성")):
             lab = (re.search(r"\((.*)\)$", item) or [None, ""])[1]
             e = {**parse_kosha_value(r["content"], lab), **base}
-            (tox if item.startswith("독성") else eco).append(e)
+            if not e.pop("empty", False):
+                (tox if item.startswith("독성") else eco).append(e)
             continue
         if r.get("tab") == "물리화학":
             phys.append({"item": r["item"], "value": r["content"], **base})
@@ -536,17 +550,62 @@ def identity(rows: list) -> dict:
             "pubchem_cid": g.get("PubChem CID", "")}
 
 
+NOHIT = ("없음", "미검색", "조회 실패")
+# 분류표시 표에 이미 녹아든 탭 / 시험값 표로 가는 탭 — '그 밖의 수집 항목'에서는 뺀다.
+_CLS_TABS = {"국내고시", "KREACH", "KOSHA", "ECHA CHEM", "호주 HCIS", "덴마크 CLP",
+             "일본 NITE", "IARC", "US NTP"}
+_TEST_TABS = {"물리화학", "독성시험값"}
+
+
+def sources(rows: list, tabs: list, errors: dict) -> list:
+    """소스별 등재 여부·건수·링크 한 줄 요약. 분류표시 탭 머리에 띠로 보여 준다."""
+    out = []
+    for key, desc in tabs:
+        cur = [r for r in rows if r.get("tab") == key]
+        if not cur:
+            continue
+        hit = [r for r in cur if r.get("result") not in NOHIT]
+        url = next((r.get("url") for r in (hit or cur) if r.get("url")), "")
+        failed = any(r.get("result") == "조회 실패" for r in cur)
+        out.append({"tab": key, "desc": desc, "n": len(hit), "url": url,
+                    "failed": failed, "error": errors.get(key, ""),
+                    "state": "실패" if failed and not hit else ("있음" if hit else "없음")})
+    return out
+
+
+def other_rows(rows: list) -> list:
+    """분류표시·시험값 어디에도 안 들어가는 나머지(등재 여부·일반정보 등)."""
+    out = []
+    for r in rows:
+        tab = r.get("tab")
+        if tab in _TEST_TABS or not r.get("content"):
+            continue
+        item = r.get("item", "")
+        if tab in _CLS_TABS and (item in ("GHS 분류", "통합 GHS 분류", "유해성심사")
+                                 or item.startswith(("조화분류", "산업계"))):
+            continue
+        if tab == "KOSHA" and item.startswith(("독성시험값", "생태독성")):
+            continue                                   # 시험값 탭에서 보여 준다
+        out.append({"tab": tab, "item": r.get("item", ""), "source": r.get("source", ""),
+                    "result": r.get("result", ""), "url": r.get("url", ""),
+                    "content": r.get("content", "")})
+    return out
+
+
 def build(cas: str) -> dict:
     d = crawl_store.get(cas)
     if not d.get("collected"):
         return {"collected": False, "cas": cas}
     rows = d.get("rows", [])
     cls = classification(rows)
+    errors = d.get("errors", {})
     return {"collected": True, "cas": cas, "collected_at": d.get("collected_at", ""),
             "identity": identity(rows),
             "classification": [{k: v for k, v in e.items() if k != "_k"} for e in cls],
             "matrix": matrix(cls), "test_values": test_values(rows),
-            "errors": d.get("errors", {})}
+            "sources": sources(rows, d.get("tabs", crawl_store.TABS), errors),
+            "other": other_rows(rows),
+            "errors": errors}
 
 
 # ── 엑셀 내보내기 ─────────────────────────────────────────────────
