@@ -1531,7 +1531,7 @@
  },
  "_meta": {
   "version": 1,
-  "updated_at": "2026-12-16 13:08"
+  "updated_at": "2026-12-22 03:17"
  },
  "7790-21-8": {
   "collected_at": "2026-12-11 08:26",
@@ -612754,5 +612754,299 @@
   "_tests_at": "2026-12-16 11:34",
   "_nite_at": "2026-12-16 11:35",
   "_kosha_at": "2026-12-16 13:05"
+ },
+ "355-46-4": {
+  "collected_at": "2026-12-22 03:17",
+  "rows": [
+   {
+    "tab": "일반정보",
+    "item": "물질명",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "Perfluorohexanesulfonic Acid",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일반정보",
+    "item": "이명",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "Perfluorohexane-1-sulphonic acid · PFHxS · perfluorohexane sulfonic acid · DTXSID7040150 · ZU6Y1E592S · PFHS cpd · RefChem:171661 · DTXCID2011859",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일반정보",
+    "item": "IUPAC명",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "1,1,2,2,3,3,4,4,5,5,6,6,6-tridecafluorohexane-1-sulfonic acid",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일반정보",
+    "item": "화학식",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "C6HF13O3S",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일반정보",
+    "item": "분자량",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "400.12",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일반정보",
+    "item": "EC No.",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "206-587-1",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일반정보",
+    "item": "InChIKey",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "QZHDEAJFRJCDMF-UHFFFAOYSA-N",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일반정보",
+    "item": "PubChem CID",
+    "source": "2) PubChem",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734",
+    "content": "67734",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "국내고시",
+    "item": "기존/신규",
+    "source": "기존화학물질 고시",
+    "result": "미검색",
+    "url": "",
+    "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질 지정 마스터(기후에너지환경부 자료)",
+    "result": "해당",
+    "url": "",
+    "content": "중점관리물질 별표-661(1)",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "국내고시",
+    "item": "지정물질",
+    "source": "화학물질 지정 마스터(기후에너지환경부 자료)",
+    "result": "해당",
+    "url": "",
+    "content": "잔류성오염물질 번호 2022-31",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "KREACH",
+    "item": "신고·등록",
+    "source": "화학물질정보처리시스템",
+    "result": "없음",
+    "url": "",
+    "content": "",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질명(영문)",
+    "source": "한국환경공단",
+    "result": "있음",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "Perfluorohexane-1-sulphonic acid",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 잔류성오염물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 2022-31 / 예외 물질군 : 과불화헥세인설폰산(Perfluorohexane sulfonic acid), 그 염류와 과불화헥세인설폰산 관련 화합물\n잔류법 취급금지/취급제한 : 취급금지 / 고시 20230611",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "환경공단API",
+    "item": "물질분류: 중점관리물질",
+    "source": "한국환경공단",
+    "result": "해당",
+    "url": "https://www.data.go.kr/data/15149420/openapi.do",
+    "content": "고유번호 별표-661(1) / 예외 vPvB / 고시 20220427",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "산업계 신고분류",
+    "source": "ECHA CHEM",
+    "result": "있음",
+    "url": "https://chem.echa.europa.eu/100.005.989/overview",
+    "content": "Acute Tox. 4 (Inhalation) · H332 · Harmful if inhaled.",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "산업계 신고분류",
+    "source": "ECHA CHEM",
+    "result": "있음",
+    "url": "https://chem.echa.europa.eu/100.005.989/overview",
+    "content": "Acute Tox. 4 (Dermal) · H312 · Harmful in contact with skin.",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "산업계 신고분류",
+    "source": "ECHA CHEM",
+    "result": "있음",
+    "url": "https://chem.echa.europa.eu/100.005.989/overview",
+    "content": "Acute Tox. 4 (Oral) · H302 · Harmful if swallowed.",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "ECHA CHEM",
+    "item": "산업계 신고분류",
+    "source": "ECHA CHEM",
+    "result": "있음",
+    "url": "https://chem.echa.europa.eu/100.005.989/overview",
+    "content": "Skin Corr. 1B · H314 · Causes severe skin burns and eye damage.",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "US NTP",
+    "item": "발암성 등재",
+    "source": "NTP RoC 15th",
+    "result": "없음",
+    "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
+    "content": "",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "IARC",
+    "item": "발암성 분류",
+    "source": "IARC Monographs",
+    "result": "없음",
+    "url": "https://monographs.iarc.who.int/list-of-classifications/",
+    "content": "",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "덴마크 CLP",
+    "item": "자가분류",
+    "source": "Danish EPA",
+    "result": "있음",
+    "url": "https://clp-vejlliste.mst.dk/default.aspx",
+    "content": "{'cas': '355-46-4', 'einecs': '206-587-1', 'name_da': 'perfluorhexan-1-sulfonsyre', 'name_einecs': 'perfluorohexane-1-sulphonic acid', 'formula': 'C6-H-O3-F13-S', 'classification': ['Acute Tox. 4', 'Aquatic Acute 1', 'Aquatic Chronic 1']}",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "CHRIP 등재",
+    "source": "NITE CHRIP",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C004-937-81A&bcPtn=0&shMd=0&txNumSh=MzU1LTQ2LTQ=&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
+    "content": "C004-937-81A Tridecafluorohexane-1-sulfonic acid C6HF13O3S",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "US ATSDR",
+    "item": "독성 프로파일",
+    "source": "ATSDR",
+    "result": "없음",
+    "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
+    "content": "",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "KOSHA",
+    "item": "MSDS 등재",
+    "source": "안전보건공단",
+    "result": "없음",
+    "url": "https://msds.kosha.or.kr/MSDSInfo/",
+    "content": "",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "일본 NITE",
+    "item": "통합 GHS 분류",
+    "source": "NITE 통합 GHS",
+    "result": "있음",
+    "url": "https://www.chem-info.nite.go.jp/chem/ghs/ghs_nite_download.html",
+    "content": "특정표적장기 독성(반복 노출) : 구분 2 (비강)",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "호주 HCIS",
+    "item": "GHS 분류",
+    "source": "Safe Work Australia",
+    "result": "없음",
+    "url": "https://hcis.safeworkaustralia.gov.au/",
+    "content": "",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "Hazardous Substances Data Bank (HSDB)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734#section=Chemical-and-Physical-Properties",
+    "content": "238-239 °C",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "물리화학",
+    "item": "옥탄올-물 분배계수",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "3.1555 (모델추정 3.1555)",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "물리화학",
+    "item": "끓는점",
+    "source": "EPI Suite(실측)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "238.5 °C (모델추정 221.923 °C)",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "물리화학",
+    "item": "증기압",
+    "source": "EPI Suite(추정)",
+    "result": "있음",
+    "url": "https://episuite.dev/",
+    "content": "0.0046 mmHg (모델추정 0.0046 mmHg)",
+    "at": "2026-12-22 03:17"
+   },
+   {
+    "tab": "물리화학",
+    "item": "밀도",
+    "source": "Hazardous Substances Data Bank (HSDB)",
+    "result": "있음",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/67734#section=Toxicity",
+    "content": "1.841 g/cu cm",
+    "at": "2026-12-22 03:17"
+   }
+  ],
+  "errors": {}
  }
 }
