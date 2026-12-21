@@ -1007,8 +1007,8 @@ function renderTests(st){
   const tv=st.test_values||{physchem:[],toxicity:[],ecotoxicity:[]};
   const n=tv.toxicity.length+tv.ecotoxicity.length+tv.physchem.length;
   if(!n) return `<div class="cwbody"><div class="cwno"><b>이 물질은 수집된 시험값이 없습니다.</b><br>
-    <span class="src">시험값은 안전보건공단 MSDS(11·12번 절)와 PubChem/HSDB 에서 가져옵니다.
-    두 곳 모두 이 물질의 수치를 싣고 있지 않습니다.</span></div></div>`;
+    <span class="src">시험값은 안전보건공단 MSDS(11·12번 절), PubChem/HSDB, 미국 EPA ECOTOX,
+    ECHA 등록자료(REACH) 네 곳에서 가져옵니다. 모두 이 물질의 수치를 싣고 있지 않습니다.</span></div></div>`;
   const raw=t=>`<span class="src" title="${esc(t.raw||"")}">${esc((t.raw||"").length>70?t.raw.slice(0,70)+"…":(t.raw||""))}</span>`;
   const title=(t,s,c)=>`<div class="sttitle">${t} <span class="src">${s} · ${c}건</span></div>`;
   const tox=title("독성 시험값","— LD50·LC50·NOAEL 등",tv.toxicity.length)+
@@ -1028,7 +1028,9 @@ function renderTests(st){
       <td class="wrap">${esc(t.value)}</td><td class="src">${esc(t.source)}</td>
       <td>${t.url?`<a class="dbname" href="${esc(t.url)}" target="_blank" rel="noopener">↗</a>`:"-"}</td></tr>`));
   return `<div class="cwbody">${tox}${eco}${phys}
-    <p class="stnote">출처는 원문에 적힌 기관을 그대로 옮긴 것입니다. 안전보건공단 MSDS 를 거친 값에는 국내 시험(국립환경과학원 등) 결과가 섞여 있습니다.</p></div>`;
+    <p class="stnote">출처는 원문에 적힌 기관을 그대로 옮긴 것입니다. 안전보건공단 MSDS 를 거친 값에는 국내 시험(국립환경과학원 등) 결과가 섞여 있습니다.
+    ‘ECHA 등록자료’는 REACH 등록자가 그 물질의 대표값으로 고른 값(Key value for assessment)이며, 시험 한 건이 아니라 평가 결론에 쓰인 수치입니다.
+    <br>Source: European Chemicals Agency, <a class="dbname" href="https://chem.echa.europa.eu" target="_blank" rel="noopener">https://chem.echa.europa.eu</a></p></div>`;
 }
 
 // 한국환경공단 공식 API(공공데이터포털) 결과 — 내장 고시파일 판정과 교차검증한다.

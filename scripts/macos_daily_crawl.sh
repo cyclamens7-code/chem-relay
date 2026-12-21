@@ -67,6 +67,8 @@ fi
   python scripts/crawl_chem.py --file "$TMP" --stale 30 --retry-failed \
     || echo "$(date '+%F %T')  크롤이 오류로 끝남 — 그때까지 모은 자료는 올린다"
   echo "$(date '+%F %T')  크롤 끝"
+  # 새로 들어온 물질만 ECHA 등록자료에서 핵심값을 받아 둔다(이미 본 CAS 는 건너뛴다)
+  python scripts/build_echa_dossier.py --resume --workers 3 || true
   # 수집 자료를 GitHub 에 올린다 → Render 가 자동 재배포 (끄려면 .env 에 AUTO_PUSH=0)
   if [ "${AUTO_PUSH:-1}" != "0" ]; then bash scripts/push_crawled.sh || true; fi
   # 휴대폰 알림(카카오톡 나에게 보내기) — 설정 전이면 건너뜀. scripts/notify.py --setup

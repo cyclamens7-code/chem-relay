@@ -236,6 +236,10 @@ DB 열: 기후부 유해성심사 고시 · K-REACH · 안전보건공단 MSDS �
 **2) 시험값** — 독성(LD50·LC50·NOAEL 등) · 생태독성(어류·갑각류·조류) · 물리화학을
 종·경로·값·단위·노출시간·출처로 나눠 보여 준다.
 
+출처는 안전보건공단 MSDS(11·12번 절) · PubChem/HSDB · 미국 EPA ECOTOX · ECHA 등록자료(REACH) 넷이다.
+ECHA 등록자료 값은 시험 한 건이 아니라 **등록자가 고른 대표값**(Key value for assessment)이므로,
+개별 시험 조건까지 보려면 표의 링크로 해당 등록자료를 열어 확인한다.
+
 정리 규칙은 `app/structured.py`. 저장된 원자료에서 읽을 때마다 계산한다.
 
 | 주소 | 내용 |
@@ -245,18 +249,52 @@ DB 열: 기후부 유해성심사 고시 · K-REACH · 안전보건공단 MSDS �
 
 #### 내장 대조 자료 (사이트를 긁지 않는다)
 
-두 곳은 전체 자료를 공개하므로, 물질마다 조회하는 대신 한 번 받아 내장해 두고 CAS 로 대조한다.
-조회 실패가 없고 수집 속도에 영향이 없다.
+세 곳은 자료를 통째로 공개하므로, 조회할 때마다 사이트를 치는 대신 한 번 받아 내장해 두고
+CAS 로 대조한다. 조회 실패가 없고 수집 속도에 영향이 없다.
 
 | 자료 | 만드는 스크립트 | 결과 파일 | 수록 |
 |---|---|---|---|
 | 일본 NITE 통합 GHS 분류 | `scripts/build_nite_ghs.py` | `app/data/nite_ghs.json` | 3,170 물질 |
 | 미국 EPA ECOTOX 생태독성 시험값 | `scripts/build_ecotox.py` | `app/data/ecotox.json` | 274 물질 · 3,418건 |
+| ECHA 등록자료(REACH) 핵심값 | `scripts/build_echa_dossier.py` | `app/data/echa_dossier.json` | 아래 참조 |
 
 ECOTOX 는 DB 전체를 압축파일(약 137MB)로 공개한다. 받은 뒤 수집 대상에 있는 물질만,
 규제에 쓰는 지표(LC50·EC50·NOEC·LOEC·NOEL·LOEL·EC10·LC10)만 추려 약 0.6MB 로 줄인다.
 어류·갑각류·조류와 OECD 표준 시험종을 앞에 두고 물질당 40건까지 남긴다.
 수집 대상이 늘면 다시 돌리면 된다(분기마다 갱신되므로 가끔 다시 받는 것도 좋다).
+
+ECHA 등록자료는 압축파일이 아니라 물질마다 정적 HTML 묶음으로 올라와 있다.
+
+```
+https://chem.echa.europa.eu/html-pages-v2/<자료ID>/index.html        ← 목차
+https://chem.echa.europa.eu/html-pages-v2/<자료ID>/documents/<문서키>.html
+```
+
+`<자료ID>` 는 공개 REST(`api-substance` → `api-dossier-list`)로 CAS 에서 찾는다. 로그인·API 키가 없다.
+각 절의 **요약 문서(endpoint summary)** 에 있는 `Key value for assessment` 만 읽는다 —
+등록자가 그 물질의 대표값으로 고른 수치다. 개별 시험기록 수백 건은 담지 않는다.
+가져오는 절은 4장(물리화학) · 6.1~6.3(생태독성) · 7.2·7.5·7.7·7.8(독성)이다.
+
+```bash
+.venv/bin/python scripts/build_echa_dossier.py                # 전체(수 시간)
+.venv/bin/python scripts/build_echa_dossier.py --cas 71-43-2  # 한 물질만 확인
+.venv/bin/python scripts/build_echa_dossier.py --resume       # 중단분부터 이어서
+```
+
+전체 수집은 몇 시간 걸리므로 50건마다 중간 저장하고 `--resume` 으로 이어 받는다.
+`checked` 에 '봤지만 등록자료가 없던' CAS 를 적어 두어 다시 조회하지 않는다.
+매일 크롤 끝에 `--resume` 으로 한 번 더 돌아 새로 들어온 물질만 채운다.
+
+> **이용약관** — ECHA Legal notice 4.1.1 은 자료의 내려받기·재사용을 허용하되
+> ① ECHA 가 책임지지 않음을 인정할 것 ② 내용을 바꾸지 말 것
+> ③ `Source: European Chemicals Agency, https://chem.echa.europa.eu` 를 **사본마다 표시할 것**
+> 을 조건으로 한다. 결과 파일(`attribution`)과 시험값 탭 아래에 이 문구를 넣어 두었다.
+>
+> 같은 조항은 **DB 의 전부 또는 상당 부분의 복제**를 사전 서면 허가 없이 금지하고, ECHA 가
+> 체계적 자동수집을 차단할 수 있다고 적고 있다. 지금 받는 것은 등록물질 전체(약 2만 3천 종)가
+> 아니라 **우리 수집 대상에 있는 물질의 요약 대표값**뿐이다. 수집 대상을 크게 늘릴 때는
+> ECHA 에 사전 허가를 요청하는 편이 안전하다.
+
 안전보건공단은 MSDS 상세에서 GHS 분류와 국내 시험값(11번 독성·12번 환경)까지 읽는다.
 
 시험값은 PubChem(HSDB 등 원출처 표기)과 안전보건공단 MSDS 에서 받는다. 새 물질은 크롤 때 함께, 이미 수집한 물질은

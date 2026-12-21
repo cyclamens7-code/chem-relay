@@ -37,6 +37,85 @@ def ecotox_lookup(cas: str) -> list:
                     "source": "US EPA ECOTOX", "url": ECOTOX_URL})
     return out
 
+
+# ── ECHA 등록자료(REACH dossier) 핵심값 (내장 대조) ───────────────
+#   scripts/build_echa_dossier.py 로 받아 둔 것. 등록자가 대표값으로 고른
+#   'Key value for assessment' 만 담겨 있다. 조회 시점에 ECHA 를 치지 않는다.
+_ECHAD_PATH = pathlib.Path(__file__).resolve().parent / "data" / "echa_dossier.json"
+ECHAD_SRC = "ECHA 등록자료"
+_ECHAD = None
+
+
+def echa_dossier_lookup(cas: str) -> dict:
+    """CAS → {'phys': [...], 'tox': [...], 'eco': [...], 'url': ...}"""
+    global _ECHAD
+    if _ECHAD is None:
+        try:
+            _ECHAD = json.loads(_ECHAD_PATH.read_text(encoding="utf-8")).get("data", {})
+        except Exception:
+            _ECHAD = {}
+    got = _ECHAD.get((cas or "").strip())
+    out = {"phys": [], "tox": [], "eco": [], "url": (got or {}).get("url", "")}
+    if not got:
+        return out
+    url = out["url"]
+    for e in got.get("rows", []):
+        base = {"source": ECHAD_SRC, "url": url}
+        if e.get("kind") == "phys":
+            out["phys"].append({"item": e["item"], "value": e["value"], **base})
+            continue
+        sec = _sec_ko(e.get("section", ""))
+        if e["kind"] == "tox":
+            # 독성 표는 '경로' 열이 따로 있다. 등록자료의 구분(경구·경피·흡입)이 곧 경로다.
+            note = " · ".join(x for x in (sec, _concl_ko(e.get("effect"))) if x)
+            out["tox"].append({"endpoint": e.get("endpoint", ""),
+                               "species": e.get("species", "") or "-",
+                               "route": e.get("group", ""), "value": e.get("value", ""),
+                               "unit": e.get("unit", ""), "duration": e.get("duration", ""),
+                               "note": note, "raw": "", "parsed": True, **base})
+            continue
+        cond = " · ".join(x for x in (e.get("group"), sec, _concl_ko(e.get("effect"))) if x)
+        out["eco"].append({"endpoint": e.get("endpoint", ""),
+                           "species": e.get("species", ""),
+                           "value": e.get("value", ""), "unit": e.get("unit", ""),
+                           "duration": e.get("duration", ""), "conditions": cond,
+                           "raw": "", "parsed": True, **base})
+    return out
+
+
+# 절 번호 뒤 영문 제목은 길어서, 쓰임새만 짧게 한글로 붙인다.
+_SEC_KO = [("Short-term toxicity", "단기"), ("Long-term toxicity", "장기"),
+           ("Acute Toxicity", "급성"), ("Repeated dose", "반복투여"),
+           ("Carcinogenicity", "발암성"),
+           ("Developmental toxicity", "발생독성"),        # 7.8.2 — 7.8.1 보다 먼저 본다
+           ("Toxicity to reproduction", "생식독성"),
+           ("Sediment", "저서"), ("Terrestrial", "육상")]
+
+
+def _sec_ko(section: str) -> str:
+    for en, ko in _SEC_KO:
+        if en.lower() in section.lower():
+            return ko
+    return ""
+
+
+# 등록자료의 결론 문구(EndpointConclusion)는 정해진 몇 가지뿐이라 그대로 옮긴다.
+_CONCL_KO = {
+    "no adverse effect observed": "유해영향 없음",
+    "adverse effect observed": "유해영향 있음",
+    "adverse effect observed (irritating)": "유해영향 있음(자극성)",
+    "no effects": "영향 없음",
+    "effects": "영향 있음",
+    "carcinogenic effect observed": "발암영향 있음",
+    "no carcinogenic effect observed": "발암영향 없음",
+    "no information available": "자료 없음",
+    "not specified": "명시 없음",
+}
+
+
+def _concl_ko(v: str) -> str:
+    return _CONCL_KO.get((v or "").strip().lower(), v or "")
+
 PHYS, HEALTH, ENV, EU_NEW = "물리적 위험성", "건강유해성", "환경유해성", "기타(EU 신규 유해성)"
 
 # ── 분류 항목 ─────────────────────────────────────────────────────
@@ -600,11 +679,51 @@ def sources(rows: list, tabs: list, errors: dict) -> list:
     return out
 
 
+def merge_external(tv: dict, cas: str) -> dict:
+    """수집 행에서 뽑은 시험값에 내장 대조 자료(ECOTOX·ECHA 등록자료)를 더한다.
+
+    화면과 엑셀이 같은 내용을 보이도록 한 군데에 모아 둔다. 물리화학은
+    PubChem·EPI Suite 가 이미 있을 수 있으므로 같은 항목은 덧붙이기만 한다.
+    """
+    ed = echa_dossier_lookup(cas)
+    return {"physchem": _dedup(tv["physchem"] + ed["phys"]),
+            "toxicity": _dedup(tv["toxicity"] + ed["tox"]),
+            "ecotoxicity": _dedup(tv["ecotoxicity"] + ecotox_lookup(cas) + ed["eco"])}
+
+
+def _dedup(lst: list) -> list:
+    """한 소스 안에서 똑같은 줄이 겹치는 경우를 지운다.
+
+    ECHA 등록자료는 절이 달라도 같은 대표값을 다시 싣는 때가 있다
+    (예: 7.8.1 생식독성과 7.8.2 발생독성이 같은 NOAEL 을 가리킴).
+    다른 소스끼리 값이 같은 것은 교차확인이 되므로 남긴다.
+    """
+    out, seen = [], set()
+    for e in lst:
+        k = (e.get("source", ""), e.get("endpoint", ""), e.get("item", ""),
+             e.get("value", ""), e.get("unit", ""), e.get("species", ""),
+             e.get("route", ""), e.get("duration", ""),
+             e.get("note", ""), e.get("conditions", ""))
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(e)
+    return out
+
+
 def _ecotox_source(cas: str) -> dict:
     n = len(ecotox_lookup(cas))
     return {"tab": "US EPA ECOTOX", "desc": "생태독성 시험값(공개 전체자료 내장 대조)",
             "n": n, "url": ECOTOX_URL, "failed": False, "error": "",
             "state": "있음" if n else "없음"}
+
+
+def _echad_source(cas: str) -> dict:
+    d = echa_dossier_lookup(cas)
+    n = len(d["phys"]) + len(d["tox"]) + len(d["eco"])
+    return {"tab": "ECHA 등록자료", "desc": "REACH 등록자료 핵심값(물리화학·독성·생태독성)",
+            "n": n, "url": d["url"] or "https://chem.echa.europa.eu/",
+            "failed": False, "error": "", "state": "있음" if n else "없음"}
 
 
 def other_rows(rows: list) -> list:
@@ -633,13 +752,13 @@ def build(cas: str) -> dict:
     rows = d.get("rows", [])
     cls = classification(rows)
     errors = d.get("errors", {})
-    tv = test_values(rows)
-    tv["ecotoxicity"] = tv["ecotoxicity"] + ecotox_lookup(cas)
+    tv = merge_external(test_values(rows), cas)
     return {"collected": True, "cas": cas, "collected_at": d.get("collected_at", ""),
             "identity": identity(rows),
             "classification": [{k: v for k, v in e.items() if k != "_k"} for e in cls],
             "matrix": matrix(cls), "test_values": tv,
-            "sources": sources(rows, d.get("tabs", crawl_store.TABS), errors) + [_ecotox_source(cas)],
+            "sources": (sources(rows, d.get("tabs", crawl_store.TABS), errors)
+                        + [_ecotox_source(cas), _echad_source(cas)]),
             "other": other_rows(rows),
             "errors": errors}
 
@@ -681,8 +800,7 @@ def export_xlsx(cas_list=None) -> bytes:
         for e in cls:
             ws2.append([cas, name, e["category"], e["item"], e["detail"], e["grade"], e["h_code"],
                         e["db"], e["raw"], e["url"]])
-        tv = test_values(rows)
-        tv["ecotoxicity"] = tv["ecotoxicity"] + ecotox_lookup(cas)
+        tv = merge_external(test_values(rows), cas)
         for t in tv["toxicity"]:
             ws3.append([cas, name, t.get("endpoint", ""), t.get("species", ""), t.get("route", ""),
                         t.get("value", ""), t.get("unit", ""), t.get("duration", ""), t["raw"], t["source"]])
