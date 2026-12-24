@@ -17,7 +17,7 @@ ECHA CHEM 은 등록자료 본문을 물질마다 정적 HTML 묶음으로 올�
 
 출처: ECHA CHEM(https://chem.echa.europa.eu) REACH 등록자료 공개분
 """
-import argparse, json, pathlib, re, sys, threading, time, urllib.parse, urllib.request
+import argparse, json, pathlib, re, sys, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 
@@ -71,20 +71,35 @@ _lock = threading.Lock()
 _log_n = [0]
 
 
+class Unreachable(Exception):
+    """ECHA 쪽이 내려갔거나 막힌 경우. '그 물질 자료가 없음'과 반드시 구분해야 한다.
+
+    둘을 섞으면 ECHA 가 죽어 있는 동안 --resume 이 돌 때 그 물질이 '이미 봤음'으로
+    기록되어 영영 다시 조회되지 않는다.
+    """
+
+
 def fetch(url: str, tries: int = 3, timeout: int = 60):
+    """본문 문자열, 또는 그 주소에 자료가 없으면 None. 서버가 죽었으면 Unreachable."""
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
             return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
-        except Exception:
-            if i == tries - 1:
+        except urllib.error.HTTPError as e:
+            # 404·410 은 '정말 없음'. 403 은 UA 차단이라 다시 걸어도 같으므로 없음으로 둔다.
+            if e.code in (403, 404, 410):
                 return None
-            time.sleep(1.5 * (i + 1))
+            last = e                      # 5xx·429 등은 일시적 장애로 본다
+        except Exception as e:
+            last = e
+        if i == tries - 1:
+            raise Unreachable(f"{type(last).__name__}: {last}")
+        time.sleep(1.5 * (i + 1))
     return None
 
 
 def fetch_json(url: str):
-    t = fetch(url)
+    t = fetch(url)                        # 서버가 죽었으면 Unreachable 이 그대로 올라간다
     try:
         return json.loads(t) if t else None
     except Exception:
@@ -298,10 +313,18 @@ def main():
     print(f"대상 {len(todo):,}건 (이미 본 것 {len(done):,}건)", flush=True)
 
     checked = set(done)
+    _skipped = []
 
     def work(cas):
         try:
             got = collect(cas)
+        except Unreachable as e:
+            # ECHA 가 내려간 것이니 '봤음'으로 적지 않는다. 다음 --resume 때 다시 본다.
+            with _lock:
+                _log_n[0] += 1
+                _skipped.append(cas)
+            print(f"  ~ {cas}: ECHA 응답 없음 — 다음 회차로 미룸 ({e})", flush=True)
+            return
         except Exception as e:
             print(f"  ! {cas}: {type(e).__name__}", flush=True)
             got = None
@@ -321,6 +344,9 @@ def main():
     total = sum(len(v["rows"]) for v in data.values())
     print(f"{OUT.relative_to(ROOT)}: {len(data):,}개 물질 · {total:,}건 "
           f"({OUT.stat().st_size >> 10:,}KB)")
+    if _skipped:
+        print(f"ECHA 응답이 없어 미룬 물질 {len(_skipped):,}건 — 다음 --resume 때 다시 본다"
+              f"{' (예: ' + ', '.join(_skipped[:5]) + ')' if _skipped else ''}")
 
 
 def save(data, checked):
