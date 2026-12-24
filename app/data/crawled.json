@@ -1531,7 +1531,7 @@
  },
  "_meta": {
   "version": 1,
-  "updated_at": "2026-12-24 09:19"
+  "updated_at": "2026-12-25 03:17"
  },
  "7790-21-8": {
   "collected_at": "2026-12-11 08:26",
@@ -613050,7 +613050,7 @@
   "errors": {}
  },
  "1425637-22-4": {
-  "collected_at": "2026-12-24 09:19",
+  "collected_at": "2026-12-25 03:17",
   "rows": [
    {
     "tab": "국내고시",
@@ -613059,7 +613059,7 @@
     "result": "미검색",
     "url": "",
     "content": "목록에 없음 — 고시 제3조(수화물·이성질체 등) 해당 여부 확인 필요",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "KREACH",
@@ -613068,7 +613068,7 @@
     "result": "있음",
     "url": "https://kreach.mcee.go.kr/repwrt/mttrInfoOpen/mttrInfoOpenList.do",
     "content": "7. 정전기 방지제 (Anti-static agents)",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "환경공단API",
@@ -613077,7 +613077,7 @@
     "result": "없음",
     "url": "https://www.data.go.kr/data/15149420/openapi.do",
     "content": "not_found",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "ECHA CHEM",
@@ -613086,7 +613086,7 @@
     "result": "조회 실패",
     "url": "https://chem.echa.europa.eu/",
     "content": "HTTP 502",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "US NTP",
@@ -613095,7 +613095,7 @@
     "result": "없음",
     "url": "https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc",
     "content": "",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "IARC",
@@ -613104,7 +613104,7 @@
     "result": "없음",
     "url": "https://monographs.iarc.who.int/list-of-classifications/",
     "content": "",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "덴마크 CLP",
@@ -613113,7 +613113,7 @@
     "result": "없음",
     "url": "https://clp-vejlliste.mst.dk/default.aspx",
     "content": "",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "일본 NITE",
@@ -613122,7 +613122,7 @@
     "result": "있음",
     "url": "https://www.chem-info.nite.go.jp/chem/chrip/chrip_search/cmpInfDsp?cid=C033-898-02A&bcPtn=0&shMd=0&txNumSh=MTQyNTYzNy0yMi00&ltNumTp=1&ltNumMh=0&txNmSh=&ltNmTp=&ltNmMh=1&txNmSh1=&ltNmTp1=&txNmSh2=&ltNmTp2=&txNmSh3=&ltNmTp3=&txMlSh=&ltMlMh=0&ltScDp=0&ltPgCtSt=100&rbDp=0&txScSML=&txScSML2=&ltScTp=1&txUpScFl=null&hdUpScPh=&hdUpHash=&rbScMh=1&txScNyMh=&txMlWtSt=&txMlWtEd=&err=",
     "content": "C033-898-02A - -",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "US ATSDR",
@@ -613131,7 +613131,7 @@
     "result": "없음",
     "url": "https://wwwn.cdc.gov/TSP/substances/ToxSearch.aspx",
     "content": "",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "KOSHA",
@@ -613140,7 +613140,7 @@
     "result": "없음",
     "url": "https://msds.kosha.or.kr/MSDSInfo/",
     "content": "",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    },
    {
     "tab": "호주 HCIS",
@@ -613149,7 +613149,7 @@
     "result": "없음",
     "url": "https://hcis.safeworkaustralia.gov.au/",
     "content": "",
-    "at": "2026-12-24 09:19"
+    "at": "2026-12-25 03:17"
    }
   ],
   "errors": {
